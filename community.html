@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>社区与赞助 — 什锦铺</title>
+<meta name="description" content="加入什锦铺 QQ 交流群（樱道 726870896），在 GitHub 参与开源共建与问题反馈，或通过爱发电、微信与支付宝自愿赞助支持项目。">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("fq-landing-theme");
+      if (saved === "light" || saved === "dark") theme = saved;
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#FFFFFF");
+  })();
+</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="社区与赞助 — 什锦铺">
+<meta property="og:description" content="QQ 交流群、GitHub 开源共建与自愿赞助入口。">
+<!-- site-meta:start -->
+<meta property="og:image" content="https://raw.githubusercontent.com/ch6vip/fq-landing/main/assets/img/og.jpg">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/ch6vip/fq-landing/main/assets/img/og.jpg">
+<!-- site-meta:end -->
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="什锦铺首页">
+      <img src="assets/img/logo.webp" alt="" width="28" height="28">
+      <span class="brand-name">什锦铺</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能体验</a>
+      <a href="download.html">下载安装</a>
+      <a href="faq.html">常见疑问</a>
+      <a href="community.html" aria-current="page">社区与赞助</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色外观" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5M18.7 18.7l-1.5-1.5M6.8 6.8 5.3 5.3"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm header-cta" href="download.html">免费下载</a>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">社区与赞助</p>
+      <h1 class="page-title">用得顺手，欢迎来群里坐坐。</h1>
+      <p class="page-lead">遇到 Bug、想要新功能，或者单纯来安利一本好书，都可以来聊聊。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container comm-grid">
+      <!-- QQ Group -->
+      <article class="comm-plate">
+        <p class="eyebrow">QQ 交流群 · 樱道</p>
+        <h2>扫码或者搜群号进群</h2>
+        <p>聊使用心得、第一时间蹲新版本、遇到小毛病随时问，群里挺热闹的。</p>
+
+        <div class="qq-copy-row">
+          <code id="qq-number">726870896</code>
+          <button type="button" class="btn btn-primary btn-sm" id="copy-qq" aria-label="复制 QQ 群号 726870896">
+            <span>复制群号</span>
+          </button>
+        </div>
+
+        <button type="button" class="qr-card qr-card-tall" data-lightbox-src="assets/img/qq-group.webp" data-lightbox-title="QQ 交流群 · 樱道（726870896）" aria-label="点击放大查看 QQ 群二维码">
+          <img src="assets/img/qq-group.webp" alt="QQ 交流群二维码：樱道，群号 726870896" width="720" height="1280" decoding="async">
+          <span>点击放大扫码</span>
+        </button>
+      </article>
+
+      <!-- GitHub & Voluntary Support -->
+      <div class="comm-stack">
+        <article class="comm-plate">
+          <p class="eyebrow">开源共建</p>
+          <h2>在 GitHub 参与什锦铺</h2>
+          <p>代码基于 GPL-3.0 完全公开，欢迎点个 Star、反馈问题或提交 PR。</p>
+
+          <ul class="comm-list">
+            <li>
+              <a href="https://github.com/ch6vip/novel-sound">
+                <span><strong>去 GitHub 点个 Star</strong><small>觉得好用，顺手收藏支持一下项目</small></span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/ch6vip/novel-sound/issues">
+                <span><strong>反馈问题或提建议</strong><small>带上应用版本、机型和截图，定位更快</small></span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/ch6vip/novel-sound/blob/master/CONTRIBUTING.md">
+                <span><strong>一起改进什锦铺</strong><small>查看贡献指南与开发文档，欢迎 PR</small></span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+        </article>
+
+        <article class="comm-plate">
+          <div class="sponsor-head">
+            <div>
+              <p class="eyebrow">自愿赞助</p>
+              <h2>请作者喝杯咖啡</h2>
+            </div>
+            <a class="btn btn-secondary btn-sm" href="https://afdian.com/a/ch6vip">前往爱发电 ↗</a>
+          </div>
+          <p>如果什锦铺让你的看书和追剧省心了一点，可以通过爱发电、微信或支付宝请喝杯咖啡。完全自愿，用得开心最重要。</p>
+
+          <button type="button" class="qr-card qr-card-wide" data-lightbox-src="assets/img/support.webp" data-lightbox-title="微信 / 支付宝赞助二维码" aria-label="点击放大查看微信与支付宝赞助二维码">
+            <img src="assets/img/support.webp" alt="赞助二维码：微信支付与支付宝" width="1200" height="857" decoding="async">
+            <span>点击放大微信 / 支付宝扫码</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="footer-brand" href="index.html">
+        <img src="assets/img/logo.webp" alt="" width="22" height="22">
+        <span>什锦铺</span>
+      </a>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="features.html">功能体验</a>
+        <a href="download.html">下载安装</a>
+        <a href="faq.html">常见疑问</a>
+        <a href="https://github.com/ch6vip/novel-sound">GitHub</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal">在线内容来自第三方，版权归各自权利人；本项目与内容提供方无隶属关系，不托管作品，不绕过付费或访问权限。书架、进度与缓存默认保存在设备本地。</p>
+      <p>© 2026 ch6vip · <a href="https://github.com/ch6vip/novel-sound/blob/master/LICENSE">GPL-3.0</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox-dialog" id="lightbox-dialog" aria-labelledby="lightbox-title">
+  <div class="lightbox-card">
+    <div class="lightbox-head">
+      <h3 id="lightbox-title">预览图片</h3>
+      <button class="icon-btn" id="lightbox-close" type="button" aria-label="关闭预览">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <p class="lightbox-tip">按 Esc 或点击空白处关闭</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

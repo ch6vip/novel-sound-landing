@@ -1,0 +1,110 @@
+/* ═══════════════════════════════════════════════════════════════
+   什锦铺 · Apple Flagship Pure Design System
+   Gallery White Default + Optional Apple Obsidian Dark Mode
+   ═══════════════════════════════════════════════════════════════ */
+
+@layer reset, tokens, base, components, pages, overrides;
+
+@layer tokens {
+  @font-face {
+    font-family: "Noto Serif SC Reader";
+    src: url("../fonts/NotoSerifSC-Regular-subset.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Roboto Mono";
+    src: url("../fonts/RobotoMono-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* ── Default: Apple Flagship Pure White ── */
+  :root {
+    color-scheme: light;
+
+    --font-sans: "SF Pro Display", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+    --font-serif: "Noto Serif SC Reader", "Songti SC", "STSong", Georgia, serif;
+    --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --bg: #ffffff;
+    --bg-tint: #f5f5f7;
+    --surface: #f5f5f7;
+    --surface-elevated: #ffffff;
+    --surface-hover: #ebebf0;
+    --header-bg: rgba(255, 255, 255, 0.78);
+
+    --ink: #1d1d1f;
+    --ink-2: #515154;
+    --muted: #86868b;
+
+    --border: rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.16);
+
+    --accent: #e0442d;
+    --accent-soft: rgba(224, 68, 45, 0.1);
+    --accent-ink: #c6331e;
+
+    --btn-bg: #1d1d1f;
+    --btn-bg-hover: #333336;
+    --btn-ink: #ffffff;
+    --btn-sec-bg: rgba(0, 0, 0, 0.055);
+    --btn-sec-hover: rgba(0, 0, 0, 0.095);
+
+    --bezel: #161618;
+    --bezel-rim: rgba(255, 255, 255, 0.16);
+
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
+    --shadow-float: 0 20px 50px -22px rgba(0, 0, 0, 0.14);
+    --shadow-device: 0 42px 84px -30px rgba(0, 0, 0, 0.28), 0 12px 26px -12px rgba(0, 0, 0, 0.12);
+
+    --r-stage: 32px;
+    --r-card: 24px;
+    --r-sm: 14px;
+    --r-pill: 999px;
+
+    --container-max: 1120px;
+    --gutter: 28px;
+    --header-h: 60px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ── Optional: Apple Obsidian Dark ── */
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #000000;
+    --bg-tint: #111113;
+    --surface: #161618;
+    --surface-elevated: #1c1c1f;
+    --surface-hover: #242428;
+    --header-bg: rgba(0, 0, 0, 0.78);
+
+    --ink: #f5f5f7;
+    --ink-2: #a1a1a6;
+    --muted: #76767c;
+
+    --border: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.2);
+
+    --accent: #ff634b;
+    --accent-soft: rgba(255, 99, 75, 0.17);
+    --accent-ink: #ff8672;
+
+    --btn-bg: #f5f5f7;
+    --btn-bg-hover: #ffffff;
+    --btn-ink: #111113;
+    --btn-sec-bg: rgba(255, 255, 255, 0.09);
+    --btn-sec-hover: rgba(255, 255, 255, 0.15);
+
+    --bezel: #222226;
+    --bezel-rim: rgba(255, 255, 255, 0.18);
+
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.45);
+    --shadow-float: 0 24px 60px -20px rgba(0, 0, 0, 0.85);
+    --shadow-device: 0 44px 96px -24px rgba(0, 0, 0, 0.96), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+}

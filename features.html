@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>功能体验 — 什锦铺</title>
+<meta name="description" content="探索什锦铺五合一阅读与追剧体验：小说与本地 TXT/EPUB 导入、听书定时、短剧漫剧漫画、实时护眼试读台与浅色/深色/墨水屏三套外观。">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("fq-landing-theme");
+      if (saved === "light" || saved === "dark") theme = saved;
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#FFFFFF");
+  })();
+</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="功能体验 — 什锦铺">
+<meta property="og:description" content="实时试读六种纸感底色，沉浸体验五合一书架与浅色/深色/墨水屏三套外观。">
+<!-- site-meta:start -->
+<meta property="og:image" content="https://raw.githubusercontent.com/ch6vip/fq-landing/main/assets/img/og.jpg">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/ch6vip/fq-landing/main/assets/img/og.jpg">
+<!-- site-meta:end -->
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="什锦铺首页">
+      <img src="assets/img/logo.webp" alt="" width="28" height="28">
+      <span class="brand-name">什锦铺</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="features.html" aria-current="page">功能体验</a>
+      <a href="download.html">下载安装</a>
+      <a href="faq.html">常见疑问</a>
+      <a href="community.html">社区与赞助</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色外观" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5M18.7 18.7l-1.5-1.5M6.8 6.8 5.3 5.3"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm header-cta" href="download.html">免费下载</a>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">功能体验</p>
+      <h1 class="page-title">一天里想看的，<br>都不必再切软件。</h1>
+      <p class="page-lead">从早高峰的耳机到睡前的最后两章，一个干净的书架全接得住。</p>
+    </div>
+  </section>
+
+  <!-- Band 1: Unified Interactive 4-Scene Stage -->
+  <section class="section" id="showcase">
+    <div class="container">
+      <div class="feature-stage" id="feature-stage">
+        <div class="feature-tabs" role="tablist" aria-label="核心使用场景">
+          <button type="button" class="feature-tab is-active" role="tab" id="ftab-novel" aria-selected="true" aria-controls="fpanel-novel" data-scene-tab="novel">
+            <span class="ftab-index">01</span>
+            <span class="ftab-copy">
+              <strong>看小说 &amp; 本地电子书</strong>
+              <span>热门榜单在线追更，TXT 与 EPUB 直接导入，字号、翻页手感与段评气泡全由你定。</span>
+            </span>
+          </button>
+
+          <button type="button" class="feature-tab" role="tab" id="ftab-audio" aria-selected="false" aria-controls="fpanel-audio" tabindex="-1" data-scene-tab="audio">
+            <span class="ftab-index">02</span>
+            <span class="ftab-copy">
+              <strong>通勤听书，解放双眼</strong>
+              <span>系统朗读与真人有声书随心切，倍速、定时关闭、锁屏后台播放全配齐。</span>
+            </span>
+          </button>
+
+          <button type="button" class="feature-tab" role="tab" id="ftab-media" aria-selected="false" aria-controls="fpanel-media" tabindex="-1" data-scene-tab="media">
+            <span class="ftab-index">03</span>
+            <span class="ftab-copy">
+              <strong>短剧、漫剧与漫画同架</strong>
+              <span>碎片时间刷短剧自动续播到秒；漫剧漫画按书名或编号秒搜，追更留痕。</span>
+            </span>
+          </button>
+
+          <button type="button" class="feature-tab" role="tab" id="ftab-shelf" aria-selected="false" aria-controls="fpanel-shelf" tabindex="-1" data-scene-tab="shelf">
+            <span class="ftab-index">04</span>
+            <span class="ftab-copy">
+              <strong>离线缓存 &amp; 数据留本机</strong>
+              <span>不用绑手机号，提前缓存断网照看；支持本地导出备份与 WebDAV 跨设备同步。</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="feature-viewport">
+          <div class="feature-panel is-active" role="tabpanel" id="fpanel-novel" aria-labelledby="ftab-novel" data-scene-panel="novel">
+            <div class="device-shell device-shell-lg">
+              <img src="assets/img/reader.webp" alt="什锦铺小说阅读界面实拍" width="390" height="845" decoding="async">
+            </div>
+            <p class="panel-caption">导入 TXT / EPUB · 段评互动 · 全书进度记忆</p>
+          </div>
+
+          <div class="feature-panel" role="tabpanel" id="fpanel-audio" aria-labelledby="ftab-audio" data-scene-panel="audio" hidden>
+            <div class="audio-showcase is-playing" id="audio-console">
+              <p class="audio-kicker">正在后台播放</p>
+              <h2 class="audio-book">第十二章 · 晚班地铁</h2>
+              <p class="audio-sub" id="audio-status">系统朗读与真人有声书 · 锁屏不断</p>
+
+              <div class="audio-wave" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+
+              <div class="audio-bar">
+                <button type="button" class="audio-btn-main" id="audio-play-toggle" aria-label="暂停听书演示" aria-pressed="true">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5v11l9.5-5.5Z" fill="currentColor" stroke="none"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="6" width="3.5" height="12" rx="1" fill="currentColor" stroke="none"/></svg>
+                </button>
+                <button type="button" class="audio-chip" id="audio-speed-btn" aria-label="切换听书倍速">1.25x</button>
+                <button type="button" class="audio-chip" id="audio-timer-btn" aria-label="切换定时关闭">30 分钟定时</button>
+              </div>
+            </div>
+            <p class="panel-caption">点按钮试玩倍速与定时 · 听着听着睡着自动停</p>
+          </div>
+
+          <div class="feature-panel" role="tabpanel" id="fpanel-media" aria-labelledby="ftab-media" data-scene-panel="media" hidden>
+            <div class="media-showcase">
+              <div class="media-card-row">
+                <span class="media-label">午休短剧 · 自动续播</span>
+                <strong>第 14 集 · 01:38 / 02:24</strong>
+                <div class="media-progress" aria-hidden="true"><i></i></div>
+              </div>
+              <div class="media-card-row">
+                <span class="media-label">漫剧 &amp; 漫画 · 秒速直达</span>
+                <div class="media-search" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+                  <span>按作品名称或编号搜索…</span>
+                </div>
+              </div>
+              <div class="media-card-row media-platforms">
+                <div><strong>Android 7.0+</strong><span>手机 / 平板 / 墨水屏</span></div>
+                <div><strong>Windows 10 / 11</strong><span>64 位绿色免安装</span></div>
+              </div>
+            </div>
+            <p class="panel-caption">出门手机刷，回家电脑大屏接着看</p>
+          </div>
+
+          <div class="feature-panel" role="tabpanel" id="fpanel-shelf" aria-labelledby="ftab-shelf" data-scene-panel="shelf" hidden>
+            <div class="device-shell device-shell-lg">
+              <img src="assets/img/shelf.webp" alt="什锦铺封面书架与阅读进度角标" width="390" height="845" decoding="async">
+            </div>
+            <p class="panel-caption">备份涵盖收藏、分组与进度；本地电子书原文件、缓存、阅读时长、划线与偏好设置不包含在内，记得单独留存。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2: Interactive Reader Workbench -->
+  <section class="section section-tinted" id="reader">
+    <div class="container">
+      <header class="section-head section-head-center reveal">
+        <p class="eyebrow">实时试读台</p>
+        <h2 class="section-title">眼睛舒服，才看得进去。</h2>
+        <p class="section-desc">直接在下面调一调六种护眼纸色、宋体排版、字号与行距。</p>
+      </header>
+
+      <div class="reader-stage reveal" id="reader-demo">
+        <div class="reader-sheet">
+          <div class="reader-sheet-head">
+            <span class="demo-chapter">第十二章 · 晚班地铁</span>
+            <span class="reader-meta" id="demo-meta">米白 · #FAF9F6</span>
+          </div>
+
+          <p class="demo-text" id="demo-text">晚班地铁钻出地面的时候，窗外刚好飘起细雨。耳机里的说书声刚落，林川收起手机，顺手点开今晚最后一章。这一天忙得脚不沾地，好在回家的路上，总算留出二十分钟归自己。</p>
+
+          <div class="reader-sheet-foot" aria-hidden="true">
+            <span>全书 5.9%</span>
+            <span>应用内还可细调段距、页边距与翻页方式</span>
+          </div>
+        </div>
+
+        <div class="reader-bar">
+          <div class="swatch-group" role="group" aria-label="选择阅读底色">
+            <button type="button" class="swatch-dot is-active" data-bg="#FAF9F6" data-ink="#24221F" data-name="米白" aria-label="米白底色" aria-pressed="true" title="米白" style="--sw:#FAF9F6"></button>
+            <button type="button" class="swatch-dot" data-bg="#E8F1DF" data-ink="#223024" data-name="青绿" aria-label="青绿底色" aria-pressed="false" title="青绿" style="--sw:#E8F1DF"></button>
+            <button type="button" class="swatch-dot" data-bg="#F3E4C2" data-ink="#463926" data-name="纸张" aria-label="纸张底色" aria-pressed="false" title="纸张" style="--sw:#F3E4C2"></button>
+            <button type="button" class="swatch-dot" data-bg="#DCE8F4" data-ink="#203245" data-name="雾蓝" aria-label="雾蓝底色" aria-pressed="false" title="雾蓝" style="--sw:#DCE8F4"></button>
+            <button type="button" class="swatch-dot" data-bg="#151618" data-ink="#D5D7DC" data-name="夜间" aria-label="夜间底色" aria-pressed="false" title="夜间" style="--sw:#151618"></button>
+            <button type="button" class="swatch-dot" data-bg="#FFFFFF" data-ink="#000000" data-name="墨水屏" aria-label="墨水屏底色" aria-pressed="false" title="墨水屏" style="--sw:#FFFFFF"></button>
+          </div>
+
+          <div class="reader-controls">
+            <div class="ctrl-group" role="group" aria-label="试读字体">
+              <button type="button" class="is-active" data-demo-font="sans" aria-pressed="true">黑体</button>
+              <button type="button" data-demo-font="serif" aria-pressed="false">宋体</button>
+            </div>
+
+            <div class="ctrl-group" role="group" aria-label="试读字号">
+              <button type="button" id="demo-size-down" aria-label="缩小字号">A-</button>
+              <span class="ctrl-readout" id="demo-size-label" aria-live="polite">18px</span>
+              <button type="button" id="demo-size-up" aria-label="放大字号">A+</button>
+            </div>
+
+            <div class="ctrl-group" role="group" aria-label="试读行距">
+              <button type="button" data-demo-lh="1.7" aria-pressed="false">紧凑</button>
+              <button type="button" class="is-active" data-demo-lh="2" aria-pressed="true">舒适</button>
+              <button type="button" data-demo-lh="2.3" aria-pressed="false">宽松</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3: 3-Mode Appearance & Dual Style -->
+  <section class="section" id="appearance">
+    <div class="container">
+      <div class="appearance-block reveal">
+        <div class="appearance-visual" id="appearance-stage" data-preview-mode="light">
+          <div class="device-shell device-shell-lg">
+            <img id="appearance-img" src="assets/img/home-light.webp" srcset="assets/img/home-light-300.webp 300w, assets/img/home-light.webp 600w" sizes="(max-width: 640px) 224px, 284px" alt="浅色外观的什锦铺首页界面" width="600" height="1300" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="appearance-copy">
+          <p class="eyebrow">三套外观 · 双界面风格</p>
+
+          <div class="pill-tabs" role="tablist" aria-label="切换应用外观预览" id="appearance-tablist">
+            <button type="button" class="pill-tab is-active" role="tab" id="tab-light" aria-selected="true" aria-controls="appearance-panel" data-appearance-tab="light">白天浅色</button>
+            <button type="button" class="pill-tab" role="tab" id="tab-dark" aria-selected="false" aria-controls="appearance-panel" tabindex="-1" data-appearance-tab="dark">深夜深色</button>
+            <button type="button" class="pill-tab" role="tab" id="tab-eink" aria-selected="false" aria-controls="appearance-panel" tabindex="-1" data-appearance-tab="eink">墨水屏</button>
+          </div>
+
+          <div class="appearance-panel" id="appearance-panel" role="tabpanel" aria-labelledby="tab-light" tabindex="0">
+            <h3 id="appearance-title">亮堂干净，白天一眼看清封面</h3>
+            <p id="appearance-desc">纯净底色配珊瑚红点缀，排行榜、推荐流和封面书架清清楚楚。支持跟随系统日夜自动切换，应用内还可在「经典主题」与极简「档案主题」之间随时切换。</p>
+            <ul class="clean-list" id="appearance-points">
+              <li>高对比封面网格，进度小红标一目了然</li>
+              <li>排行榜与推荐流层次利落，户外也不发灰</li>
+              <li>支持跟随系统日夜自动切换，不用手动调</li>
+            </ul>
+          </div>
+
+          <button type="button" class="text-link-btn" data-lightbox-src="assets/img/theme.webp" data-lightbox-title="双界面风格：经典主题与档案主题">
+            查看「经典主题 / 档案主题」切换界面 ↗
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-cta-band">
+    <div class="container">
+      <div class="page-cta-box reveal">
+        <h2>准备装上试试？</h2>
+        <p>免费开源，无需注册，支持 Android 与 Windows。</p>
+        <a class="btn btn-primary btn-lg" href="download.html">前往下载安装 →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="footer-brand" href="index.html">
+        <img src="assets/img/logo.webp" alt="" width="22" height="22">
+        <span>什锦铺</span>
+      </a>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="download.html">下载安装</a>
+        <a href="faq.html">常见疑问</a>
+        <a href="community.html">社区与赞助</a>
+        <a href="https://github.com/ch6vip/novel-sound">GitHub</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal">在线内容来自第三方，版权归各自权利人；本项目与内容提供方无隶属关系，不托管作品，不绕过付费或访问权限。书架、进度与缓存默认保存在设备本地。</p>
+      <p>© 2026 ch6vip · <a href="https://github.com/ch6vip/novel-sound/blob/master/LICENSE">GPL-3.0</a></p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox-dialog" id="lightbox-dialog" aria-labelledby="lightbox-title">
+  <div class="lightbox-card">
+    <div class="lightbox-head">
+      <h3 id="lightbox-title">预览图片</h3>
+      <button class="icon-btn" id="lightbox-close" type="button" aria-label="关闭预览">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <p class="lightbox-tip">按 Esc 或点击空白处关闭</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

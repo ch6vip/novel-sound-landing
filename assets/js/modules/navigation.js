@@ -1,4 +1,4 @@
-/* Sticky header elevation & accessible mobile drawer */
+/* Sticky header elevation, accessible mobile drawer, backdrop & scroll lock */
 
 export function initNavigation() {
   const header = document.getElementById("site-header");
@@ -18,8 +18,21 @@ export function initNavigation() {
   syncHeader();
   window.addEventListener("scroll", syncHeader, { passive: true });
 
+  let backdrop = null;
+  if (navToggle && nav) {
+    backdrop = document.createElement("div");
+    backdrop.className = "nav-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    if (header && header.parentNode) {
+      header.parentNode.insertBefore(backdrop, header.nextSibling);
+    } else {
+      document.body.appendChild(backdrop);
+    }
+  }
+
   function setNavOpen(open) {
     if (!navToggle) return;
+    document.documentElement.classList.toggle("nav-open", open);
     document.body.classList.toggle("nav-open", open);
     navToggle.setAttribute("aria-expanded", open ? "true" : "false");
     navToggle.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
@@ -29,6 +42,10 @@ export function initNavigation() {
     navToggle.addEventListener("click", () => {
       setNavOpen(!document.body.classList.contains("nav-open"));
     });
+
+    if (backdrop) {
+      backdrop.addEventListener("click", () => setNavOpen(false));
+    }
 
     nav.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => setNavOpen(false));

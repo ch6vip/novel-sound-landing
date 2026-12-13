@@ -2,7 +2,7 @@
 
 什锦铺（fqapp）的静态多页面官网：小说 / 听书 / 短剧 / 漫剧 / 漫画聚合应用，支持 Android 与 Windows。
 
-网站采用 Apple 旗舰纯净视觉体系（极简纯白留白、超大实机聚焦、无边框画布与可选深色模式），按独立职责拆分为 **5 个专注页面**，支持浏览器原生平滑跨页转场（View Transitions）。无框架、无构建步骤，静态资源可直接部署。
+网站采用温润纸白底色、清晰中文排版与克制的珊瑚红点缀，五个页面共用统一的导航、交互与深色模式。Lucide 图标由项目内模块渲染，不依赖第三方运行时。无框架、无构建步骤，静态资源可直接部署。
 
 ## 本地预览与校验
 
@@ -18,7 +18,7 @@ python -m http.server 4173
 
 ```
 fq-landing/
-├─ index.html                    首页：巨幅首屏、三机交互展台与核心入口
+├─ index.html                    首页：沉浸式实时试读台、五屏实机切换、多平台直装条与本地优先特性
 ├─ features.html                 功能体验：四场景交互展台、实时试读台与三套外观展示
 ├─ download.html                 下载安装：多平台分段切换（Android / Windows / macOS / Linux / iOS）、正式版倒序平铺与独立测试预览版
 ├─ faq.html                      常见疑问：实时关键词搜索、分类筛选与问题解答
@@ -30,7 +30,7 @@ fq-landing/
 │  └─ sync-release.yml           定时 / 手动自动同步主仓库最新 Release（更新 index / download / faq / releases.json）
 ├─ assets/
 │  ├─ css/
-│  │  ├─ tokens.css              CSS @layer 顺序、本地字体与 Apple 浅/深色令牌
+│  │  ├─ tokens.css              CSS @layer 顺序、本地字体与浅/深色设计令牌
 │  │  ├─ base.css                Reset、排版、跨页平滑转场与无障碍覆写
 │  │  ├─ components.css          共享顶栏、页脚、按钮、手机硬件框、弹窗与 Toast
 │  │  └─ pages.css               5 个独立页面的专属布局与响应式断点
@@ -38,10 +38,10 @@ fq-landing/
 │  │  └─ releases.json           由 sync_release.mjs 生成的最近 10 个版本与多平台构建清单
 │  ├─ js/
 │  │  ├─ main.js                 ES Module 入口与模块故障隔离引导
-│  │  └─ modules/                theme / navigation / hero-stage / scenes / reader-playground /
+│  │  └─ modules/                icons / theme / navigation / hero-stage / scenes / reader-playground /
 │  │                             appearance / download / faq / community / reveal / toast
 │  ├─ img/                       应用界面、Logo、二维码、分享图 og.jpg
-│  └─ fonts/                     子集化的 Noto Serif SC（试读宋体）与 Roboto Mono
+│  └─ fonts/                     子集化的 Noto Serif SC（展示标题与试读宋体）与 Roboto Mono
 ├─ scripts/
 │  ├─ serve.mjs                  零依赖本地静态服务器（含目录穿越防护）
 │  ├─ verify.mjs                 零依赖多页面契约与静态完整性校验脚本
@@ -69,7 +69,7 @@ fq-landing/
 - **同步版本与安装包**：发布应用新版本后运行 `npm run release`。命令单次拉取 GitHub 最近 15 条 Release，校验最新正式版两个 APK 与 Windows ZIP 的存在性、有效文件大小及北京时间发布日期，自动生成 `assets/data/releases.json`（含正式版、预览版与历史版本及 macOS / Linux / iOS 构建），并同步更新 `index.html`、`download.html` 与 `faq.html` 的兜底直链与 JSON-LD；支持读取 `GITHUB_TOKEN` 避免限流。页面访问不调用 GitHub API，禁用 JavaScript 仍可直接通过 GitHub 官方直链下载。
 - **下载加速代理**：`download.html` 对每个构建包直接提供「国内加速（`gh-proxy.com`）」与「GitHub 官方」双按钮，点击任一线路会记住偏好并同步到首页下载按钮；如需更换加速域名，修改 `assets/js/modules/download.js` 顶部的 `PROXY_PREFIX` 即可。
 - **自动同步（GitHub Actions）**：仓库内置 `.github/workflows/sync-release.yml`，每 6 小时自动检查主仓库最新 Release，有更新时自动提交并推送 `index.html`、`download.html`、`faq.html` 与 `assets/data/releases.json`。
-- **重生成字体子集**：修改 `features.html` 中试读样张（`.demo-text`）文案后运行 `npm run fonts`（需 Python、`fonttools`、`brotli`，且同级存在 `../fqapp/assets/fonts`）。
+- **重生成字体子集**：修改各页展示标题或 `features.html` 试读样张（`.demo-text`）文案后运行 `npm run fonts`（仅重建展示标题字体可加 `--display-only`；需 Python、`fonttools`、`brotli`）。
 - **配置正式域名**：部署到正式 HTTPS 域名后运行 `npm run site -- https://your-domain.example/`，自动为全部 5 个页面写入对应 `canonical`、`og:url`、`og:image` 与 `twitter:image`。
 
 ## 部署

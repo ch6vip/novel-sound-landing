@@ -1,4 +1,4 @@
-/* FAQ single-open accordion, category filter & live keyword search */
+/* FAQ single-open accordion, category filter, live keyword search, count & reset */
 
 export function initFaq() {
   const items = Array.from(document.querySelectorAll(".faq-item"));
@@ -6,6 +6,9 @@ export function initFaq() {
 
   const filterBtns = Array.from(document.querySelectorAll("[data-faq-filter]"));
   const searchInput = document.getElementById("faq-search");
+  const statusEl = document.getElementById("faq-status");
+  const statusTextEl = document.getElementById("faq-status-text");
+  const resetBtns = Array.from(document.querySelectorAll("[data-faq-reset]"));
   const emptyEl = document.getElementById("faq-empty");
 
   let activeTopic = "all";
@@ -22,6 +25,7 @@ export function initFaq() {
 
   function applyFilters() {
     const term = query.trim().toLowerCase();
+    const isFiltered = activeTopic !== "all" || term.length > 0;
     let visibleCount = 0;
 
     items.forEach((item) => {
@@ -34,9 +38,29 @@ export function initFaq() {
       else visibleCount += 1;
     });
 
+    if (statusEl && statusTextEl) {
+      statusEl.hidden = !isFiltered;
+      if (isFiltered) {
+        statusTextEl.textContent = `已找到 ${visibleCount} / ${items.length} 条相关问题`;
+      }
+    }
+
     if (emptyEl) {
       emptyEl.hidden = visibleCount > 0;
     }
+  }
+
+  function resetFilters() {
+    activeTopic = "all";
+    query = "";
+    if (searchInput) searchInput.value = "";
+    filterBtns.forEach((btn) => {
+      const active = btn.getAttribute("data-faq-filter") === "all";
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    applyFilters();
+    if (searchInput) searchInput.focus();
   }
 
   filterBtns.forEach((btn) => {
@@ -57,4 +81,8 @@ export function initFaq() {
       applyFilters();
     });
   }
+
+  resetBtns.forEach((btn) => {
+    btn.addEventListener("click", resetFilters);
+  });
 }

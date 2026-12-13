@@ -10,16 +10,31 @@ function initFeatureTabs() {
   const tablist = stage.querySelector('[role="tablist"]');
   const tabs = Array.from(stage.querySelectorAll("[data-scene-tab]"));
   const panels = Array.from(stage.querySelectorAll("[data-scene-panel]"));
+  const activeDescEl = document.getElementById("feature-active-desc");
   if (!tabs.length || !panels.length) return;
 
+  function syncActiveDesc(activeTab) {
+    if (!activeDescEl || !activeTab) return;
+    const desc = activeTab.querySelector(".ftab-copy span");
+    if (desc && desc.textContent) {
+      activeDescEl.textContent = desc.textContent.trim();
+    }
+  }
+
   function activate(key, focusTab = false) {
+    let currentTab = null;
     tabs.forEach((tab) => {
       const active = tab.getAttribute("data-scene-tab") === key;
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", active ? "true" : "false");
       tab.tabIndex = active ? 0 : -1;
-      if (active && focusTab) tab.focus();
+      if (active) {
+        currentTab = tab;
+        if (focusTab) tab.focus();
+      }
     });
+
+    syncActiveDesc(currentTab);
 
     panels.forEach((panel) => {
       const active = panel.getAttribute("data-scene-panel") === key;
@@ -27,6 +42,8 @@ function initFeatureTabs() {
       panel.classList.toggle("is-active", active);
     });
   }
+
+  syncActiveDesc(tabs.find((t) => t.classList.contains("is-active")) || tabs[0]);
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {

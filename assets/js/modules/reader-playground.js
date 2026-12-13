@@ -59,6 +59,12 @@ export function initReaderPlayground() {
   syncWithTheme(getTheme());
   onThemeChange(syncWithTheme);
 
+  const initialFont = fontBtns.find((b) => b.classList.contains("is-active"));
+  if (initialFont) {
+    const mode = initialFont.getAttribute("data-demo-font");
+    stage.style.setProperty("--demo-font", mode === "serif" ? "var(--font-serif)" : "var(--font-sans)");
+  }
+
   fontBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       const mode = btn.getAttribute("data-demo-font");

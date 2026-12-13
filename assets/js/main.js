@@ -1,6 +1,7 @@
 /* 什锦铺 · Modular Landing Entry Point */
 
 import { initTheme } from "./modules/theme.js";
+import { initLucideIcons } from "./modules/icons.js";
 import { initNavigation } from "./modules/navigation.js";
 import { initHeroStage } from "./modules/hero-stage.js";
 import { initScenes } from "./modules/scenes.js";
@@ -12,6 +13,7 @@ import { initCommunity } from "./modules/community.js";
 import { initReveal } from "./modules/reveal.js";
 
 const modules = [
+  initLucideIcons,
   initTheme,
   initNavigation,
   initHeroStage,

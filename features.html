@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>功能体验 — 什锦铺</title>
 <meta name="description" content="探索什锦铺五合一阅读与追剧体验：小说与本地 TXT/EPUB 导入、听书定时、短剧漫剧漫画、实时护眼试读台与浅色/深色/墨水屏三套外观。">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FAF9F6">
 <meta name="color-scheme" content="light dark">
 <script>
   (function () {
@@ -16,12 +16,14 @@
     } catch (e) {}
     document.documentElement.setAttribute("data-theme", theme);
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#FFFFFF");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#141311" : "#FAF9F6");
   })();
 </script>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/NotoSerifSC-Display-subset.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/NotoSerifSC-Regular-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/components.css">
@@ -56,13 +58,14 @@
     </nav>
 
     <div class="header-actions">
+      <a class="header-gh" href="https://github.com/ch6vip/novel-sound">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
       <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色外观" aria-pressed="false">
-        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5M18.7 18.7l-1.5-1.5M6.8 6.8 5.3 5.3"/></svg>
-        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/></svg>
+        <i class="i-sun" data-lucide="sun" aria-hidden="true"></i>
+        <i class="i-moon" data-lucide="moon" aria-hidden="true"></i>
       </button>
-      <a class="btn btn-primary btn-sm header-cta" href="download.html">免费下载</a>
       <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
-        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+        <i class="i-menu" data-lucide="menu" aria-hidden="true"></i>
+        <i class="i-close" data-lucide="x" aria-hidden="true"></i>
       </button>
     </div>
   </div>
@@ -115,6 +118,8 @@
           </button>
         </div>
 
+        <p class="feature-active-desc" id="feature-active-desc">热门榜单在线追更，TXT 与 EPUB 直接导入，字号、翻页手感与段评气泡全由你定。</p>
+
         <div class="feature-viewport">
           <div class="feature-panel is-active" role="tabpanel" id="fpanel-novel" aria-labelledby="ftab-novel" data-scene-panel="novel">
             <div class="device-shell device-shell-lg">
@@ -135,8 +140,8 @@
 
               <div class="audio-bar">
                 <button type="button" class="audio-btn-main" id="audio-play-toggle" aria-label="暂停听书演示" aria-pressed="true">
-                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6.5v11l9.5-5.5Z" fill="currentColor" stroke="none"/></svg>
-                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="6" width="3.5" height="12" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="6" width="3.5" height="12" rx="1" fill="currentColor" stroke="none"/></svg>
+                  <i class="i-play" data-lucide="play" aria-hidden="true"></i>
+                  <i class="i-pause" data-lucide="pause" aria-hidden="true"></i>
                 </button>
                 <button type="button" class="audio-chip" id="audio-speed-btn" aria-label="切换听书倍速">1.25x</button>
                 <button type="button" class="audio-chip" id="audio-timer-btn" aria-label="切换定时关闭">30 分钟定时</button>
@@ -155,7 +160,7 @@
               <div class="media-card-row">
                 <span class="media-label">漫剧 &amp; 漫画 · 秒速直达</span>
                 <div class="media-search" aria-hidden="true">
-                  <svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="m13.5 13.5 3.5 3.5"/></svg>
+                  <i data-lucide="search" aria-hidden="true"></i>
                   <span>按作品名称或编号搜索…</span>
                 </div>
               </div>
@@ -214,8 +219,8 @@
 
           <div class="reader-controls">
             <div class="ctrl-group" role="group" aria-label="试读字体">
-              <button type="button" class="is-active" data-demo-font="sans" aria-pressed="true">黑体</button>
-              <button type="button" data-demo-font="serif" aria-pressed="false">宋体</button>
+              <button type="button" data-demo-font="sans" aria-pressed="false">黑体</button>
+              <button type="button" class="is-active" data-demo-font="serif" aria-pressed="true">宋体</button>
             </div>
 
             <div class="ctrl-group" role="group" aria-label="试读字号">
@@ -265,7 +270,7 @@
           </div>
 
           <button type="button" class="text-link-btn" data-lightbox-src="assets/img/theme.webp" data-lightbox-title="双界面风格：经典主题与档案主题">
-            查看「经典主题 / 档案主题」切换界面 ↗
+            查看「经典主题 / 档案主题」切换界面 <i data-lucide="arrow-up-right" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -277,7 +282,7 @@
       <div class="page-cta-box reveal">
         <h2>准备装上试试？</h2>
         <p>免费开源，无需注册，支持 Android 与 Windows。</p>
-        <a class="btn btn-primary btn-lg" href="download.html">前往下载安装 →</a>
+        <a class="btn btn-primary btn-lg" href="download.html">前往下载安装 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
       </div>
     </div>
   </section>
@@ -310,7 +315,7 @@
     <div class="lightbox-head">
       <h3 id="lightbox-title">预览图片</h3>
       <button class="icon-btn" id="lightbox-close" type="button" aria-label="关闭预览">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <i data-lucide="x" aria-hidden="true"></i>
       </button>
     </div>
     <div class="lightbox-body">

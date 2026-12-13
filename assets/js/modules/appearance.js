@@ -1,5 +1,7 @@
 /* Strictly scoped 3-mode Appearance Showcase with ARIA keyboard nav */
 
+import { getTheme, onThemeChange } from "./theme.js";
+
 const APPEARANCE_DATA = {
   light: {
     src: "assets/img/home-light.webp",
@@ -50,6 +52,7 @@ export function initAppearanceShowcase() {
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let fadeAnim = null;
+  let userSelected = false;
 
   function selectMode(key, focusTab = false) {
     const data = APPEARANCE_DATA[key];
@@ -100,6 +103,7 @@ export function initAppearanceShowcase() {
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
+      userSelected = true;
       const key = tab.getAttribute("data-appearance-tab");
       if (key) selectMode(key, false);
     });
@@ -118,8 +122,14 @@ export function initAppearanceShowcase() {
 
       if (next === null) return;
       event.preventDefault();
+      userSelected = true;
       const targetKey = tabs[next].getAttribute("data-appearance-tab");
       if (targetKey) selectMode(targetKey, true);
     });
   }
+
+  if (getTheme() === "dark") selectMode("dark", false);
+  onThemeChange((theme) => {
+    if (!userSelected) selectMode(theme === "dark" ? "dark" : "light", false);
+  });
 }

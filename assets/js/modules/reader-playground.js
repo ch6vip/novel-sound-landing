@@ -1,5 +1,7 @@
 /* Tranquil Reader Workbench: 6 paper swatches, font family, size & line-height */
 
+import { getTheme, onThemeChange } from "./theme.js";
+
 const FONT_SIZES = [16, 18, 20, 22];
 
 export function initReaderPlayground() {
@@ -15,6 +17,7 @@ export function initReaderPlayground() {
   const lhBtns = Array.from(stage.querySelectorAll("[data-demo-lh]"));
 
   let sizeIndex = 1;
+  let userPickedSwatch = false;
 
   function applySwatch(btn) {
     const bg = btn.getAttribute("data-bg");
@@ -37,12 +40,24 @@ export function initReaderPlayground() {
     });
   }
 
+  function syncWithTheme(theme) {
+    if (userPickedSwatch) return;
+    const targetName = theme === "dark" ? "夜间" : "米白";
+    const match = swatches.find((s) => s.getAttribute("data-name") === targetName);
+    if (match) applySwatch(match);
+  }
+
   swatches.forEach((btn) => {
-    btn.addEventListener("click", () => applySwatch(btn));
+    btn.addEventListener("click", () => {
+      userPickedSwatch = true;
+      applySwatch(btn);
+    });
   });
 
   const initialSwatch = swatches.find((s) => s.classList.contains("is-active"));
   if (initialSwatch) applySwatch(initialSwatch);
+  syncWithTheme(getTheme());
+  onThemeChange(syncWithTheme);
 
   fontBtns.forEach((btn) => {
     btn.addEventListener("click", () => {

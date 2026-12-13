@@ -1,4 +1,4 @@
-/* Sticky header elevation, mobile drawer & IntersectionObserver scroll spy */
+/* Sticky header elevation & accessible mobile drawer */
 
 export function initNavigation() {
   const header = document.getElementById("site-header");
@@ -50,41 +50,5 @@ export function initNavigation() {
     window.addEventListener("resize", () => {
       if (window.innerWidth > 820) setNavOpen(false);
     });
-  }
-
-  if (nav && "IntersectionObserver" in window) {
-    const navLinks = Array.from(nav.querySelectorAll('a[href^="#"]'));
-    const targets = navLinks
-      .map((link) => {
-        const selector = link.getAttribute("href");
-        const el = selector ? document.querySelector(selector) : null;
-        return el ? { link, el } : null;
-      })
-      .filter(Boolean);
-
-    if (targets.length) {
-      const spy = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const match = targets.find((item) => item.el === entry.target);
-            if (!match) return;
-            if (!entry.isIntersecting) {
-              match.link.classList.remove("is-current");
-              match.link.removeAttribute("aria-current");
-              return;
-            }
-            navLinks.forEach((link) => {
-              link.classList.remove("is-current");
-              link.removeAttribute("aria-current");
-            });
-            match.link.classList.add("is-current");
-            match.link.setAttribute("aria-current", "true");
-          });
-        },
-        { rootMargin: "-38% 0px -54% 0px", threshold: 0 }
-      );
-
-      targets.forEach((item) => spy.observe(item.el));
-    }
   }
 }

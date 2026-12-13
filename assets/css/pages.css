@@ -1390,6 +1390,17 @@
       padding: 36px 0 76px;
     }
 
+    .om-plat-bar {
+      padding: 4px;
+      gap: 3px;
+    }
+
+    .om-tab {
+      padding: 7px 11px;
+      min-height: 34px;
+      font-size: 13px;
+    }
+
     .home-hero {
       padding: 44px 0 60px;
     }

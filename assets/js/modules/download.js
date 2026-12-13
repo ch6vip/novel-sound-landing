@@ -124,9 +124,61 @@ function makeGuideButton(text, kind) {
   return btn;
 }
 
-function buildVersionRow(rel, platform) {
+function extractPreviewDetail(rel) {
+  if (!rel || !rel.prerelease || !rel.name) return "";
+  const m = rel.name.match(/[（(]([^）)]+)[）)]/);
+  return m ? ` (${m[1]})` : "";
+}
+
+function buildVersionRows(rel, platform) {
   const pkgs = (rel.packages || []).filter((p) => p.group === platform);
-  if (!pkgs.length) return null;
+  if (!pkgs.length) return [];
+
+  const tagNote = rel.latest
+    ? "最新正式版"
+    : rel.prerelease
+      ? `测试预览版${extractPreviewDetail(rel)}`
+      : "历史版本";
+
+  /* Multi-architecture platforms (macOS / Linux): emit one crisp row per arch so every arch has both proxy & direct links */
+  if (platform === "macos" || platform === "linux") {
+    return pkgs.map((pkg) => {
+      const article = document.createElement("article");
+      article.className = "om-entry";
+
+      const head = document.createElement("div");
+      head.className = "om-entry-head";
+
+      const archLabel =
+        pkg.id === "macos-arm64"
+          ? "Apple Silicon"
+          : pkg.id === "macos-x64"
+            ? "Intel x64"
+            : pkg.id === "linux-arch"
+              ? "Arch Linux"
+              : "x86_64";
+
+      const title = document.createElement("h3");
+      title.className = "om-entry-name";
+      title.textContent = `什锦铺 ${rel.tag} (${archLabel})`;
+      head.appendChild(title);
+
+      const meta = document.createElement("span");
+      meta.className = "om-entry-meta";
+      meta.textContent = `: ${tagNote} · ${pkg.compat} · ${pkg.size} · ${rel.date}`;
+      head.appendChild(meta);
+      article.appendChild(head);
+
+      const pills = document.createElement("div");
+      pills.className = "om-pills";
+      pills.appendChild(makePillLink("国内加速", pkg.url, { platform: pkg.id, proxy: true }));
+      pills.appendChild(makePillLink("GitHub 官方", pkg.url, { platform: pkg.id, direct: true }));
+      pills.appendChild(makePillLink("更新日志", rel.url));
+      if (rel.sha256Url) pills.appendChild(makePillLink("SHA256", rel.sha256Url));
+      article.appendChild(pills);
+      return article;
+    });
+  }
 
   const article = document.createElement("article");
   article.className = "om-entry";
@@ -136,11 +188,10 @@ function buildVersionRow(rel, platform) {
 
   const title = document.createElement("h3");
   title.className = "om-entry-name";
-  title.textContent = rel.prerelease ? `什锦铺 ${rel.tag}` : `什锦铺 ${rel.tag}`;
+  title.textContent = `什锦铺 ${rel.tag}`;
   head.appendChild(title);
 
   const primaryPkg = pkgs.find((p) => p.primary) || pkgs[0];
-  const tagNote = rel.latest ? "最新正式版" : rel.prerelease ? "测试预览版" : "历史版本";
   const compatShort =
     platform === "android"
       ? `Android 7.0+ · ${primaryPkg.size}`
@@ -163,7 +214,9 @@ function buildVersionRow(rel, platform) {
     pills.appendChild(makePillLink("国内加速", arm64.url, { platform: "android", proxy: true }));
     pills.appendChild(makePillLink("GitHub 官方", arm64.url, { platform: "android", direct: true }));
     if (arm32) {
-      pills.appendChild(makePillLink("32 位备用", arm32.url, { platform: "android32", proxy: true }));
+      const alt = makePillLink("32 位备用", arm32.url, { platform: "android32", proxy: true });
+      alt.title = `老旧 32 位安卓设备备用包（${arm32.size}）`;
+      pills.appendChild(alt);
     }
     pills.appendChild(makePillLink("更新日志", rel.url));
     pills.appendChild(makeGuideButton("文档", "android"));
@@ -172,20 +225,6 @@ function buildVersionRow(rel, platform) {
     pills.appendChild(makePillLink("GitHub 官方", primaryPkg.url, { platform: "windows", direct: true }));
     pills.appendChild(makePillLink("更新日志", rel.url));
     pills.appendChild(makePillLink("文档", "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md"));
-  } else if (platform === "macos") {
-    const arm = pkgs.find((p) => p.id === "macos-arm64");
-    const x64 = pkgs.find((p) => p.id === "macos-x64");
-    if (arm) pills.appendChild(makePillLink("Apple Silicon 加速", arm.url, { platform: "macos-arm64", proxy: true }));
-    if (x64) pills.appendChild(makePillLink("Intel 加速", x64.url, { platform: "macos-x64", proxy: true }));
-    if (arm) pills.appendChild(makePillLink("GitHub 官方", arm.url, { platform: "macos-arm64", direct: true }));
-    pills.appendChild(makePillLink("更新日志", rel.url));
-  } else if (platform === "linux") {
-    const tar = pkgs.find((p) => p.id === "linux");
-    const arch = pkgs.find((p) => p.id === "linux-arch");
-    if (tar) pills.appendChild(makePillLink("x86_64 加速", tar.url, { platform: "linux", proxy: true }));
-    if (arch) pills.appendChild(makePillLink("Arch 加速", arch.url, { platform: "linux-arch", proxy: true }));
-    if (tar) pills.appendChild(makePillLink("GitHub 官方", tar.url, { platform: "linux", direct: true }));
-    pills.appendChild(makePillLink("更新日志", rel.url));
   } else {
     pills.appendChild(makePillLink("国内加速", primaryPkg.url, { platform: primaryPkg.id, proxy: true }));
     pills.appendChild(makePillLink("GitHub 官方", primaryPkg.url, { platform: primaryPkg.id, direct: true }));
@@ -197,7 +236,7 @@ function buildVersionRow(rel, platform) {
   }
 
   article.appendChild(pills);
-  return article;
+  return [article];
 }
 
 async function initPlatformCatalog(detectedOS) {
@@ -252,8 +291,7 @@ async function initPlatformCatalog(detectedOS) {
     const visibleStable = expanded ? stableReleases : stableReleases.slice(0, INITIAL_VISIBLE_VERSIONS);
     const stableFrag = document.createDocumentFragment();
     visibleStable.forEach((rel) => {
-      const row = buildVersionRow(rel, platform);
-      if (row) stableFrag.appendChild(row);
+      buildVersionRows(rel, platform).forEach((row) => stableFrag.appendChild(row));
     });
     listEl.replaceChildren(stableFrag);
     bindDownloadLinks(listEl);
@@ -276,8 +314,7 @@ async function initPlatformCatalog(detectedOS) {
 
       const previewFrag = document.createDocumentFragment();
       previewReleases.forEach((rel) => {
-        const row = buildVersionRow(rel, platform);
-        if (row) previewFrag.appendChild(row);
+        buildVersionRows(rel, platform).forEach((row) => previewFrag.appendChild(row));
       });
       previewListEl.replaceChildren(previewFrag);
       bindDownloadLinks(previewListEl);

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>下载安装 — 什锦铺</title>
+<meta name="description" content="免费下载什锦铺（fqapp）各平台版本：Android、Windows、macOS、Linux 与 iOS 预览版，支持选择历史版本并提供国内加速与 GitHub 官方直链。">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light dark">
+<script>
+  (function () {
+    var theme = "light";
+    try {
+      var saved = localStorage.getItem("fq-landing-theme");
+      if (saved === "light" || saved === "dark") theme = saved;
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", theme);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#000000" : "#FFFFFF");
+  })();
+</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="下载安装 — 什锦铺">
+<meta property="og:description" content="什锦铺各平台与历史版本下载中心，提供国内加速与 GitHub 官方线路。">
+<!-- site-meta:start -->
+<meta property="og:image" content="https://raw.githubusercontent.com/ch6vip/fq-landing/main/assets/img/og.jpg">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/ch6vip/fq-landing/main/assets/img/og.jpg">
+<!-- site-meta:end -->
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="什锦铺首页">
+      <img src="assets/img/logo.webp" alt="" width="28" height="28">
+      <span class="brand-name">什锦铺</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="features.html">功能体验</a>
+      <a href="download.html" aria-current="page">下载安装</a>
+      <a href="faq.html">常见疑问</a>
+      <a href="community.html">社区与赞助</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色外观" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M21.5 12h-2.2M4.7 12H2.5M18.7 5.3l-1.5 1.5M6.8 17.2l-1.5 1.5M18.7 18.7l-1.5-1.5M6.8 6.8 5.3 5.3"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.5 8.5 0 1 0 11 11Z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm header-cta" href="#packages">获取应用</a>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="om-page" id="packages">
+    <div class="om-shell">
+      <h1 class="sr-only">什锦铺下载中心</h1>
+
+      <!-- Prominent Apple-clean Platform Switcher -->
+      <div class="om-top">
+        <span class="om-top-label" id="plat-switch-label">选择平台</span>
+        <div class="om-plat-bar" role="tablist" aria-labelledby="plat-switch-label" id="platform-tabs">
+          <button type="button" class="om-tab is-active" role="tab" aria-selected="true" data-plat-tab="android">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2"/><circle cx="10" cy="14.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+            <span>Android</span>
+          </button>
+          <button type="button" class="om-tab" role="tab" aria-selected="false" tabindex="-1" data-plat-tab="windows">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.8"/><path d="M7 16.5h6M10 13.5v3"/></svg>
+            <span>Windows</span>
+          </button>
+          <button type="button" class="om-tab" role="tab" aria-selected="false" tabindex="-1" data-plat-tab="macos">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4" width="14" height="9.5" rx="1.6"/><path d="M1.8 15.5h16.4"/></svg>
+            <span>macOS</span>
+          </button>
+          <button type="button" class="om-tab" role="tab" aria-selected="false" tabindex="-1" data-plat-tab="linux">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="m6.5 8 2.5 2-2.5 2M10.5 12h3"/></svg>
+            <span>Linux</span>
+          </button>
+          <button type="button" class="om-tab" role="tab" aria-selected="false" tabindex="-1" data-plat-tab="ios">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5.5" y="2.5" width="9" height="15" rx="2.2"/><path d="M8.5 5h3"/></svg>
+            <span>iOS</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary Stacked Stable Releases (hydrated dynamically per platform from releases.json; static fallback) -->
+      <section class="om-section" id="om-stable-section" aria-live="polite">
+        <h2 class="om-group-heading" id="om-group-heading">ARM 64 · 正式版</h2>
+
+        <div class="om-list" id="om-version-list">
+          <article class="om-entry" id="dl-android">
+            <div class="om-entry-head">
+              <h3 class="om-entry-name">什锦铺 <span data-version>v1.0.207</span></h3>
+              <span class="om-entry-meta">: 最新正式版 · Android 7.0+ · <span data-size="android">29.0 MB</span> · <time data-release-date datetime="2026-11-25T23:32:32.000Z">2026-11-26</time></span>
+            </div>
+            <div class="om-pills">
+              <a class="om-pill" data-download="android" data-download-proxy="true" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/app-arm64-v8a-release.apk">国内加速</a>
+              <a class="om-pill" data-download="android" data-download-direct="true" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/app-arm64-v8a-release.apk">GitHub 官方</a>
+              <a class="om-pill" data-download="android32" data-download-proxy="true" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/app-armeabi-v7a-release.apk">32 位备用（<span data-size="android32">28.6 MB</span>）</a>
+              <a class="om-pill" data-release href="https://github.com/ch6vip/novel-sound/releases/tag/v1.0.207">更新日志</a>
+              <button type="button" class="om-pill" data-guide-open="android">文档</button>
+            </div>
+          </article>
+
+          <article class="om-entry" id="dl-windows">
+            <div class="om-entry-head">
+              <h3 class="om-entry-name">什锦铺 Windows <span data-version>v1.0.207</span></h3>
+              <span class="om-entry-meta">: Windows 10 / 11 (x64) · 免安装 ZIP · <span data-size="windows">49.8 MB</span></span>
+            </div>
+            <div class="om-pills">
+              <a class="om-pill" data-download="windows" data-download-proxy="true" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/fqapp-windows-v1.0.207.zip">国内加速</a>
+              <a class="om-pill" data-download="windows" data-download-direct="true" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/fqapp-windows-v1.0.207.zip">GitHub 官方</a>
+              <a class="om-pill" data-release href="https://github.com/ch6vip/novel-sound/releases/tag/v1.0.207">更新日志</a>
+              <a class="om-pill" href="https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md">文档</a>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" class="om-more-btn" id="om-more-btn" hidden>展开更早正式版本</button>
+      </section>
+
+      <!-- Separated Preview / Testing Channel -->
+      <section class="om-section om-section-preview" id="om-preview-section" hidden aria-labelledby="om-preview-heading">
+        <h2 class="om-group-heading" id="om-preview-heading">测试预览版</h2>
+        <div class="om-list" id="om-preview-list"></div>
+      </section>
+
+      <!-- Other Resources (Clean omarea-style bottom block) -->
+      <section class="om-section om-section-other" aria-labelledby="om-other-heading">
+        <h2 class="om-group-heading" id="om-other-heading">其他资源</h2>
+
+        <div class="om-entry">
+          <div class="om-entry-head">
+            <h3 class="om-entry-name om-entry-name-sm">安装说明</h3>
+          </div>
+          <div class="om-pills">
+            <button type="button" class="om-pill" data-guide-open="android">Android 安装步骤</button>
+            <button type="button" class="om-pill" data-guide-open="windows">Windows 解压启动</button>
+            <a class="om-pill" href="https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md">Windows 排查文档</a>
+          </div>
+        </div>
+
+        <div class="om-entry">
+          <div class="om-entry-head">
+            <h3 class="om-entry-name om-entry-name-sm">仓库与社区</h3>
+          </div>
+          <div class="om-pills">
+            <a class="om-pill" href="https://github.com/ch6vip/novel-sound/releases">全部 Releases</a>
+            <a class="om-pill" href="https://github.com/ch6vip/novel-sound/issues/308">Linux / Arch #308</a>
+            <a class="om-pill" href="faq.html">常见疑问</a>
+            <a class="om-pill" href="community.html">QQ 交流群</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <a class="footer-brand" href="index.html">
+        <img src="assets/img/logo.webp" alt="" width="22" height="22">
+        <span>什锦铺</span>
+      </a>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="index.html">首页</a>
+        <a href="features.html">功能体验</a>
+        <a href="faq.html">常见疑问</a>
+        <a href="community.html">社区与赞助</a>
+        <a href="https://github.com/ch6vip/novel-sound">GitHub</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-legal">在线内容来自第三方，版权归各自权利人；本项目与内容提供方无隶属关系，不托管作品，不绕过付费或访问权限。书架、进度与缓存默认保存在设备本地。</p>
+      <p>© 2026 ch6vip · <a href="https://github.com/ch6vip/novel-sound/blob/master/LICENSE">GPL-3.0</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Minimal Install Guide Dialog -->
+<dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-dialog-title">
+  <div class="guide-card">
+    <div class="guide-head">
+      <h3 id="guide-dialog-title">安装说明</h3>
+      <button class="icon-btn" id="guide-dialog-close" type="button" aria-label="关闭说明">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="guide-content" id="guide-android-content">
+      <ol class="guide-steps">
+        <li>下载完 <code>app-arm64-v8a-release.apk</code>（老旧 32 位设备选 <code>armeabi-v7a</code>），在浏览器下载列表或文件管理器里点开。</li>
+        <li>系统如果弹窗询问，允许当前浏览器或文件管理器安装应用。</li>
+        <li>装完直接打开就能用；日后更新直接覆盖安装，不用先卸载，书架数据会原样保留。</li>
+      </ol>
+    </div>
+    <div class="guide-content" id="guide-windows-content" hidden>
+      <ol class="guide-steps">
+        <li>下载 <code data-windows-file>fqapp-windows-v1.0.207.zip</code> 后，右键选择「全部解压缩」放进独立文件夹。</li>
+        <li>保留解压目录里的全部 DLL 与资源文件，不要把 <code>fqapp.exe</code> 单独拖出去。</li>
+        <li>双击 <code>fqapp.exe</code> 启动，切勿在压缩软件预览窗口内直接运行。</li>
+      </ol>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

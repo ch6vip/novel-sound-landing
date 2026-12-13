@@ -11,21 +11,28 @@ if (!site.pathname.endsWith("/")) site.pathname += "/";
 
 const block = /<!-- site-meta:start -->[\s\S]*?<!-- site-meta:end -->/;
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
-const canonical = escape(site.href);
 const image = escape(new URL("assets/img/og.jpg", site).href);
 
-const page = new URL("../index.html", import.meta.url);
-let html = await readFile(page, "utf8");
-if (!block.test(html)) throw new Error("Site metadata block is missing from index.html.");
+const pages = ["index.html", "features.html", "download.html", "faq.html", "community.html"];
 
-html = html.replace(block, [
-  "<!-- site-meta:start -->",
-  `<link rel="canonical" href="${canonical}">`,
-  `<meta property="og:url" content="${canonical}">`,
-  `<meta property="og:image" content="${image}">`,
-  `<meta name="twitter:image" content="${image}">`,
-  "<!-- site-meta:end -->",
-].join("\n"));
+for (const name of pages) {
+  const pageUrl = new URL(`../${name}`, import.meta.url);
+  let html = await readFile(pageUrl, "utf8");
+  if (!block.test(html)) throw new Error(`Site metadata block is missing from ${name}.`);
 
-await writeFile(page, html);
-console.log(`Configured canonical URL and share image in index.html: ${site.href}`);
+  const canonicalUrl = name === "index.html" ? site.href : new URL(name, site).href;
+  const canonical = escape(canonicalUrl);
+
+  html = html.replace(block, [
+    "<!-- site-meta:start -->",
+    `<link rel="canonical" href="${canonical}">`,
+    `<meta property="og:url" content="${canonical}">`,
+    `<meta property="og:image" content="${image}">`,
+    `<meta name="twitter:image" content="${image}">`,
+    "<!-- site-meta:end -->",
+  ].join("\n"));
+
+  await writeFile(pageUrl, html);
+}
+
+console.log(`Configured canonical URLs and share images across ${pages.length} pages: ${site.href}`);

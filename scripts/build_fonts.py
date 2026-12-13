@@ -40,10 +40,17 @@ def main() -> int:
         print(f"source font dir not found: {SRC}", file=sys.stderr)
         return 1
     OUT.mkdir(parents=True, exist_ok=True)
-    page = (ROOT / "index.html").read_text(encoding="utf-8")
-    reader = re.search(r'<p class="demo-text"[^>]*>(.*?)</p>', page, flags=re.S)
+    reader = None
+    for page_name in ("features.html", "index.html"):
+        candidate = ROOT / page_name
+        if not candidate.exists():
+            continue
+        page = candidate.read_text(encoding="utf-8")
+        reader = re.search(r'<p class="demo-text"[^>]*>(.*?)</p>', page, flags=re.S)
+        if reader:
+            break
     if not reader:
-        print("reader sample not found in index.html", file=sys.stderr)
+        print("reader sample not found in features.html or index.html", file=sys.stderr)
         return 1
     reader_chars = "".join(sorted(set(html.unescape(reader.group(1))) | set(SAFETY)))
     mono_chars = "".join(sorted(set(SAFETY)))

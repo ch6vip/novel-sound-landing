@@ -1,0 +1,497 @@
+{
+  "repo": "ch6vip/novel-sound",
+  "latestTag": "v1.0.207",
+  "releases": [
+    {
+      "tag": "v1.0.207",
+      "name": "什锦铺 1.0.207",
+      "latest": true,
+      "prerelease": false,
+      "date": "2026-11-26",
+      "publishedAt": "2026-11-25T23:32:32Z",
+      "url": "https://github.com/ch6vip/novel-sound/releases/tag/v1.0.207",
+      "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/SHA256SUMS",
+      "packages": [
+        {
+          "file": "app-arm64-v8a-release.apk",
+          "size": "29.0 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/app-arm64-v8a-release.apk",
+          "id": "android",
+          "group": "android",
+          "title": "什锦铺 Android",
+          "compat": "Android 7.0+ · ARM64",
+          "note": "主流手机、平板与墨水屏默认选此包，更新可直接覆盖安装",
+          "primary": true
+        },
+        {
+          "file": "app-armeabi-v7a-release.apk",
+          "size": "28.6 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/app-armeabi-v7a-release.apk",
+          "id": "android32",
+          "group": "android",
+          "title": "什锦铺 Android 32 位",
+          "compat": "老旧 32 位设备备用 · armeabi-v7a",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-macos-arm64.zip",
+          "size": "32.9 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/fqapp-macos-arm64.zip",
+          "id": "macos-arm64",
+          "group": "macos",
+          "title": "什锦铺 for macOS (Apple Silicon)",
+          "compat": "macOS · M 系列芯片",
+          "note": "实验性桌面构建，如遇未签名提示请在系统设置中允许运行",
+          "primary": true
+        },
+        {
+          "file": "fqapp-macos-x64.zip",
+          "size": "34.3 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/fqapp-macos-x64.zip",
+          "id": "macos-x64",
+          "group": "macos",
+          "title": "什锦铺 for macOS (Intel)",
+          "compat": "macOS · Intel x64",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-windows-v1.0.207.zip",
+          "size": "49.8 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/fqapp-windows-v1.0.207.zip",
+          "id": "windows",
+          "group": "windows",
+          "title": "什锦铺 for Windows",
+          "compat": "Windows 10 / 11 (x64) · 免安装 ZIP",
+          "note": "右键全部解压到独立文件夹，双击 fqapp.exe 启动",
+          "docUrl": "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "tag": "preview",
+      "name": "最新预览版（1.0.207 @ 811a1be）",
+      "latest": false,
+      "prerelease": true,
+      "date": "2026-12-12",
+      "publishedAt": "2026-12-12T14:37:09Z",
+      "url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
+      "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS",
+      "packages": [
+        {
+          "file": "app-arm64-v8a-release.apk",
+          "size": "30.1 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-arm64-v8a-release.apk",
+          "id": "android",
+          "group": "android",
+          "title": "什锦铺 Android",
+          "compat": "Android 7.0+ · ARM64",
+          "note": "主流手机、平板与墨水屏默认选此包，更新可直接覆盖安装",
+          "primary": true
+        },
+        {
+          "file": "app-armeabi-v7a-release.apk",
+          "size": "29.8 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-armeabi-v7a-release.apk",
+          "id": "android32",
+          "group": "android",
+          "title": "什锦铺 Android 32 位",
+          "compat": "老旧 32 位设备备用 · armeabi-v7a",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-ios-v1.0.207-unsigned.ipa",
+          "size": "30.7 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-ios-v1.0.207-unsigned.ipa",
+          "id": "ios",
+          "group": "ios",
+          "title": "什锦铺 iOS (未签名)",
+          "compat": "iOS · 未签名 IPA（需自签安装）",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-linux-arch-v1.0.207-x86_64.pkg.tar.zst",
+          "size": "26.0 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-arch-v1.0.207-x86_64.pkg.tar.zst",
+          "id": "linux-arch",
+          "group": "linux",
+          "title": "什锦铺 for Arch Linux",
+          "compat": "Arch Linux · x86_64 pkg.tar.zst",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-linux-v1.0.207-x86_64.tar.zst",
+          "size": "26.0 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-v1.0.207-x86_64.tar.zst",
+          "id": "linux",
+          "group": "linux",
+          "title": "什锦铺 for Linux",
+          "compat": "Linux · x86_64 tar.zst",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-windows-v1.0.207.zip",
+          "size": "50.9 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-v1.0.207.zip",
+          "id": "windows",
+          "group": "windows",
+          "title": "什锦铺 for Windows",
+          "compat": "Windows 10 / 11 (x64) · 免安装 ZIP",
+          "note": "右键全部解压到独立文件夹，双击 fqapp.exe 启动",
+          "docUrl": "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.206",
+      "name": "什锦铺 1.0.206",
+      "latest": false,
+      "prerelease": false,
+      "date": "2026-11-25",
+      "publishedAt": "2026-11-25T05:28:09Z",
+      "url": "https://github.com/ch6vip/novel-sound/releases/tag/v1.0.206",
+      "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.206/SHA256SUMS",
+      "packages": [
+        {
+          "file": "app-arm64-v8a-release.apk",
+          "size": "29.0 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.206/app-arm64-v8a-release.apk",
+          "id": "android",
+          "group": "android",
+          "title": "什锦铺 Android",
+          "compat": "Android 7.0+ · ARM64",
+          "note": "主流手机、平板与墨水屏默认选此包，更新可直接覆盖安装",
+          "primary": true
+        },
+        {
+          "file": "app-armeabi-v7a-release.apk",
+          "size": "28.6 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.206/app-armeabi-v7a-release.apk",
+          "id": "android32",
+          "group": "android",
+          "title": "什锦铺 Android 32 位",
+          "compat": "老旧 32 位设备备用 · armeabi-v7a",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-macos-arm64.zip",
+          "size": "32.9 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.206/fqapp-macos-arm64.zip",
+          "id": "macos-arm64",
+          "group": "macos",
+          "title": "什锦铺 for macOS (Apple Silicon)",
+          "compat": "macOS · M 系列芯片",
+          "note": "实验性桌面构建，如遇未签名提示请在系统设置中允许运行",
+          "primary": true
+        },
+        {
+          "file": "fqapp-macos-x64.zip",
+          "size": "34.3 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.206/fqapp-macos-x64.zip",
+          "id": "macos-x64",
+          "group": "macos",
+          "title": "什锦铺 for macOS (Intel)",
+          "compat": "macOS · Intel x64",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-windows-v1.0.206.zip",
+          "size": "49.8 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.206/fqapp-windows-v1.0.206.zip",
+          "id": "windows",
+          "group": "windows",
+          "title": "什锦铺 for Windows",
+          "compat": "Windows 10 / 11 (x64) · 免安装 ZIP",
+          "note": "右键全部解压到独立文件夹，双击 fqapp.exe 启动",
+          "docUrl": "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.205",
+      "name": "什锦铺 1.0.205",
+      "latest": false,
+      "prerelease": false,
+      "date": "2026-11-18",
+      "publishedAt": "2026-11-18T08:53:19Z",
+      "url": "https://github.com/ch6vip/novel-sound/releases/tag/v1.0.205",
+      "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.205/SHA256SUMS",
+      "packages": [
+        {
+          "file": "app-arm64-v8a-release.apk",
+          "size": "46.3 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.205/app-arm64-v8a-release.apk",
+          "id": "android",
+          "group": "android",
+          "title": "什锦铺 Android",
+          "compat": "Android 7.0+ · ARM64",
+          "note": "主流手机、平板与墨水屏默认选此包，更新可直接覆盖安装",
+          "primary": true
+        },
+        {
+          "file": "app-armeabi-v7a-release.apk",
+          "size": "43.3 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.205/app-armeabi-v7a-release.apk",
+          "id": "android32",
+          "group": "android",
+          "title": "什锦铺 Android 32 位",
+          "compat": "老旧 32 位设备备用 · armeabi-v7a",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-windows-v1.0.205.zip",
+          "size": "49.5 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.205/fqapp-windows-v1.0.205.zip",
+          "id": "windows",
+          "group": "windows",
+          "title": "什锦铺 for Windows",
+          "compat": "Windows 10 / 11 (x64) · 免安装 ZIP",
+          "note": "右键全部解压到独立文件夹，双击 fqapp.exe 启动",
+          "docUrl": "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.204",
+      "name": "fqapp 1.0.204",
+      "latest": false,
+      "prerelease": false,
+      "date": "2026-11-12",
+      "publishedAt": "2026-11-11T22:54:23Z",
+      "url": "https://github.com/ch6vip/novel-sound/releases/tag/v1.0.204",
+      "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.204/SHA256SUMS",
+      "packages": [
+        {
+          "file": "app-arm64-v8a-release.apk",
+          "size": "44.1 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.204/app-arm64-v8a-release.apk",
+          "id": "android",
+          "group": "android",
+          "title": "什锦铺 Android",
+          "compat": "Android 7.0+ · ARM64",
+          "note": "主流手机、平板与墨水屏默认选此包，更新可直接覆盖安装",
+          "primary": true
+        },
+        {
+          "file": "app-armeabi-v7a-release.apk",
+          "size": "40.8 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.204/app-armeabi-v7a-release.apk",
+          "id": "android32",
+          "group": "android",
+          "title": "什锦铺 Android 32 位",
+          "compat": "老旧 32 位设备备用 · armeabi-v7a",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-windows-v1.0.204.zip",
+          "size": "49.0 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.204/fqapp-windows-v1.0.204.zip",
+          "id": "windows",
+          "group": "windows",
+          "title": "什锦铺 for Windows",
+          "compat": "Windows 10 / 11 (x64) · 免安装 ZIP",
+          "note": "右键全部解压到独立文件夹，双击 fqapp.exe 启动",
+          "docUrl": "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.203",
+      "name": "fqapp 1.0.203",
+      "latest": false,
+      "prerelease": false,
+      "date": "2026-11-12",
+      "publishedAt": "2026-11-11T22:07:23Z",
+      "url": "https://github.com/ch6vip/novel-sound/releases/tag/v1.0.203",
+      "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.203/SHA256SUMS",
+      "packages": [
+        {
+          "file": "app-arm64-v8a-release.apk",
+          "size": "44.1 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.203/app-arm64-v8a-release.apk",
+          "id": "android",
+          "group": "android",
+          "title": "什锦铺 Android",
+          "compat": "Android 7.0+ · ARM64",
+          "note": "主流手机、平板与墨水屏默认选此包，更新可直接覆盖安装",
+          "primary": true
+        },
+        {
+          "file": "app-armeabi-v7a-release.apk",
+          "size": "40.8 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.203/app-armeabi-v7a-release.apk",
+          "id": "android32",
+          "group": "android",
+          "title": "什锦铺 Android 32 位",
+          "compat": "老旧 32 位设备备用 · armeabi-v7a",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-windows-v1.0.203.zip",
+          "size": "49.0 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.203/fqapp-windows-v1.0.203.zip",
+          "id": "windows",
+          "group": "windows",
+          "title": "什锦铺 for Windows",
+          "compat": "Windows 10 / 11 (x64) · 免安装 ZIP",
+          "note": "右键全部解压到独立文件夹，双击 fqapp.exe 启动",
+          "docUrl": "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.202",
+      "name": "fqapp 1.0.202",
+      "latest": false,
+      "prerelease": false,
+      "date": "2026-11-12",
+      "publishedAt": "2026-11-11T20:05:55Z",
+      "url": "https://github.com/ch6vip/novel-sound/releases/tag/v1.0.202",
+      "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.202/SHA256SUMS",
+      "packages": [
+        {
+          "file": "app-arm64-v8a-release.apk",
+          "size": "44.1 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.202/app-arm64-v8a-release.apk",
+          "id": "android",
+          "group": "android",
+          "title": "什锦铺 Android",
+          "compat": "Android 7.0+ · ARM64",
+          "note": "主流手机、平板与墨水屏默认选此包，更新可直接覆盖安装",
+          "primary": true
+        },
+        {
+          "file": "app-armeabi-v7a-release.apk",
+          "size": "40.7 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.202/app-armeabi-v7a-release.apk",
+          "id": "android32",
+          "group": "android",
+          "title": "什锦铺 Android 32 位",
+          "compat": "老旧 32 位设备备用 · armeabi-v7a",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-windows-v1.0.202.zip",
+          "size": "49.0 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.202/fqapp-windows-v1.0.202.zip",
+          "id": "windows",
+          "group": "windows",
+          "title": "什锦铺 for Windows",
+          "compat": "Windows 10 / 11 (x64) · 免安装 ZIP",
+          "note": "右键全部解压到独立文件夹，双击 fqapp.exe 启动",
+          "docUrl": "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.200",
+      "name": "fqapp 1.0.200",
+      "latest": false,
+      "prerelease": false,
+      "date": "2026-11-02",
+      "publishedAt": "2026-11-02T05:07:21Z",
+      "url": "https://github.com/ch6vip/novel-sound/releases/tag/v1.0.200",
+      "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.200/SHA256SUMS",
+      "packages": [
+        {
+          "file": "app-arm64-v8a-release.apk",
+          "size": "36.2 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.200/app-arm64-v8a-release.apk",
+          "id": "android",
+          "group": "android",
+          "title": "什锦铺 Android",
+          "compat": "Android 7.0+ · ARM64",
+          "note": "主流手机、平板与墨水屏默认选此包，更新可直接覆盖安装",
+          "primary": true
+        },
+        {
+          "file": "app-armeabi-v7a-release.apk",
+          "size": "32.6 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.200/app-armeabi-v7a-release.apk",
+          "id": "android32",
+          "group": "android",
+          "title": "什锦铺 Android 32 位",
+          "compat": "老旧 32 位设备备用 · armeabi-v7a",
+          "note": "",
+          "primary": false
+        },
+        {
+          "file": "fqapp-windows-v1.0.200.zip",
+          "size": "43.5 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.200/fqapp-windows-v1.0.200.zip",
+          "id": "windows",
+          "group": "windows",
+          "title": "什锦铺 for Windows",
+          "compat": "Windows 10 / 11 (x64) · 免安装 ZIP",
+          "note": "右键全部解压到独立文件夹，双击 fqapp.exe 启动",
+          "docUrl": "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.121",
+      "name": "fqapp 1.0.121",
+      "latest": false,
+      "prerelease": false,
+      "date": "2026-10-17",
+      "publishedAt": "2026-10-16T16:13:19Z",
+      "url": "https://github.com/ch6vip/novel-sound/releases/tag/v1.0.121",
+      "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.121/SHA256SUMS",
+      "packages": [
+        {
+          "file": "app-release.apk",
+          "size": "33.0 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.121/app-release.apk",
+          "id": "android",
+          "group": "android",
+          "title": "什锦铺 Android 通用包",
+          "compat": "Android 7.0+ · APK",
+          "note": "",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "tag": "v1.0.96",
+      "name": "fqapp 1.0.96 — 短剧清晰度恢复 1080P",
+      "latest": false,
+      "prerelease": false,
+      "date": "2026-10-12",
+      "publishedAt": "2026-10-11T20:29:58Z",
+      "url": "https://github.com/ch6vip/novel-sound/releases/tag/v1.0.96",
+      "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.96/SHA256SUMS",
+      "packages": [
+        {
+          "file": "fqapp-1.0.96-arm64.apk",
+          "size": "31.2 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/v1.0.96/fqapp-1.0.96-arm64.apk",
+          "id": "android",
+          "group": "android",
+          "title": "什锦铺 Android 通用包",
+          "compat": "Android 7.0+ · APK",
+          "note": "",
+          "primary": true
+        }
+      ]
+    }
+  ]
+}

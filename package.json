@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
+    "check": "node scripts/verify.mjs",
     "fonts": "python scripts/build_fonts.py",
     "release": "node scripts/sync_release.mjs",
     "site": "node scripts/configure_site.mjs"

@@ -1,4 +1,4 @@
-/* Clean Apple Light (default) / Dark theme manager persisted across pages */
+/* Persist the selected light or dark theme across pages. */
 
 const THEME_KEY = "fq-landing-theme";
 const listeners = new Set();
@@ -33,7 +33,7 @@ export function applyTheme(theme, persist = false) {
 
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", next === "dark" ? "#000000" : "#FFFFFF");
+    meta.setAttribute("content", next === "dark" ? "#141311" : "#FAF9F6");
   }
 
   if (persist) {

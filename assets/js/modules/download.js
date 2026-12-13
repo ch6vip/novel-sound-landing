@@ -1,5 +1,7 @@
 /* Pure omarea-style platform tabs + stacked release rows + Home OS & mirror sync */
 
+import { showToast } from "./toast.js";
+
 const MIRROR_KEY = "fq-landing-mirror";
 export const PROXY_PREFIX = "https://gh-proxy.com/";
 
@@ -55,13 +57,19 @@ function bindDownloadLinks(scope = document) {
 
     if (link.hasAttribute("data-download-proxy")) {
       link.setAttribute("href", `${PROXY_PREFIX}${origin}`);
-      link.addEventListener("click", () => saveMirror("proxy"));
+      link.addEventListener("click", () => {
+        saveMirror("proxy");
+        showToast("已通过国内加速开始下载，并记住该线路");
+      });
       return;
     }
 
     if (link.hasAttribute("data-download-direct")) {
       link.setAttribute("href", origin);
-      link.addEventListener("click", () => saveMirror("github"));
+      link.addEventListener("click", () => {
+        saveMirror("github");
+        showToast("已通过 GitHub 官方直链开始下载，并记住该线路");
+      });
       return;
     }
 
@@ -141,13 +149,18 @@ function buildVersionRows(rel, platform) {
       : "历史版本";
 
   /* Multi-architecture platforms (macOS / Linux): emit one crisp row per arch so every arch has both proxy & direct links */
+  const badgeKind = rel.latest ? "latest" : rel.prerelease ? "preview" : "history";
+
   if (platform === "macos" || platform === "linux") {
     return pkgs.map((pkg) => {
       const article = document.createElement("article");
-      article.className = "om-entry";
+      article.className = rel.latest ? "om-entry is-latest" : "om-entry";
 
       const head = document.createElement("div");
       head.className = "om-entry-head";
+
+      const titleRow = document.createElement("div");
+      titleRow.className = "om-entry-title-row";
 
       const archLabel =
         pkg.id === "macos-arm64"
@@ -161,11 +174,17 @@ function buildVersionRows(rel, platform) {
       const title = document.createElement("h3");
       title.className = "om-entry-name";
       title.textContent = `什锦铺 ${rel.tag} (${archLabel})`;
-      head.appendChild(title);
+      titleRow.appendChild(title);
+
+      const badge = document.createElement("span");
+      badge.className = `om-badge om-badge-${badgeKind}`;
+      badge.textContent = tagNote;
+      titleRow.appendChild(badge);
+      head.appendChild(titleRow);
 
       const meta = document.createElement("span");
       meta.className = "om-entry-meta";
-      meta.textContent = `: ${tagNote} · ${pkg.compat} · ${pkg.size} · ${rel.date}`;
+      meta.textContent = `${pkg.compat} · ${pkg.size} · ${rel.date}`;
       head.appendChild(meta);
       article.appendChild(head);
 
@@ -181,15 +200,24 @@ function buildVersionRows(rel, platform) {
   }
 
   const article = document.createElement("article");
-  article.className = "om-entry";
+  article.className = rel.latest ? "om-entry is-latest" : "om-entry";
 
   const head = document.createElement("div");
   head.className = "om-entry-head";
 
+  const titleRow = document.createElement("div");
+  titleRow.className = "om-entry-title-row";
+
   const title = document.createElement("h3");
   title.className = "om-entry-name";
   title.textContent = `什锦铺 ${rel.tag}`;
-  head.appendChild(title);
+  titleRow.appendChild(title);
+
+  const badge = document.createElement("span");
+  badge.className = `om-badge om-badge-${badgeKind}`;
+  badge.textContent = tagNote;
+  titleRow.appendChild(badge);
+  head.appendChild(titleRow);
 
   const primaryPkg = pkgs.find((p) => p.primary) || pkgs[0];
   const compatShort =
@@ -201,7 +229,7 @@ function buildVersionRows(rel, platform) {
 
   const meta = document.createElement("span");
   meta.className = "om-entry-meta";
-  meta.textContent = `: ${tagNote} · ${compatShort} · ${rel.date}`;
+  meta.textContent = `${compatShort} · ${rel.date}`;
   head.appendChild(meta);
   article.appendChild(head);
 
@@ -373,6 +401,52 @@ async function initPlatformCatalog(detectedOS) {
   render(initialPlatform, { updateUrl: false });
 }
 
+function initHomePlatformStrip(detectedOS) {
+  const tabBar = document.getElementById("home-plat-tabs");
+  if (!tabBar) return;
+
+  const tabs = Array.from(tabBar.querySelectorAll("[data-home-plat]"));
+  const panels = Array.from(document.querySelectorAll("[data-home-plat-panel]"));
+  if (!tabs.length || !panels.length) return;
+
+  function activate(key, focusTab = false) {
+    tabs.forEach((tab) => {
+      const active = tab.getAttribute("data-home-plat") === key;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focusTab) tab.focus();
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.getAttribute("data-home-plat-panel") !== key;
+    });
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const key = tab.getAttribute("data-home-plat");
+      if (key) activate(key);
+    });
+  });
+
+  tabBar.addEventListener("keydown", (event) => {
+    const current = tabs.findIndex((t) => t.classList.contains("is-active"));
+    if (current === -1) return;
+    let next = null;
+    if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
+    else if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    const target = tabs[next].getAttribute("data-home-plat");
+    if (target) activate(target, true);
+  });
+
+  const initial = detectedOS === "windows" ? "windows" : detectedOS === "macos" || detectedOS === "linux" || detectedOS === "ios" ? "other" : "android";
+  activate(initial);
+}
+
 export function initDownloadHub() {
   const detectedOS = detectOS();
   const heroMirrorLink = document.getElementById("hero-mirror-link");
@@ -389,15 +463,19 @@ export function initDownloadHub() {
       heroWin.classList.add("btn-primary");
       heroAndroid.classList.remove("btn-primary");
       heroAndroid.classList.add("btn-secondary");
+      if (heroAndroid.parentNode && heroWin.parentNode === heroAndroid.parentNode) {
+        heroAndroid.parentNode.insertBefore(heroWin, heroAndroid);
+      }
     }
   }
 
   if (heroMirrorLink) {
     heroMirrorLink.textContent =
       savedMode === "proxy"
-        ? "已默认开启国内加速 · 前往下载页选择平台与历史版本 →"
-        : "当前直连 GitHub 官方 · 前往下载页选择平台与历史版本 →";
+        ? "已开启国内加速 · 前往下载页选择平台与历史版本"
+        : "直连 GitHub 官方 · 前往下载页选择平台与历史版本";
   }
 
+  initHomePlatformStrip(detectedOS);
   initPlatformCatalog(detectedOS);
 }

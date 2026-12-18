@@ -72,11 +72,11 @@
     },
     {
       "tag": "preview",
-      "name": "最新预览版（1.0.207 @ 4d1b4ea）",
+      "name": "最新预览版（1.0.207 @ 1eb85be）",
       "latest": false,
       "prerelease": true,
-      "date": "2026-12-17",
-      "publishedAt": "2026-12-17T15:06:32Z",
+      "date": "2026-12-18",
+      "publishedAt": "2026-12-18T02:53:55Z",
       "url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
       "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS",
       "packages": [

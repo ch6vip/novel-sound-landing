@@ -72,11 +72,11 @@
     },
     {
       "tag": "preview",
-      "name": "最新预览版（1.0.207 @ ad3b79e）",
+      "name": "最新预览版（1.0.207 @ 91a5a0f）",
       "latest": false,
       "prerelease": true,
       "date": "2026-12-19",
-      "publishedAt": "2026-12-19T06:59:20Z",
+      "publishedAt": "2026-12-19T13:00:57Z",
       "url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
       "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS",
       "packages": [
@@ -93,7 +93,7 @@
         },
         {
           "file": "app-armeabi-v7a-release.apk",
-          "size": "36.5 MB",
+          "size": "36.6 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-armeabi-v7a-release.apk",
           "id": "android32",
           "group": "android",

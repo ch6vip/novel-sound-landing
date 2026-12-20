@@ -72,17 +72,17 @@
     },
     {
       "tag": "preview",
-      "name": "最新预览版（1.0.207 @ 91a5a0f）",
+      "name": "最新预览版（1.0.207 @ 8e343e9）",
       "latest": false,
       "prerelease": true,
-      "date": "2026-12-19",
-      "publishedAt": "2026-12-19T13:00:57Z",
+      "date": "2026-12-20",
+      "publishedAt": "2026-12-20T09:59:27Z",
       "url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
       "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS",
       "packages": [
         {
           "file": "app-arm64-v8a-release.apk",
-          "size": "36.7 MB",
+          "size": "36.8 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-arm64-v8a-release.apk",
           "id": "android",
           "group": "android",

@@ -114,7 +114,7 @@ function addManifestEntry(rel, { isLatest = false } = {}) {
   const shaAsset = (rel.assets || []).find((a) => /^SHA256SUMS$/i.test(a.name));
   manifestEntries.push({
     tag: rel.tag_name,
-    name: rel.name || rel.tag_name,
+    name: (rel.name || rel.tag_name).replace(/^fqapp\b/i, "什锦铺"),
     latest: isLatest,
     prerelease: Boolean(rel.prerelease),
     date: formatDateCN(rel.published_at),
@@ -148,7 +148,7 @@ function escapeAttribute(value) {
   return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
 }
 
-const targetFiles = ["index.html", "download.html", "faq.html"];
+const targetFiles = ["index.html", "download.html"];
 const loaded = await Promise.all(
   targetFiles.map(async (name) => {
     const url = new URL(`../${name}`, import.meta.url);
@@ -172,7 +172,7 @@ for (const marker of requiredMarkers) {
 
 function updateHtml(html) {
   let next = html;
-  next = next.replace(/(<(?:span|code)\b[^>]*\bdata-version[^>]*>)[^<]*(<\/[^>]+>)/g,
+  next = next.replace(/(<(?:span|code|strong)\b[^>]*\bdata-version[^>]*>)[^<]*(<\/[^>]+>)/g,
     (_, open, close) => `${open}${latestStable.tag_name}${close}`);
   next = next.replace(/(<a\b[^>]*\bdata-download="([^"]+)"[^>]*\bhref=")[^"]*(")/g,
     (_, open, platform, close) => {

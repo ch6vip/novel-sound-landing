@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency multi-page contract and static integrity checker for fq-landing.
- * Verifies all 5 HTML pages, release sync markers, site-meta blocks, font subset
- * sample text, local asset references, duplicate IDs, CSS assets, and JS syntax.
+ * Zero-dependency 3-page contract and static integrity checker for fq-landing.
+ * Verifies all 3 HTML pages (index, download, sponsor), shared navigation,
+ * release sync markers, product content, site-meta blocks,
+ * local asset references, duplicate IDs, CSS assets, and JS syntax.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -32,7 +33,7 @@ async function collectFiles(dir, extensions) {
   return results;
 }
 
-const PAGES = ["index.html", "features.html", "download.html", "faq.html", "community.html"];
+const PAGES = ["index.html", "download.html", "sponsor.html"];
 const pageContents = new Map();
 
 function checkLocalRef(ref, sourceLabel) {
@@ -56,6 +57,17 @@ for (const pageName of PAGES) {
   /* site-meta block in every page */
   assert(/<!-- site-meta:start -->[\s\S]*?<!-- site-meta:end -->/.test(html), `site-meta block missing in ${pageName}`);
 
+  /* Shared 3-page navigation contract */
+  const navMatch = html.match(/<nav class="(?:main-nav|site-nav)"[^>]*>([\s\S]*?)<\/nav>/);
+  assert(Boolean(navMatch), `Primary nav missing in ${pageName}`);
+  if (navMatch) {
+    const navHrefs = [...navMatch[1].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert(navHrefs.includes("download.html"), `Primary nav missing download.html in ${pageName}`);
+    assert(navHrefs.includes("sponsor.html"), `Primary nav missing sponsor.html in ${pageName}`);
+    const hasHome = navHrefs.some((h) => h === "index.html" || h === "./" || h.startsWith("index.html#") || h.startsWith("#"));
+    assert(hasHome, `Primary nav missing home link in ${pageName}`);
+  }
+
   /* Per-page duplicate ID check */
   const seenIds = new Set();
   for (const match of html.matchAll(/\bid="([^"]+)"/g)) {
@@ -78,7 +90,7 @@ for (const pageName of PAGES) {
 }
 
 /* 1. sync_release.mjs contract checks across release pages */
-const releasePages = ["index.html", "download.html", "faq.html"];
+const releasePages = ["index.html", "download.html"];
 const combinedReleaseHtml = releasePages.map((p) => pageContents.get(p) || "").join("\n");
 
 const requiredMarkers = [
@@ -99,15 +111,15 @@ for (const marker of requiredMarkers) {
 }
 
 const regexContracts = [
-  { name: "data-version element", re: /<(?:span|code)\b[^>]*\bdata-version[^>]*>[^<]*<\/[^>]+>/g, min: 2 },
+  { name: "data-version element", re: /<(?:span|code|strong)\b[^>]*\bdata-version[^>]*>[^<]*<\/[^>]+>/g, min: 3 },
   { name: "data-download android", re: /<a\b[^>]*\bdata-download="android"[^>]*\bhref="[^"]+"/g, min: 2 },
   { name: "data-download android32", re: /<a\b[^>]*\bdata-download="android32"[^>]*\bhref="[^"]+"/g, min: 1 },
-  { name: "data-download windows", re: /<a\b[^>]*\bdata-download="windows"[^>]*\bhref="[^"]+"/g, min: 2 },
-  { name: "data-release link", re: /<a\b[^>]*\bdata-release\b[^>]*\bhref="[^"]+"/g, min: 2 },
+  { name: "data-download windows", re: /<a\b[^>]*\bdata-download="windows"[^>]*\bhref="[^"]+"/g, min: 1 },
+  { name: "data-release link", re: /<a\b[^>]*\bdata-release\b[^>]*\bhref="[^"]+"/g, min: 1 },
   { name: "data-windows-file", re: /<code\b[^>]*\bdata-windows-file[^>]*>[^<]*<\/code>/g, min: 1 },
-  { name: "data-size android", re: /<(?:span|li)\b[^>]*\bdata-size="android"[^>]*>[^<]*<\/[^>]+>/g, min: 2 },
+  { name: "data-size android", re: /<(?:span|li)\b[^>]*\bdata-size="android"[^>]*>[^<]*<\/[^>]+>/g, min: 1 },
   { name: "data-size android32", re: /<(?:span|li)\b[^>]*\bdata-size="android32"[^>]*>[^<]*<\/[^>]+>/g, min: 1 },
-  { name: "data-size windows", re: /<(?:span|li)\b[^>]*\bdata-size="windows"[^>]*>[^<]*<\/[^>]+>/g, min: 2 },
+  { name: "data-size windows", re: /<(?:span|li)\b[^>]*\bdata-size="windows"[^>]*>[^<]*<\/[^>]+>/g, min: 1 },
   { name: "data-release-date time", re: /<time\b[^>]*\bdata-release-date\b[^>]*\bdatetime="[^"]+"[^>]*>[^<]*<\/time>/g, min: 1 },
 ];
 for (const { name, re, min } of regexContracts) {
@@ -129,7 +141,12 @@ if (schemaMatch) {
   }
 }
 
-/* 3. releases.json manifest integrity */
+/* 3. Sponsor page contract: Afdian link and WeChat/Alipay QR present */
+const sponsorHtml = pageContents.get("sponsor.html") || "";
+assert(sponsorHtml.includes('href="https://afdian.com/a/ch6vip"'), "sponsor.html missing Afdian link https://afdian.com/a/ch6vip");
+assert(sponsorHtml.includes('id="qr"') && sponsorHtml.includes('src="assets/img/support.webp"'), "sponsor.html missing QR section #qr or assets/img/support.webp");
+
+/* 4. releases.json manifest integrity */
 const manifestPath = join(root, "assets", "data", "releases.json");
 assert(existsSync(manifestPath), "Missing release manifest: assets/data/releases.json");
 if (existsSync(manifestPath)) {
@@ -149,12 +166,27 @@ if (existsSync(manifestPath)) {
   }
 }
 
-/* 4. build_fonts.py sample paragraph in features.html */
-const featuresHtml = pageContents.get("features.html") || "";
-const demoMatch = featuresHtml.match(/<p class="demo-text"[^>]*>(.*?)<\/p>/s);
-assert(Boolean(demoMatch && demoMatch[1].trim().length > 20), "build_fonts.py .demo-text paragraph missing in features.html");
+/* 5. Reader/hero content sample in index.html */
+const demoMatch = indexHtml.match(/<p class="demo-text"[^>]*>(.*?)<\/p>/s) || indexHtml.match(/<figure class="reader-demo"[^>]*>/);
+assert(Boolean(demoMatch), "index.html missing reader/hero showcase section");
 
-/* 4. CSS local asset references */
+/* 6. Three-page product content contract */
+for (const term of ["legado", "Flutter", "Rust"]) {
+  assert(indexHtml.includes(term), `index.html missing required product term: ${term}`);
+}
+for (const term of ["非官方第三方客户端", "番茄", "用户本人账号"]) {
+  assert(indexHtml.includes(term), `index.html missing required disclaimer term: ${term}`);
+}
+assert((indexHtml.match(/<article class="cell">/g) || []).length >= 5, "index.html must list all five channels as cells");
+
+const downloadHtml = pageContents.get("download.html") || "";
+for (const platform of ["android", "windows", "macos", "linux", "ios"]) {
+  assert(downloadHtml.includes(`data-platform="${platform}"`), `download.html missing platform tab: ${platform}`);
+}
+assert(downloadHtml.includes('data-asset="ios"'), "download.html missing iOS package row");
+assert(!/<a\b[^>]*\bdata-asset="ios"[^>]*\bdata-download=/.test(downloadHtml), "iOS package row must not use data-download (sync_release contract)");
+
+/* 6. CSS local asset references */
 const cssFiles = await collectFiles(join(root, "assets", "css"), [".css"]);
 assert(cssFiles.length > 0, "No CSS files found under assets/css");
 for (const cssFile of cssFiles) {
@@ -167,7 +199,7 @@ for (const cssFile of cssFiles) {
   }
 }
 
-/* 5. JS/MJS syntax checks */
+/* 7. JS/MJS syntax checks */
 const jsFiles = [
   ...(await collectFiles(join(root, "assets", "js"), [".js", ".mjs"])),
   ...(await collectFiles(join(root, "scripts"), [".js", ".mjs"])),

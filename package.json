@@ -2,7 +2,7 @@
   "name": "fq-landing",
   "version": "1.0.0",
   "private": true,
-  "description": "什锦铺（fqapp）产品落地页 — 静态站点，无构建依赖",
+  "description": "什锦铺产品落地页 — 静态站点，无构建依赖",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",

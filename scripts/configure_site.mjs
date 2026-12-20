@@ -13,7 +13,7 @@ const block = /<!-- site-meta:start -->[\s\S]*?<!-- site-meta:end -->/;
 const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
 const image = escape(new URL("assets/img/og.jpg", site).href);
 
-const pages = ["index.html", "features.html", "download.html", "faq.html", "community.html"];
+const pages = ["index.html", "download.html", "sponsor.html"];
 
 for (const name of pages) {
   const pageUrl = new URL(`../${name}`, import.meta.url);

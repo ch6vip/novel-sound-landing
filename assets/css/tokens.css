@@ -1,129 +1,88 @@
-/* ═══════════════════════════════════════════════════════════════
-   什锦铺 · Readest-Inspired Warm Ivory Reading Studio Tokens
-   Warm Paper Default + Restful Warm Charcoal Dark Mode
-   ═══════════════════════════════════════════════════════════════ */
+/* 什锦铺 · 官网设计令牌（复刻 Flutify 设计语言，适配珊瑚红品牌色）
+   Design language studied from cloudflare.com, openai.com and chatgpt.com
+   (spacing, type scale, motion curves, interaction patterns). */
 
-@layer reset, tokens, base, components, pages, overrides;
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-2: #fbfbfa;
+  --bg-3: #f5f5f4;
+  --surface: #ffffff;
+  --fg: #0d0d0d;
+  --fg-2: #5d5d5d;
+  --fg-3: #8a8a8a;
+  --line: #0d0d0d14;
+  --line-2: #0d0d0d29;
+  --corner: #e4e4e4;
+  --dots: #0d0d0d12;
+  --shadow-soft: 0 4px 16px #0000000d;
+  --shadow-pop: 0 2px 8px #00000014, 0 4px 16px #0000000f, 0 0 0 1px #0000000a;
 
-@layer tokens {
-  @font-face {
-    font-family: "Noto Serif SC Display";
-    src: url("../fonts/NotoSerifSC-Display-subset.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
-  }
+  /* 什锦铺品牌色（珊瑚红经典主题 #E0442D） */
+  --g-100: #ff9a80;
+  --g-200: #e0442d;
+  --g-300: #c73822;
+  --g-400: #8f2415;
+  --accent: #c93c26;
+  --on-accent: #fff7f4;
+  --hero-a: #e64931;
+  --hero-b: #9b2516;
+  --selection: #ffd9cf;
 
-  @font-face {
-    font-family: "Noto Serif SC Reader";
-    src: url("../fonts/NotoSerifSC-Regular-subset.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
-  }
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
 
-  @font-face {
-    font-family: "Roboto Mono";
-    src: url("../fonts/RobotoMono-Medium.woff2") format("woff2");
-    font-weight: 500;
-    font-style: normal;
-    font-display: swap;
-  }
+  /* type scale */
+  --h1: 2.5rem;  --h1-hero: 2.75rem;
+  --h2: 2rem;
+  --h3: 1.125rem;
+  --lead: 1.0625rem;
+  --lh-tight: 1.04;
+  --track: -.025em;
 
-  /* ── Default: Warm Ivory Paper ── */
-  :root {
-    color-scheme: light;
+  --space: .25rem;
+  --pad-x: calc(var(--space) * 4);
+  --max: 1200px;
+  --header-h: 64px;
 
-    --font-display: "Noto Serif SC Display", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, serif;
-    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-serif: "Noto Serif SC Reader", "Songti SC", "STSong", Georgia, serif;
-    --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --r-sm: .375rem; --r-md: .5rem; --r-lg: .75rem; --r-xl: 1rem; --r-2xl: 1.5rem; --r-full: 9999px;
 
-    --bg: #faf9f6;
-    --bg-tint: #f2efe8;
-    --surface: #f2efe8;
-    --surface-elevated: #ffffff;
-    --surface-hover: #eae5db;
-    --header-bg: rgba(250, 249, 246, 0.88);
+  /* motion */
+  --ease-std: cubic-bezier(.4, 0, .2, 1);
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-soft: cubic-bezier(.17, .17, .3, 1);
+  --ease-press: cubic-bezier(.55, .085, .68, .53);
+  --ease-ring: cubic-bezier(.25, .46, .45, .94);
+}
 
-    --ink: #1c1917;
-    --ink-2: #57534e;
-    --muted: #7d7770;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --dark: 1; }
+}
+:root[data-theme="dark"] { --dark: 1; }
 
-    --border: rgba(28, 25, 23, 0.09);
-    --border-strong: rgba(28, 25, 23, 0.16);
-    --border-accent: rgba(220, 69, 48, 0.26);
-    --card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92);
-
-    --accent: #dc4530;
-    --accent-soft: rgba(220, 69, 48, 0.09);
-    --accent-ink: #bf3623;
-
-    --btn-bg: #1c1917;
-    --btn-bg-hover: #332e2a;
-    --btn-ink: #faf9f6;
-    --btn-sec-bg: #ffffff;
-    --btn-sec-hover: #f2efe8;
-
-    --bezel-top: #302d29;
-    --bezel-mid: #1a1816;
-    --bezel-bot: #11100e;
-    --bezel-rim: rgba(255, 255, 255, 0.16);
-
-    --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.04);
-    --shadow-sm: 0 2px 6px rgba(28, 25, 23, 0.035), 0 10px 24px -12px rgba(28, 25, 23, 0.08);
-    --shadow-float: 0 4px 14px -4px rgba(28, 25, 23, 0.06), 0 20px 48px -24px rgba(28, 25, 23, 0.15);
-    --shadow-device: 0 2px 5px rgba(28, 25, 23, 0.16), 0 16px 30px -14px rgba(28, 25, 23, 0.24), 0 30px 56px -24px rgba(28, 25, 23, 0.28);
-
-    --r-stage: 22px;
-    --r-card: 18px;
-    --r-sm: 10px;
-    --r-pill: 999px;
-
-    --container-max: 1140px;
-    --gutter: clamp(20px, 4vw, 36px);
-    --header-h: 62px;
-    --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  /* ── Optional: Restful Study Dark ── */
-  :root[data-theme="dark"] {
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
-
-    --bg: #141311;
-    --bg-tint: #1b1917;
-    --surface: #201e1b;
-    --surface-elevated: #262320;
-    --surface-hover: #2f2b27;
-    --header-bg: rgba(20, 19, 17, 0.88);
-
-    --ink: #f5f2eb;
-    --ink-2: #b8b2a7;
-    --muted: #8e887e;
-
-    --border: rgba(245, 242, 235, 0.095);
-    --border-strong: rgba(245, 242, 235, 0.18);
-    --border-accent: rgba(237, 107, 85, 0.34);
-    --card-highlight: inset 0 1px 0 rgba(245, 242, 235, 0.06);
-
-    --accent: #ed6b55;
-    --accent-soft: rgba(237, 107, 85, 0.16);
-    --accent-ink: #f48572;
-
-    --btn-bg: #f5f2eb;
-    --btn-bg-hover: #ffffff;
-    --btn-ink: #171513;
-    --btn-sec-bg: rgba(245, 242, 235, 0.06);
-    --btn-sec-hover: rgba(245, 242, 235, 0.11);
-
-    --bezel-top: #383530;
-    --bezel-mid: #1c1a18;
-    --bezel-bot: #0c0b0a;
-    --bezel-rim: rgba(245, 242, 235, 0.16);
-
-    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32), 0 8px 22px -8px rgba(0, 0, 0, 0.45);
-    --shadow-float: 0 24px 60px -22px rgba(0, 0, 0, 0.74);
-    --shadow-device: 0 2px 6px rgba(0, 0, 0, 0.5), 0 18px 34px -12px rgba(0, 0, 0, 0.72), 0 36px 72px -24px rgba(0, 0, 0, 0.86);
+    --bg: #0d0d0d; --bg-2: #141414; --bg-3: #212121; --surface: #171717;
+    --fg: #f3f3f3; --fg-2: #afafaf; --fg-3: #8a8a8a;
+    --line: #ffffff1a; --line-2: #ffffff33; --corner: #2e2e2e; --dots: #ffffff10;
+    --shadow-soft: 0 4px 16px #00000066; --shadow-pop: 0 4px 20px #0000004d, 0 0 0 1px #ffffff14;
+    --accent: #ff7a62; --hero-a: #b93420; --hero-b: #61160d; --selection: #5a1c12;
   }
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0d0d; --bg-2: #141414; --bg-3: #212121; --surface: #171717;
+  --fg: #f3f3f3; --fg-2: #afafaf; --fg-3: #8a8a8a;
+  --line: #ffffff1a; --line-2: #ffffff33; --corner: #2e2e2e; --dots: #ffffff10;
+  --shadow-soft: 0 4px 16px #00000066; --shadow-pop: 0 4px 20px #0000004d, 0 0 0 1px #ffffff14;
+  --accent: #ff7a62; --hero-a: #b93420; --hero-b: #61160d; --selection: #5a1c12;
+}
+
+@media (min-width: 48rem) {
+  :root { --h1: 3.5rem; --h1-hero: 4rem; --h2: 3rem; --h3: 1.2rem; --lead: 1.125rem; --header-h: 72px; }
+}
+@media (min-width: 64rem) { :root { --pad-x: calc(var(--space) * 6); } }
+@media (min-width: 80rem) { :root { --pad-x: calc(var(--space) * 8); } }

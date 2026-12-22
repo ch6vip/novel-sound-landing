@@ -32,6 +32,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: npm run release
 
+      - name: Verify generated pages before publishing
+        run: npm run check
+
       - name: Commit and push if updated
         run: |
           if git diff --quiet -- index.html download.html assets/data/releases.json; then

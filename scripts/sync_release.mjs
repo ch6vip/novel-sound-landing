@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 
+import { renderReleasePage } from "./release_pages.mjs";
+
 const repo = "ch6vip/novel-sound";
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "fq-landing" };
 if (process.env.GITHUB_TOKEN) {
@@ -84,23 +86,18 @@ const files = {
   android32: "app-armeabi-v7a-release.apk",
   windows: `fqapp-windows-${latestStable.tag_name}.zip`,
 };
-const downloads = {};
-const sizes = {};
-for (const [platform, name] of Object.entries(files)) {
+for (const name of Object.values(files)) {
   const asset = latestStable.assets.find((item) => item.name === name);
   if (!asset) throw new Error(`Release ${latestStable.tag_name} is missing ${name}`);
   if (!Number.isSafeInteger(asset.size) || asset.size <= 0) {
     throw new Error(`Release asset has an invalid size: ${name}`);
   }
-  downloads[platform] = asset.browser_download_url;
-  sizes[platform] = formatSizeMB(asset.size);
 }
 
 const published = new Date(latestStable.published_at);
 if (!latestStable.published_at || Number.isNaN(published.getTime())) {
   throw new Error("Release publication date is missing or invalid.");
 }
-const releaseDate = formatDateCN(latestStable.published_at);
 
 /* Build structured releases manifest (latest stable first, optional preview, then recent stable versions) */
 const manifestEntries = [];
@@ -114,7 +111,7 @@ function addManifestEntry(rel, { isLatest = false } = {}) {
   const shaAsset = (rel.assets || []).find((a) => /^SHA256SUMS$/i.test(a.name));
   manifestEntries.push({
     tag: rel.tag_name,
-    name: rel.name || rel.tag_name,
+    name: (rel.name || rel.tag_name).replace(/^fqapp\b/i, "什锦铺"),
     latest: isLatest,
     prerelease: Boolean(rel.prerelease),
     date: formatDateCN(rel.published_at),
@@ -135,20 +132,9 @@ for (const rel of allReleases) {
   }
 }
 
-const dataDir = new URL("../assets/data/", import.meta.url);
-await mkdir(dataDir, { recursive: true });
-const manifestPath = new URL("../assets/data/releases.json", import.meta.url);
-await writeFile(
-  manifestPath,
-  `${JSON.stringify({ repo, latestTag: latestStable.tag_name, releases: manifestEntries }, null, 2)}\n`
-);
+const manifest = { repo, latestTag: latestStable.tag_name, releases: manifestEntries };
 
-/* Update static HTML fallback pages */
-function escapeAttribute(value) {
-  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
-}
-
-const targetFiles = ["index.html", "download.html", "faq.html"];
+const targetFiles = ["index.html", "download.html"];
 const loaded = await Promise.all(
   targetFiles.map(async (name) => {
     const url = new URL(`../${name}`, import.meta.url);
@@ -163,48 +149,19 @@ const requiredMarkers = [
   "data-windows-file",
   "data-release",
   "data-release-date",
-  ...Object.keys(downloads).map((platform) => `data-download="${platform}"`),
-  ...Object.keys(sizes).map((platform) => `data-size="${platform}"`),
+  ...Object.keys(files).map((platform) => `data-download="${platform}"`),
+  ...Object.keys(files).map((platform) => `data-size="${platform}"`),
 ];
 for (const marker of requiredMarkers) {
   if (!combined.includes(marker)) throw new Error(`Site HTML is missing release field: ${marker}`);
 }
 
-function updateHtml(html) {
-  let next = html;
-  next = next.replace(/(<(?:span|code)\b[^>]*\bdata-version[^>]*>)[^<]*(<\/[^>]+>)/g,
-    (_, open, close) => `${open}${latestStable.tag_name}${close}`);
-  next = next.replace(/(<a\b[^>]*\bdata-download="([^"]+)"[^>]*\bhref=")[^"]*(")/g,
-    (_, open, platform, close) => {
-      if (!downloads[platform]) throw new Error(`Unknown download platform: ${platform}`);
-      return open + escapeAttribute(downloads[platform]) + close;
-    });
-  next = next.replace(/(<a\b[^>]*\bdata-release\b[^>]*\bhref=")[^"]*(")/g,
-    (_, open, close) => open + escapeAttribute(latestStable.html_url) + close);
-  next = next.replace(/(<code\b[^>]*\bdata-windows-file[^>]*>)[^<]*(<\/code>)/g,
-    (_, open, close) => open + files.windows + close);
-  next = next.replace(/(<(?:span|li)\b[^>]*\bdata-size="([^"]+)"[^>]*>)[^<]*(<\/[^>]+>)/g,
-    (_, open, platform, close) => {
-      if (!sizes[platform]) throw new Error(`Unknown package size: ${platform}`);
-      return open + sizes[platform] + close;
-    });
-  next = next.replace(/(<time\b[^>]*\bdata-release-date\b[^>]*\bdatetime=")[^"]*("[^>]*>)[^<]*(<\/time>)/g,
-    (_, open, middle, close) => open + published.toISOString() + middle + releaseDate + close);
-  next = next.replace(/(<script\b[^>]*\bid="app-schema"[^>]*>)[\s\S]*?(<\/script>)/,
-    (block, open, close) => {
-      const schema = JSON.parse(block.slice(open.length, -close.length));
-      schema.softwareVersion = latestStable.tag_name.slice(1);
-      schema.downloadUrl = latestStable.html_url;
-      return `${open}\n${JSON.stringify(schema, null, 2)}\n${close}`;
-    });
-  return next;
-}
-
-for (const item of loaded) {
-  const updated = updateHtml(item.html);
-  if (updated !== item.html) {
-    await writeFile(item.url, updated);
-  }
+const pages = loaded.map((item) => ({ ...item, updated: renderReleasePage(item.html, manifest) }));
+const dataDir = new URL("../assets/data/", import.meta.url);
+await mkdir(dataDir, { recursive: true });
+await writeFile(new URL("releases.json", dataDir), JSON.stringify(manifest, null, 2) + "\n");
+for (const { url, html, updated } of pages) {
+  if (updated !== html) await writeFile(url, updated);
 }
 
 console.log(`Synced ${latestStable.tag_name} across ${targetFiles.join(", ")} and wrote ${manifestEntries.length} releases to assets/data/releases.json.`);

@@ -2,11 +2,12 @@
   "name": "fq-landing",
   "version": "1.0.0",
   "private": true,
-  "description": "什锦铺（fqapp）产品落地页 — 静态站点，无构建依赖",
+  "description": "什锦铺产品落地页 — 静态站点，无构建依赖",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "start": "node scripts/serve.mjs",
     "check": "node scripts/verify.mjs",
+    "test": "npm run check && node --test tests/release_sync.test.mjs",
     "fonts": "python scripts/build_fonts.py",
     "release": "node scripts/sync_release.mjs",
     "site": "node scripts/configure_site.mjs"

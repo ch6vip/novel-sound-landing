@@ -43,11 +43,11 @@ SAFETY = (
 )
 
 DISPLAY_EXTRA = (
-    "什锦铺功能体验下载安装常见疑问社区与赞助预览图片"
-    "浅色深色墨水屏外观正式版测试历史版本步骤解压启动说明"
+    "什锦铺首页下载赞助正式版预览版历史版本安装步骤解压启动说明"
+    "浅色深色墨水屏外观双风格爱发电预览图片"
 )
 
-PAGES = ("index.html", "features.html", "download.html", "faq.html", "community.html")
+PAGES = ("index.html", "download.html", "sponsor.html")
 
 
 def strip_tags(raw: str) -> str:

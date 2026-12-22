@@ -1,37 +1,23 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>什锦铺 — 小说、听书、短剧、漫画，一个就够</title>
-<meta name="description" content="什锦铺（fqapp）是一款免费开源的阅读与追剧应用，支持 Android 与 Windows。小说、听书、短剧、漫剧、漫画收在一个书架里，支持导入 TXT / EPUB，无需注册，数据留在本地。">
-<meta name="theme-color" content="#FAF9F6">
+<title>什锦铺 · 小说、听书、短剧、漫剧、漫画聚合应用</title>
+<meta name="description" content="什锦铺是免费开源的本地优先阅读与追剧应用，聚合小说、听书、短剧、漫剧、漫画五大频道，支持 TXT / EPUB 导入与 legado 书源，Flutter 界面搭配 Rust 核心，墨水屏优化与多平台客户端。">
+<meta name="theme-color" content="#fffefa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151516" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
-<script>
-  (function () {
-    var theme = "light";
-    try {
-      var saved = localStorage.getItem("fq-landing-theme");
-      if (saved === "light" || saved === "dark") theme = saved;
-    } catch (e) {}
-    document.documentElement.setAttribute("data-theme", theme);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#141311" : "#FAF9F6");
-  })();
-</script>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/NotoSerifSC-Display-subset.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/NotoSerifSC-Regular-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/shots.css">
+<script>try{var t=localStorage.getItem('fq-landing-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="什锦铺 — 小说、听书、短剧、漫画，一个就够">
-<meta property="og:description" content="免费开源的阅读与追剧应用，支持 Android 与 Windows。可导入 TXT / EPUB，不用注册，打开就能看。">
+<meta property="og:title" content="什锦铺 · 小说、听书、短剧、漫剧、漫画聚合应用">
+<meta property="og:description" content="免费开源的本地优先阅读与追剧应用，五大频道一个书架，支持 TXT / EPUB 本地导入、legado 书源与多平台下载。">
 <!-- site-meta:start -->
 <meta property="og:image" content="https://raw.githubusercontent.com/ch6vip/fq-landing/main/assets/img/og.jpg">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/ch6vip/fq-landing/main/assets/img/og.jpg">
@@ -41,16 +27,14 @@
 <meta property="og:image:alt" content="什锦铺：小说、听书、短剧、漫剧、漫画聚合应用">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
-
 <script type="application/ld+json" id="app-schema">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "什锦铺",
-  "alternateName": "fqapp",
-  "description": "支持 Android 与 Windows 的免费开源阅读与追剧应用，聚合小说、听书、短剧、漫剧、漫画，支持导入 TXT / EPUB。",
+  "description": "免费开源的本地优先阅读与追剧应用，聚合小说、听书、短剧、漫剧、漫画，支持 TXT / EPUB 导入、legado 书源与多平台客户端。",
   "applicationCategory": "MultimediaApplication",
-  "operatingSystem": "Android 7.0+, Windows 10, Windows 11",
+  "operatingSystem": "Android 7.0+, Windows 10, Windows 11, macOS, Linux, iOS (preview)",
   "softwareVersion": "1.0.207",
   "inLanguage": "zh-CN",
   "isAccessibleForFree": true,
@@ -68,277 +52,250 @@
 }
 </script>
 </head>
-<body>
-<a class="skip" href="#main">跳到主要内容</a>
+<body class="page-index">
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-android" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2"></rect><path d="M10 6.5h4M11 18h2"></path></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v7H4zM13 14h7v7h-7z"></path></symbol>
+  <symbol id="i-macos" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="2"></rect><path d="M2.5 19h19"></path></symbol>
+  <symbol id="i-linux" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="m7 9 3 3-3 3M13 15h4"></path></symbol>
+  <symbol id="i-ios" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"></rect><path d="M10 5h4M11 18.5h2"></path></symbol>
+</svg>
 
-<header class="site-header" id="site-header">
-  <div class="container header-inner">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header" id="top">
+  <div class="header-inner">
     <a class="brand" href="index.html" aria-label="什锦铺首页">
-      <img src="assets/img/logo.webp" alt="" width="26" height="26">
-      <span class="brand-name">什锦铺</span>
+      <img src="assets/img/logo.svg" alt="" width="28" height="28"><span>什锦铺</span>
     </a>
-
-    <nav class="site-nav" id="site-nav" aria-label="主导航">
+    <nav class="main-nav" aria-label="主导航">
+      <span class="nav-pill" aria-hidden="true"></span>
       <a href="index.html" aria-current="page">首页</a>
-      <a href="features.html">功能体验</a>
-      <a href="download.html">下载安装</a>
-      <a href="faq.html">常见疑问</a>
-      <a href="community.html">社区与赞助</a>
+      <a href="#channels">频道</a>
+      <a href="#reader">试读</a>
+      <a href="#features">功能</a>
+      <a href="#screenshots">界面</a>
+      <a href="download.html">下载</a>
+      <a href="sponsor.html">赞助</a>
     </nav>
-
     <div class="header-actions">
-      <a class="header-gh" href="https://github.com/ch6vip/novel-sound">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-      <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="切换到深色外观" aria-pressed="false">
-        <i class="i-sun" data-lucide="sun" aria-hidden="true"></i>
-        <i class="i-moon" data-lucide="moon" aria-hidden="true"></i>
+      <button class="icon-btn theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
       </button>
-      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="site-nav">
-        <i class="i-menu" data-lucide="menu" aria-hidden="true"></i>
-        <i class="i-close" data-lucide="x" aria-hidden="true"></i>
+      <a class="icon-btn hide-sm" href="https://github.com/ch6vip/novel-sound" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源码"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.17c-3.24.7-3.92-1.37-3.92-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.32 3.19 1.18a11.06 11.06 0 0 1 5.8 0c2.22-1.5 3.19-1.18 3.19-1.18.63 1.6.23 2.79.11 3.08.74.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.14v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+      <a class="btn btn-solid hide-sm" href="download.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载应用</a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
       </button>
     </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="移动端导航">
+      <a href="#channels">频道</a>
+      <a href="#reader">试读</a>
+      <a href="#features">功能</a>
+      <a href="#screenshots">界面</a>
+      <a href="download.html">下载</a>
+      <a href="sponsor.html">赞助</a>
+      <a href="https://github.com/ch6vip/novel-sound" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
   </div>
 </header>
 
 <main id="main">
-  <section class="home-hero">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="container hero-intro">
-      <p class="hero-kicker">
-        <span class="status-mark" aria-hidden="true"></span>
-        <span>免费开源 · 本地优先</span>
-        <span class="sep" aria-hidden="true">/</span>
-        <span class="kicker-ver" data-version>v1.0.207</span>
-      </p>
+  <section class="hero-wrap landscape">
+    <div class="hero frame">
+      <div class="hero-content">
+        <a class="release" href="https://github.com/ch6vip/novel-sound/releases/latest" target="_blank" rel="noopener noreferrer"><span data-version>v1.0.207</span> 已发布 <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+        <h1>一个书架，<br><em>万千故事。</em></h1>
+        <p class="hero-lead">小说、听书、短剧、漫剧、漫画，尽在什锦铺。<br>免费开源，支持本地导入，进度保存在本机。</p>
+        <div class="cta">
+          <a class="btn btn-solid btn-lg" href="download.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>立即下载</a>
+          <a class="btn btn-outline btn-lg" href="https://github.com/ch6vip/novel-sound" target="_blank" rel="noopener noreferrer"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.17c-3.24.7-3.92-1.37-3.92-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.32 3.19 1.18a11.06 11.06 0 0 1 5.8 0c2.22-1.5 3.19-1.18 3.19-1.18.63 1.6.23 2.79.11 3.08.74.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.14v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>查看源码</a>
+        </div>
+        <ul class="badges hero-badges" aria-label="支持平台">
+          <li><a href="download.html?platform=android"><svg aria-hidden="true"><use href="#i-android"></use></svg>Android</a></li>
+          <li><a href="download.html?platform=windows"><svg aria-hidden="true"><use href="#i-windows"></use></svg>Windows</a></li>
+          <li><a href="download.html?platform=macos"><svg aria-hidden="true"><use href="#i-macos"></use></svg>macOS</a></li>
+          <li><a href="download.html?platform=linux"><svg aria-hidden="true"><use href="#i-linux"></use></svg>Linux</a></li>
+          <li><a href="download.html?platform=ios"><svg aria-hidden="true"><use href="#i-ios"></use></svg>iOS<span class="badge-note">预览</span></a></li>
+        </ul>
+      </div>
+      <div class="hero-gallery">
+        <svg class="stars" viewBox="0 0 600 170" aria-hidden="true">
+          <path d="M47 39q1 10 8 11-7 1-8 11-1-10-8-11 7-1 8-11M148 6q1 6 5 7-4 1-5 7-1-6-5-7 4-1 5-7M432 20q1 8 6 9-5 1-6 9-1-8-6-9 5-1 6-9"/>
+          <circle cx="94" cy="23" r="2"/><circle cx="17" cy="85" r="1.4"/><circle cx="173" cy="49" r="1.5"/><circle cx="479" cy="13" r="1.5"/><circle cx="593" cy="70" r="1.8"/>
+        </svg>
+        <svg class="birds" viewBox="0 0 110 80" aria-hidden="true">
+          <path d="M4 32q9-3 17 1 2-9 17-15-12 9-15 20-7-5-19-6M47 10q6-1 12 3 3-6 11-8-7 4-10 11-7-5-13-6M60 56q10-4 20-1 4-9 21-14-14 7-19 19-10-5-22-4"/>
+        </svg>
+        <figure class="device device-left">
+          <img src="assets/img/reader.webp" alt="什锦铺阅读页真机截图：护眼纸色、正文排版与段评" width="600" height="1300" loading="eager" decoding="async">
+        </figure>
+        <figure class="device device-main">
+          <img class="hero-shot-light" fetchpriority="high" src="assets/img/home-light.webp" alt="什锦铺首页真机截图：五大频道入口与推荐书单" width="600" height="1300" loading="eager" decoding="async">
+          <img class="hero-shot-dark" fetchpriority="high" src="assets/img/home-dark.webp" alt="什锦铺首页真机截图：深色外观下的五大频道与推荐书单" width="600" height="1300" loading="eager" decoding="async">
+        </figure>
+        <figure class="device device-right">
+          <img src="assets/img/shelf.webp" alt="什锦铺封面书架真机截图：本地藏书与阅读进度" width="600" height="1300" loading="eager" decoding="async">
+        </figure>
+      </div>
+    </div>
+  </section>
 
-      <h1 class="hero-title">眼睛舒服，才看得进去。</h1>
+  <section id="channels" class="frame" aria-label="五大频道">
+    <div class="cells reveal">
+      <article class="cell">
+        <svg class="cell-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14m0-14C9.5 4.5 6 4 3 5v14c3-1 6.5-.5 9 2m0-14c2.5-2.5 6-3 9-2v14c-3-1-6.5-.5-9 2"></path></svg>
+        <h3>小说</h3>
+        <p>在线追更，本地导入</p>
+      </article>
+      <article class="cell">
+        <svg class="cell-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v3m-18 0v4a2 2 0 0 0 2 2h2v-8H5a2 2 0 0 0-2 2Zm18 0v4a2 2 0 0 1-2 2h-2v-8h2a2 2 0 0 1 2 2Z"></path></svg>
+        <h3>听书</h3>
+        <p>倍速朗读，定时关闭</p>
+      </article>
+      <article class="cell">
+        <svg class="cell-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"></path></svg>
+        <h3>短剧</h3>
+        <p>进度记忆，接着看</p>
+      </article>
+      <article class="cell">
+        <svg class="cell-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"></rect><path d="m17 2-5 5-5-5"></path></svg>
+        <h3>漫剧</h3>
+        <p>有声漫剧，随心选集</p>
+      </article>
+      <article class="cell">
+        <svg class="cell-icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 12h18M12 3v18"></path></svg>
+        <h3>漫画</h3>
+        <p>条漫页漫，离线翻看</p>
+      </article>
+    </div>
+  </section>
 
-      <p class="hero-sub">小说、听书、短剧、漫画收进同一座书架。不用先安装，直接在下面调一调护眼纸色与宋体排版。</p>
+  <section id="reader" class="section split">
+    <div class="split-text reveal">
+      <span class="eyebrow">沉浸试读</span>
+      <h2>读起来，刚刚好。</h2>
+      <p>换个纸色，调调字号，试试读起来的感觉。</p>
+      <div class="reader-control" hidden>
+        <div class="swatches" role="group" aria-label="试读纸色">
+          <button data-paper="rice" type="button" aria-label="米白" aria-pressed="true"></button>
+          <button data-paper="jade" type="button" aria-label="青绿" aria-pressed="false"></button>
+          <button data-paper="mist" type="button" aria-label="雾蓝" aria-pressed="false"></button>
+          <button data-paper="night" type="button" aria-label="夜间" aria-pressed="false"></button>
+        </div>
+        <div class="type-size" role="group" aria-label="试读字号">
+          <button type="button" aria-label="减小字号">A−</button>
+          <output aria-label="当前字号">18</output>
+          <button type="button" aria-label="增大字号">A+</button>
+        </div>
+      </div>
+    </div>
+    <figure class="reader-demo" data-paper="rice" aria-label="试读示例">
+      <figcaption><span>第一章</span> 山间来信</figcaption>
+      <p class="demo-text">天刚蒙蒙亮，渡口还笼在雾里。远处传来一声短短的汽笛，山的轮廓便从江面上慢慢浮了起来。</p>
+      <p class="demo-text">她把那封信折好，夹回书里。这一次，信上写的地方就在对岸。</p>
+    </figure>
+  </section>
 
-      <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" data-download="android" data-hero-os="android" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/app-arm64-v8a-release.apk">
-          <i data-lucide="smartphone" aria-hidden="true"></i>
-          <span>下载安卓版</span>
-          <span class="btn-sub" data-size="android">29.0 MB</span>
+  <section id="features" class="section">
+    <div class="section-head reveal">
+      <h2>从导入第一本书开始</h2>
+    </div>
+    <div class="cards reveal">
+      <article class="card"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2Zm0 14a2 2 0 0 1 2-2h13M9 10h6m-3-3v6"/></svg>
+        <h3>自己的藏书，自己的书源</h3>
+        <p>导入本地 TXT、EPUB 电子书，也可以添加自己的 legado 书源，和在线追更的书放进同一个书架。</p>
+      </article>
+      <article class="card"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18M12 3v18M19 3v18M2 9h6M9 15h6M16 7h6"/></svg>
+        <h3>按习惯排版</h3>
+        <p>从字体、段距到翻页方式都能细调。墨水屏模式会关闭毛玻璃和多余动效，减少翻页残影。</p>
+      </article>
+      <article class="card"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18a5 5 0 0 1-1-10 7 7 0 0 1 13 1 4.5 4.5 0 0 1 0 9M12 12v9m-4-4 4 4 4-4"/></svg>
+        <h3>断网也能接着读</h3>
+        <p>提前缓存章节，通勤路上离线阅读。书架与进度默认保存在本机，跨设备同步可用自己的 WebDAV。</p>
+      </article>
+    </div>
+    <p id="architecture">Flutter 界面 <span>·</span> Rust 核心 <span>·</span> GPL-3.0 开源</p>
+  </section>
+
+  <section id="screenshots" class="section">
+    <div class="section-head reveal">
+      <h2>看看应用界面</h2>
+      <p>点击放大，细看每一处</p>
+    </div>
+    <div class="gallery reveal" aria-label="应用截图" tabindex="0">
+      <article class="shot">
+        <a class="shot-stage" href="assets/img/home-light.webp">
+          <img src="assets/img/home-light.webp" srcset="assets/img/home-light-300.webp 300w, assets/img/home-light.webp 600w" sizes="(max-width: 640px) 44vw, 220px" alt="浅色外观的什锦铺首页界面" width="600" height="1300" loading="lazy" decoding="async">
         </a>
-        <a class="btn btn-secondary btn-lg" data-download="windows" data-hero-os="windows" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/fqapp-windows-v1.0.207.zip">
-          <i data-lucide="laptop" aria-hidden="true"></i>
-          <span>Windows 绿色版</span>
-          <span class="btn-sub" data-size="windows">49.8 MB</span>
+        <div><h3>频道与发现</h3><p>五大频道与推荐榜单</p></div>
+      </article>
+      <article class="shot">
+        <a class="shot-stage" href="assets/img/reader.webp">
+          <img src="assets/img/reader.webp" alt="什锦铺正文阅读界面实拍" width="600" height="1300" loading="lazy" decoding="async">
         </a>
-      </div>
-
-      <p class="hero-footnote">
-        <a href="download.html" id="hero-mirror-link">已开启国内加速 · 前往下载页选择平台与历史版本</a>
-        <i data-lucide="arrow-right" aria-hidden="true"></i>
-      </p>
+        <div><h3>沉浸阅读</h3><p>宋体排版与段评互动</p></div>
+      </article>
+      <article class="shot">
+        <a class="shot-stage" href="assets/img/shelf.webp">
+          <img src="assets/img/shelf.webp" alt="什锦铺本地封面书架与阅读进度角标" width="600" height="1300" loading="lazy" decoding="async">
+        </a>
+        <div><h3>封面书架</h3><p>本地藏书与在线追更</p></div>
+      </article>
+      <article class="shot">
+        <a class="shot-stage" href="assets/img/theme.webp">
+          <img src="assets/img/theme.webp" alt="什锦铺经典主题与档案主题切换界面" width="600" height="1300" loading="lazy" decoding="async">
+        </a>
+        <div><h3>多套外观</h3><p>经典、档案与墨水屏模式</p></div>
+      </article>
     </div>
   </section>
 
-  <!-- Dual-Pane Live Reading Studio -->
-  <section class="home-studio-sec" id="workbench" aria-label="实时试读台与实机界面预览">
-    <div class="container">
-      <div class="home-studio">
-        <div class="studio-reader" id="reader-demo">
-          <div class="studio-toolbar">
-            <div class="swatch-group" role="group" aria-label="选择阅读底色">
-              <button type="button" class="swatch-dot is-active" data-bg="#FAF9F6" data-ink="#24221F" data-name="米白" aria-label="米白底色" aria-pressed="true" title="米白" style="--sw:#FAF9F6"></button>
-              <button type="button" class="swatch-dot" data-bg="#E8F1DF" data-ink="#223024" data-name="青绿" aria-label="青绿底色" aria-pressed="false" title="青绿" style="--sw:#E8F1DF"></button>
-              <button type="button" class="swatch-dot" data-bg="#F3E4C2" data-ink="#463926" data-name="纸张" aria-label="纸张底色" aria-pressed="false" title="纸张" style="--sw:#F3E4C2"></button>
-              <button type="button" class="swatch-dot" data-bg="#DCE8F4" data-ink="#203245" data-name="雾蓝" aria-label="雾蓝底色" aria-pressed="false" title="雾蓝" style="--sw:#DCE8F4"></button>
-              <button type="button" class="swatch-dot" data-bg="#151618" data-ink="#D5D7DC" data-name="夜间" aria-label="夜间底色" aria-pressed="false" title="夜间" style="--sw:#151618"></button>
-              <button type="button" class="swatch-dot" data-bg="#FFFFFF" data-ink="#000000" data-name="墨水屏" aria-label="墨水屏底色" aria-pressed="false" title="墨水屏" style="--sw:#FFFFFF"></button>
-            </div>
+  <dialog id="zoom" aria-label="应用截图大图">
+    <button class="icon-btn zoom-close" type="button" aria-label="关闭大图"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <img alt="" width="600" height="1300">
+    <div class="zoom-bar">
+      <button class="icon-btn" type="button" aria-label="上一张" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span role="status" aria-atomic="true"></span>
+      <button class="icon-btn" type="button" aria-label="下一张" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
 
-            <div class="reader-controls">
-              <div class="ctrl-group" role="group" aria-label="试读字体">
-                <button type="button" data-demo-font="sans" aria-pressed="false">黑体</button>
-                <button type="button" class="is-active" data-demo-font="serif" aria-pressed="true">宋体</button>
-              </div>
-
-              <div class="ctrl-group" role="group" aria-label="试读字号">
-                <button type="button" id="demo-size-down" aria-label="缩小字号">A-</button>
-                <span class="ctrl-readout" id="demo-size-label" aria-live="polite">18px</span>
-                <button type="button" id="demo-size-up" aria-label="放大字号">A+</button>
-              </div>
-
-              <div class="ctrl-group" role="group" aria-label="试读行距">
-                <button type="button" data-demo-lh="1.7" aria-pressed="false">紧</button>
-                <button type="button" class="is-active" data-demo-lh="2" aria-pressed="true">适</button>
-                <button type="button" data-demo-lh="2.3" aria-pressed="false">宽</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="studio-book-page">
-            <div class="reader-sheet-head">
-              <span class="demo-chapter">第十二章 · 晚班地铁</span>
-              <span class="reader-meta" id="demo-meta">米白 · #FAF9F6</span>
-            </div>
-
-            <p class="demo-text" id="demo-text">晚班地铁钻出地面的时候，窗外刚好飘起细雨。耳机里的说书声刚落，林川收起手机，顺手点开今晚最后一章。这一天忙得脚不沾地，好在回家的路上，总算留出二十分钟归自己。</p>
-
-            <div class="reader-sheet-foot" aria-hidden="true">
-              <span>全书 5.9%</span>
-              <span>TXT / EPUB 本地导入同样生效</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="studio-inspector" id="hero-stage" data-stage-mode="light" aria-label="切换查看什锦铺的五种真实界面">
-          <div class="inspector-tabs" role="group" aria-label="切换实机界面">
-            <button type="button" class="inspector-tab is-active" data-stage-btn="light" aria-pressed="true">浅色</button>
-            <button type="button" class="inspector-tab" data-stage-btn="reader" aria-pressed="false">阅读</button>
-            <button type="button" class="inspector-tab" data-stage-btn="shelf" aria-pressed="false">书架</button>
-            <button type="button" class="inspector-tab" data-stage-btn="dark" aria-pressed="false">深色</button>
-            <button type="button" class="inspector-tab" data-stage-btn="eink" aria-pressed="false">墨水屏</button>
-          </div>
-
-          <div class="inspector-phone" id="hero-stage-phone">
-            <div class="device-shell">
-              <img id="hero-stage-img" src="assets/img/home-light.webp" srcset="assets/img/home-light-300.webp 300w, assets/img/home-light.webp 600w" sizes="(max-width: 640px) 204px, 204px" alt="浅色外观的什锦铺首页：排行榜、推荐流与经典封面书架" width="600" height="1300" fetchpriority="high" decoding="async">
-            </div>
-          </div>
-
-          <p class="inspector-caption" id="hero-stage-caption">白天浅色 · 排行榜与经典书架清晰利落</p>
-        </div>
-      </div>
+  <section class="band landscape" id="download">
+    <div class="frame">
+      <h2>下一章，随时开始。</h2>
+      <a class="btn btn-solid btn-lg" href="download.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载什锦铺</a>
     </div>
   </section>
 
-  <!-- Multi-Platform Quick Download Strip -->
-  <section class="home-platforms" id="platforms" aria-label="多平台快速下载">
-    <div class="container">
-      <div class="plat-band reveal">
-        <div class="plat-top">
-          <h2>下载什锦铺</h2>
-          <div class="plat-tabs" id="home-plat-tabs" role="tablist" aria-label="选择设备平台">
-            <button type="button" class="plat-tab is-active" role="tab" aria-selected="true" data-home-plat="android">
-              <i data-lucide="smartphone" aria-hidden="true"></i>
-              <span>Android</span>
-            </button>
-            <button type="button" class="plat-tab" role="tab" aria-selected="false" tabindex="-1" data-home-plat="windows">
-              <i data-lucide="laptop" aria-hidden="true"></i>
-              <span>Windows</span>
-            </button>
-            <button type="button" class="plat-tab" role="tab" aria-selected="false" tabindex="-1" data-home-plat="other">
-              <i data-lucide="monitor" aria-hidden="true"></i>
-              <span>macOS / Linux / iOS</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="plat-panel" role="tabpanel" data-home-plat-panel="android">
-          <div class="plat-info">
-            <strong>什锦铺 <span data-version>v1.0.207</span> · ARM64 正式版</strong>
-            <span>Android 7.0+ · <span data-size="android">29.0 MB</span> · 覆盖安装保留书架与进度</span>
-          </div>
-          <div class="plat-links">
-            <a class="om-pill" data-download="android" data-download-proxy="true" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/app-arm64-v8a-release.apk">国内加速</a>
-            <a class="om-pill" data-download="android" data-download-direct="true" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/app-arm64-v8a-release.apk">GitHub 官方</a>
-            <a class="om-pill" href="download.html?platform=android">32 位备用与历史版本</a>
-          </div>
-        </div>
-
-        <div class="plat-panel" role="tabpanel" data-home-plat-panel="windows" hidden>
-          <div class="plat-info">
-            <strong>什锦铺 Windows <span data-version>v1.0.207</span> · 绿色免安装版</strong>
-            <span>Windows 10 / 11 (x64) · <span data-size="windows">49.8 MB</span> · 完整解压后双击启动</span>
-          </div>
-          <div class="plat-links">
-            <a class="om-pill" data-download="windows" data-download-proxy="true" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/fqapp-windows-v1.0.207.zip">国内加速</a>
-            <a class="om-pill" data-download="windows" data-download-direct="true" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/fqapp-windows-v1.0.207.zip">GitHub 官方</a>
-            <a class="om-pill" href="download.html?platform=windows">安装说明与历史版本</a>
-          </div>
-        </div>
-
-        <div class="plat-panel" role="tabpanel" data-home-plat-panel="other" hidden>
-          <div class="plat-info">
-            <strong>多平台实验性构建</strong>
-            <span>Apple Silicon / Intel / Arch Linux / iOS 未签名 IPA</span>
-          </div>
-          <div class="plat-links">
-            <a class="om-pill" data-download-proxy="true" href="download.html?platform=macos">前往多平台下载目录</a>
-            <a class="om-pill" href="https://github.com/ch6vip/novel-sound/releases">全部 Releases</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Local-First 6-Pillar Trust Grid -->
-  <section class="home-trust" aria-label="核心特性与本地优先原则">
-    <div class="container">
-      <div class="trust-head reveal">
-        <h2>为安静阅读而设计</h2>
-        <div class="trust-head-links">
-          <a href="features.html">全部功能体验 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-          <a href="faq.html">常见疑问 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-        </div>
-      </div>
-
-      <div class="trust-grid reveal">
-        <article class="trust-item">
-          <h3><i data-lucide="shield-check" aria-hidden="true"></i>隐私留在本地</h3>
-          <p>无需手机号或强制登录，书架、阅读进度与缓存默认只保存在你的设备本地。</p>
-        </article>
-
-        <article class="trust-item">
-          <h3><i data-lucide="book-open" aria-hidden="true"></i>开放格式兼容</h3>
-          <p>原生支持导入本地 TXT 与 EPUB 电子书，在线追更与私人藏书同架整理。</p>
-        </article>
-
-        <article class="trust-item">
-          <h3><i data-lucide="headphones" aria-hidden="true"></i>听书与多形态</h3>
-          <p>系统朗读、真人有声书、短剧漫剧与漫画统一留痕，支持定时与倍速播放。</p>
-          <a class="trust-item-link" href="features.html#showcase">体验听书与四场景 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-        </article>
-
-        <article class="trust-item">
-          <h3><i data-lucide="layers" aria-hidden="true"></i>墨水屏专项优化</h3>
-          <p>纯黑白高对比外观，关闭毛玻璃与花哨过渡动画，电纸书翻页利落少残影。</p>
-          <a class="trust-item-link" href="features.html#appearance">查看三套外观细节 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-        </article>
-
-        <article class="trust-item">
-          <h3><i data-lucide="download" aria-hidden="true"></i>离线与 WebDAV</h3>
-          <p>提前缓存断网照常阅读，支持本地导出备份，也可填写自有 WebDAV 同步。</p>
-          <a class="trust-item-link" href="faq.html">查看备份与排查说明 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-        </article>
-
-        <article class="trust-item">
-          <h3><i data-lucide="check" aria-hidden="true"></i>GPL-3.0 开源透明</h3>
-          <p>全部代码公开可查，无广告、不设会员门槛，欢迎进 QQ 群或去 GitHub 交流。</p>
-          <a class="trust-item-link" href="community.html">加入社区与交流群 <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-        </article>
-      </div>
-    </div>
+  <section id="disclaimer" class="section disclaimer">
+    <h2>免责声明</h2>
+    <ul>
+      <li>什锦铺是非官方第三方客户端，与番茄小说及其运营方无任何隶属、合作或授权关系</li>
+      <li>应用内展示的在线内容均来自用户本人账号可访问的内容；本项目不提供、不托管、不存储任何作品，也不绕过付费或访问权限</li>
+      <li>导入的 TXT / EPUB 与 legado 书源均由用户自行提供，请确保拥有合法使用权并遵守相应平台条款</li>
+      <li>书架、阅读进度与缓存默认保存在设备本地，请按需自行备份</li>
+    </ul>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-top">
-      <a class="footer-brand" href="index.html">
-        <img src="assets/img/logo.webp" alt="" width="22" height="22">
-        <span>什锦铺</span>
-      </a>
-      <nav class="footer-nav" aria-label="页脚导航">
-        <a href="features.html">功能体验</a>
-        <a href="download.html">下载安装</a>
-        <a href="faq.html">常见疑问</a>
-        <a href="community.html">社区与赞助</a>
-        <a href="https://github.com/ch6vip/novel-sound">GitHub</a>
-      </nav>
-    </div>
-    <div class="footer-bottom">
-      <p class="footer-legal">在线内容来自第三方，版权归各自权利人；本项目与内容提供方无隶属关系，不托管作品，不绕过付费或访问权限。书架、进度与缓存默认保存在设备本地。</p>
-      <p>© 2026 ch6vip · <a href="https://github.com/ch6vip/novel-sound/blob/master/LICENSE">GPL-3.0</a></p>
-    </div>
+  <div class="footer-inner">
+    <div class="brand"><img src="assets/img/logo.svg" alt="" width="24" height="24"><span>什锦铺</span></div>
+    <nav aria-label="页脚">
+      <a href="index.html">首页</a>
+      <a href="download.html">下载</a>
+      <a href="sponsor.html">赞助</a>
+      <a href="https://github.com/ch6vip/novel-sound" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/ch6vip/novel-sound/blob/master/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0</a>
+    </nav>
+    <p class="thanks">非官方第三方客户端，与番茄小说及其运营方无关联 · © 2026 ch6vip · 什锦铺</p>
   </div>
 </footer>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="assets/js/main.js"></script>
+<script src="assets/js/site.js" defer></script>
 </body>
 </html>

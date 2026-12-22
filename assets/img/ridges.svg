@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 340" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="far" x2="0" y2="1">
+      <stop stop-color="#eca583" stop-opacity=".54"/>
+      <stop offset=".85" stop-color="#ffccad" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="near" x2="0" y2=".96">
+      <stop stop-color="#d75438" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#f68859" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="shore" x2=".2" y2="1">
+      <stop stop-color="#ba402d" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#e86743" stop-opacity=".32"/>
+    </linearGradient>
+    <filter id="ink" x="-5%" width="110%" y="-12%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="5" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#ink)">
+    <path fill="url(#far)" d="M-30 72L12 100 34 97 88 142 104 137 160 179 237 197 260 186 343 217 385 196 441 200 509 170 543 174 624 134 652 139 698 104 757 143 825 112 938 136 993 99 1100 120 1192 62 1236 78 1299 31 1327 48 1361 26 1397 53 1470 4V365H-30Z"/>
+    <path fill="url(#far)" d="M-30 162L53 177 112 198 168 177 249 214 302 203 357 223 434 213 517 181 586 192 608 186 649 203 746 160 780 165 879 134 1000 167 1081 115 1154 122 1196 113 1222 132 1277 113 1315 85 1359 104 1420 66 1470 55V365H-30Z"/>
+    <path fill="url(#near)" opacity=".62" d="M-30 128L38 147 83 180 99 179 153 217 206 219 261 232 355 251 447 269 539 241 618 230 675 207 712 205 780 181 866 218 999 182 1082 215 1198 166 1263 184 1283 161 1323 151 1378 107 1407 121 1470 79V365H-30Z"/>
+    <path fill="url(#near)" d="M-30 215L16 196 73 215 106 217 184 250 229 256 316 291 432 300 571 275 624 261 688 255 750 224 811 226 873 179 955 215 1021 208 1135 233 1220 197 1267 207 1350 189 1385 158 1470 135V365H-30Z"/>
+    <path fill="url(#shore)" d="M-30 222L26 246 74 256 109 272 142 275 225 312 267 309 352 341 434 353 601 307 716 301 846 264 937 282 1041 265 1151 288 1257 254 1292 256 1375 226 1417 219 1470 195V365H-30Z"/>
+  </g>
+</svg>

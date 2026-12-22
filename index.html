@@ -109,7 +109,7 @@
       <div class="hero-content">
         <a class="release" href="https://github.com/ch6vip/novel-sound/releases/latest" target="_blank" rel="noopener noreferrer"><span data-version>v1.0.207</span> 已发布 <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
         <h1>一个书架，<br><em>万千故事。</em></h1>
-        <p class="hero-lead">小说、听书、短剧、漫剧、漫画，尽在什锦铺。<br>免费开源，支持本地导入，阅读进度留在本机。</p>
+        <p class="hero-lead">小说、听书、短剧、漫剧、漫画，尽在什锦铺。<br>免费开源，支持本地导入，进度保存在本机。</p>
         <div class="cta">
           <a class="btn btn-solid btn-lg" href="download.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>立即下载</a>
           <a class="btn btn-outline btn-lg" href="https://github.com/ch6vip/novel-sound" target="_blank" rel="noopener noreferrer"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.17c-3.24.7-3.92-1.37-3.92-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.32 3.19 1.18a11.06 11.06 0 0 1 5.8 0c2.22-1.5 3.19-1.18 3.19-1.18.63 1.6.23 2.79.11 3.08.74.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.14v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>查看源码</a>
@@ -123,6 +123,10 @@
         </ul>
       </div>
       <div class="hero-gallery">
+        <svg class="stars" viewBox="0 0 600 170" aria-hidden="true">
+          <path d="M47 39q1 10 8 11-7 1-8 11-1-10-8-11 7-1 8-11M148 6q1 6 5 7-4 1-5 7-1-6-5-7 4-1 5-7M432 20q1 8 6 9-5 1-6 9-1-8-6-9 5-1 6-9"/>
+          <circle cx="94" cy="23" r="2"/><circle cx="17" cy="85" r="1.4"/><circle cx="173" cy="49" r="1.5"/><circle cx="479" cy="13" r="1.5"/><circle cx="593" cy="70" r="1.8"/>
+        </svg>
         <svg class="birds" viewBox="0 0 110 80" aria-hidden="true">
           <path d="M4 32q9-3 17 1 2-9 17-15-12 9-15 20-7-5-19-6M47 10q6-1 12 3 3-6 11-8-7 4-10 11-7-5-13-6M60 56q10-4 20-1 4-9 21-14-14 7-19 19-10-5-22-4"/>
         </svg>
@@ -130,8 +134,8 @@
           <img src="assets/img/reader.webp" alt="什锦铺阅读页真机截图：护眼纸色、正文排版与段评" width="600" height="1300" loading="eager" decoding="async">
         </figure>
         <figure class="device device-main">
-          <img class="hero-shot-light" src="assets/img/home-light.webp" alt="什锦铺首页真机截图：五大频道入口与推荐书单" width="600" height="1300" loading="eager" decoding="async">
-          <img class="hero-shot-dark" src="assets/img/home-dark.webp" alt="什锦铺首页真机截图：深色外观下的五大频道与推荐书单" width="600" height="1300" loading="eager" decoding="async">
+          <img class="hero-shot-light" fetchpriority="high" src="assets/img/home-light.webp" alt="什锦铺首页真机截图：五大频道入口与推荐书单" width="600" height="1300" loading="eager" decoding="async">
+          <img class="hero-shot-dark" fetchpriority="high" src="assets/img/home-dark.webp" alt="什锦铺首页真机截图：深色外观下的五大频道与推荐书单" width="600" height="1300" loading="eager" decoding="async">
         </figure>
         <figure class="device device-right">
           <img src="assets/img/shelf.webp" alt="什锦铺封面书架真机截图：本地藏书与阅读进度" width="600" height="1300" loading="eager" decoding="async">
@@ -174,7 +178,7 @@
     <div class="split-text reveal">
       <span class="eyebrow">沉浸试读</span>
       <h2>读起来，刚刚好。</h2>
-      <p>喜欢纸书的暖白，还是夜读的深灰？换个纸色，调调字号，试试哪一种更合眼。</p>
+      <p>换个纸色，调调字号，试试读起来的感觉。</p>
       <div class="reader-control" hidden>
         <div class="swatches" role="group" aria-label="试读纸色">
           <button data-paper="rice" type="button" aria-label="米白" aria-pressed="true"></button>
@@ -189,8 +193,8 @@
         </div>
       </div>
     </div>
-    <figure class="reader-demo reveal" data-paper="rice" aria-label="试读示例">
-      <figcaption>山间来信 <span>第一章</span></figcaption>
+    <figure class="reader-demo" data-paper="rice" aria-label="试读示例">
+      <figcaption><span>第一章</span> 山间来信</figcaption>
       <p class="demo-text">天刚蒙蒙亮，渡口还笼在雾里。远处传来一声短短的汽笛，山的轮廓便从江面上慢慢浮了起来。</p>
       <p class="demo-text">她把那封信折好，夹回书里。这一次，信上写的地方就在对岸。</p>
     </figure>
@@ -220,39 +224,44 @@
   <section id="screenshots" class="section">
     <div class="section-head reveal">
       <h2>看看应用界面</h2>
-      <p>点击截图查看大图</p>
+      <p>点击放大，细看每一处</p>
     </div>
     <div class="gallery reveal" aria-label="应用截图" tabindex="0">
       <article class="shot">
         <a class="shot-stage" href="assets/img/home-light.webp">
           <img src="assets/img/home-light.webp" srcset="assets/img/home-light-300.webp 300w, assets/img/home-light.webp 600w" sizes="(max-width: 640px) 44vw, 220px" alt="浅色外观的什锦铺首页界面" width="600" height="1300" loading="lazy" decoding="async">
         </a>
-        <div><h3>频道与发现</h3><p>浅色经典外观 · 排行榜与五大频道推荐流</p></div>
+        <div><h3>频道与发现</h3><p>五大频道与推荐榜单</p></div>
       </article>
       <article class="shot">
         <a class="shot-stage" href="assets/img/reader.webp">
           <img src="assets/img/reader.webp" alt="什锦铺正文阅读界面实拍" width="600" height="1300" loading="lazy" decoding="async">
         </a>
-        <div><h3>沉浸阅读</h3><p>护眼纸色 · 宋体排版与段评互动</p></div>
+        <div><h3>沉浸阅读</h3><p>宋体排版与段评互动</p></div>
       </article>
       <article class="shot">
         <a class="shot-stage" href="assets/img/shelf.webp">
           <img src="assets/img/shelf.webp" alt="什锦铺本地封面书架与阅读进度角标" width="600" height="1300" loading="lazy" decoding="async">
         </a>
-        <div><h3>封面书架</h3><p>本地藏书与在线追更同架收纳，进度清晰</p></div>
+        <div><h3>封面书架</h3><p>本地藏书与在线追更</p></div>
       </article>
       <article class="shot">
         <a class="shot-stage" href="assets/img/theme.webp">
           <img src="assets/img/theme.webp" alt="什锦铺经典主题与档案主题切换界面" width="600" height="1300" loading="lazy" decoding="async">
         </a>
-        <div><h3>多套外观</h3><p>浅色 / 深色 / 墨水屏与经典、档案双风格</p></div>
+        <div><h3>多套外观</h3><p>经典、档案与墨水屏模式</p></div>
       </article>
     </div>
   </section>
 
   <dialog id="zoom" aria-label="应用截图大图">
-    <button class="icon-btn" type="button" aria-label="关闭大图"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <button class="icon-btn zoom-close" type="button" aria-label="关闭大图"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
     <img alt="" width="600" height="1300">
+    <div class="zoom-bar">
+      <button class="icon-btn" type="button" aria-label="上一张" data-step="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span role="status" aria-atomic="true"></span>
+      <button class="icon-btn" type="button" aria-label="下一张" data-step="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
   </dialog>
 
   <section class="band landscape" id="download">

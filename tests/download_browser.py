@@ -143,6 +143,71 @@ class LandingRegression(unittest.TestCase):
                             el.getBoundingClientRect().right <= innerWidth;
                     })"""))
 
+    def test_section_navigation_and_compact_menu(self):
+        p = self.open_site("index.html")
+        p.emulate_media(reduced_motion="reduce")
+        menu = p.locator("#mobile-menu")
+        toggle = p.locator(".menu-toggle")
+        toggle.click()
+        self.assertTrue(menu.is_visible())
+        p.keyboard.press("Escape")
+        self.assertFalse(menu.is_visible())
+        self.assertTrue(toggle.evaluate("e => document.activeElement === e"))
+        p.set_viewport_size({"width": 640, "height": 320})
+        toggle.click()
+        self.assertTrue(menu.evaluate(
+            "e => e.getBoundingClientRect().bottom <= window.innerHeight"))
+        menu.locator('a[href="#reader"]').click()
+        self.assertFalse(menu.is_visible())
+        p.wait_for_selector('.main-nav a[href="#reader"][aria-current="location"]',
+                            state="attached")
+        toggle.click()
+        p.set_viewport_size({"width": 1280, "height": 820})
+        p.wait_for_selector('.menu-toggle[aria-expanded="false"]', state="attached")
+        p.locator('.main-nav a[href="#features"]').click()
+        p.wait_for_selector('.main-nav a[href="#features"][aria-current="location"]')
+        p.evaluate("window.scrollTo(0, 0)")
+        p.wait_for_selector('.main-nav a[href="index.html"][aria-current="page"]')
+
+    def test_paper_tracks_theme_until_explicit_choice(self):
+        p = self.open_site("index.html")
+        p.emulate_media(color_scheme="dark")
+        p.wait_for_selector('.reader-demo[data-paper="night"]')
+        p.locator(".theme-toggle").click()
+        self.assertEqual(p.locator(".reader-demo").get_attribute("data-paper"), "rice")
+        p.locator("button[data-paper=jade]").click()
+        p.locator(".theme-toggle").click()
+        self.assertEqual(p.locator(".reader-demo").get_attribute("data-paper"), "jade")
+        self.assertEqual(p.locator(".swatches [aria-pressed=true]").get_attribute("data-paper"), "jade")
+
+    def test_zoom_navigation_and_caption(self):
+        p = self.open_site("index.html")
+        p.emulate_media(reduced_motion="reduce")
+        links = p.locator(".shot-stage")
+        links.first.click()
+        zoom = p.locator("#zoom")
+        zoom.wait_for()
+        for key, index in [("ArrowLeft", 3), ("ArrowRight", 0), (None, 1)]:
+            if key:
+                p.keyboard.press(key)
+            else:
+                zoom.locator('[data-step="1"]').click()
+            self.assertIn(f"{index + 1} / 4", zoom.locator("[role=status]").inner_text())
+            self.assertEqual(zoom.locator("img").evaluate("e => e.src"),
+                             links.nth(index).evaluate("e => e.href"))
+        p.set_viewport_size({"width": 640, "height": 320})
+        # Dynamic viewport units update on the next paint after rotation.
+        zoom.locator("img").evaluate("e => e.decode()")
+        p.evaluate("new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+        self.assertTrue(zoom.locator("button, img, [role=status]").evaluate_all(
+            """nodes => nodes.every(el => {
+                const r = el.getBoundingClientRect();
+                return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+            })"""))
+        zoom.locator(".zoom-close").click()
+        self.assertFalse(zoom.is_visible())
+        self.assertTrue(links.first.evaluate("e => document.activeElement === e"))
+
     def test_platform_channel_and_mirror(self):
         p = self.open_site()
         for channel, tab, expected in [

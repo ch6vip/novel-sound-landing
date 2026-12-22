@@ -6,14 +6,24 @@
 
   /* theme toggle: system -> opposite -> remembered */
   var toggle = document.querySelector('.theme-toggle');
+  var scheme = window.matchMedia('(prefers-color-scheme: dark)');
   function currentDark() {
     var t = doc.dataset.theme;
     if (t) return t === 'dark';
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return scheme.matches;
   }
+  function updateTheme() {
+    if (toggle) {
+      toggle.title = currentDark() ? '切换到浅色模式' : '切换到深色模式';
+      toggle.setAttribute('aria-label', toggle.title);
+    }
+    if (sample && controls && !paperPicked) setPaper(currentDark() ? 'night' : 'rice');
+  }
+  if (scheme.addEventListener) scheme.addEventListener('change', updateTheme);
   if (toggle) toggle.addEventListener('click', function () {
     var next = currentDark() ? 'light' : 'dark';
     doc.dataset.theme = next;
+    updateTheme();
     try { localStorage.setItem('fq-landing-theme', next); } catch (e) {}
   });
 
@@ -51,22 +61,69 @@
     menuBtn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
   }
   if (menuBtn && menu) {
+    function dismissOutside(event) {
+      if (!menu.hidden && !header.contains(event.target)) setMenu(false);
+    }
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    window.addEventListener('resize', function () {
+      if (!menu.hidden && !menuBtn.offsetWidth) setMenu(false);
+    });
     menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
   }
 
+  // Highlight the section directly below the sticky header, including deep links.
+  var currentPage = nav.querySelector('[aria-current="page"]');
+  var sections = Array.from(nav.querySelectorAll('a[href^="#"]'), function (a) {
+    return document.getElementById(a.hash.slice(1));
+  });
+  var activeLink;
+  function syncSection() {
+    var marker = header.offsetHeight + 24;
+    var current = currentPage;
+    sections.forEach(function (section) {
+      var bounds = section.getBoundingClientRect();
+      if (bounds.top <= marker && bounds.bottom > marker) current = nav.querySelector('a[href="#' + section.id + '"]');
+    });
+    if (current === activeLink) return;
+    activeLink = current;
+    header.querySelectorAll('a[aria-current]').forEach(function (a) { a.removeAttribute('aria-current'); });
+    header.querySelectorAll('nav a[href="' + current.getAttribute('href') + '"]').forEach(function (a) {
+      a.setAttribute('aria-current', current === currentPage ? 'page' : 'location');
+    });
+  }
+  syncSection();
+  if (sections.length && 'IntersectionObserver' in window) {
+    var sectionObserver;
+    function watchSections() {
+      if (sectionObserver) sectionObserver.disconnect();
+      var top = header.offsetHeight + 24;
+      var bottom = Math.max(0, window.innerHeight - top - 1);
+      sectionObserver = new IntersectionObserver(syncSection, { rootMargin: '-' + top + 'px 0px -' + bottom + 'px 0px' });
+      sections.forEach(function (section) { sectionObserver.observe(section); });
+    }
+    watchSections();
+    window.addEventListener('resize', watchSections);
+  }
+
   /* Paper and type controls are optional. The chapter is readable without JS. */
   var controls = document.querySelector('.reader-control');
+  var sample = document.querySelector('.reader-demo');
+  var paperPicked = false;
+  function setPaper(paper) {
+    sample.dataset.paper = paper;
+    controls.querySelectorAll('[data-paper]').forEach(function (button) {
+      button.setAttribute('aria-pressed', String(button.dataset.paper === paper));
+    });
+  }
+  updateTheme();
   if (controls) {
-    var sample = document.querySelector('.reader-demo');
-    var colors = controls.querySelectorAll('[data-paper]');
-    colors.forEach(function (button) {
+    controls.querySelectorAll('[data-paper]').forEach(function (button) {
       button.addEventListener('click', function () {
-        sample.dataset.paper = button.dataset.paper;
-        colors.forEach(function (color) {
-          color.setAttribute('aria-pressed', String(color === button));
-        });
+        paperPicked = true;
+        setPaper(button.dataset.paper);
       });
     });
     var sizes = controls.querySelectorAll('.type-size button');
@@ -85,19 +142,50 @@
 
   var zoom = document.getElementById('zoom');
   if (zoom && zoom.showModal) {
-    document.querySelectorAll('.shot-stage').forEach(function (link) {
+    var shots = Array.from(document.querySelectorAll('.shot-stage'));
+    var enlarged = zoom.querySelector('img');
+    var caption = zoom.querySelector('[role="status"]');
+    var shotIndex = 0;
+    var swipeStart;
+    function showShot(index) {
+      shotIndex = (index + shots.length) % shots.length;
+      var link = shots[shotIndex];
+      enlarged.src = link.href;
+      enlarged.alt = link.querySelector('img').alt;
+      caption.textContent = link.closest('.shot').querySelector('h3').textContent +
+        '  ·  ' + (shotIndex + 1) + ' / ' + shots.length;
+    }
+    shots.forEach(function (link, index) {
       link.addEventListener('click', function (event) {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        var enlarged = zoom.querySelector('img');
-        enlarged.src = link.href;
-        enlarged.alt = link.querySelector('img').alt;
+        showShot(index);
         zoom.showModal();
       });
     });
     zoom.addEventListener('click', function (event) {
-      if (event.target === zoom || event.target.closest('button')) zoom.close();
+      var step = event.target.closest('[data-step]');
+      if (step) showShot(shotIndex + Number(step.dataset.step));
+      else if (event.target === zoom || event.target.closest('.zoom-close')) zoom.close();
     });
+    zoom.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showShot(shotIndex + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    enlarged.addEventListener('touchstart', function (event) {
+      swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    enlarged.addEventListener('touchcancel', function () { swipeStart = null; });
+    enlarged.addEventListener('touchend', function (event) {
+      if (!swipeStart) return;
+      var end = event.changedTouches[0];
+      var dx = end.clientX - swipeStart.clientX;
+      var dy = end.clientY - swipeStart.clientY;
+      swipeStart = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) showShot(shotIndex + (dx < 0 ? 1 : -1));
+    }, { passive: true });
   }
 
   /* download: channel switch, platform tabs, mirror toggle, files from releases.json */

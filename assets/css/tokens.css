@@ -2,6 +2,7 @@
 
 :root {
   color-scheme: light;
+  --night: 0; --sun: #ff895f; --sky-glow: #ff935538;
   --paper: #fff2e7; --apricot: #ffb58150; --ridge-opacity: .85;
   --coral: #e44b30; --button: #d53f26; --tint: #ffede6;
   --bg: #fffefa;
@@ -45,7 +46,8 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #291d20; --apricot: #cf5f393b; --ridge-opacity: .47;
+    --night: 1; --sun: #ffe6b9; --sky-glow: #ffbc742b;
+    --paper: #272029; --apricot: #b661493b; --ridge-opacity: .38;
     --coral: #ff7b5d; --tint: #3b2622;
     --bg: #151516; --bg-2: #1e1e20; --bg-3: #29292c; --surface: #202022;
     --fg: #f3f3f3; --fg-2: #afafaf; --fg-3: #8a8a8a;
@@ -56,7 +58,8 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #291d20; --apricot: #cf5f393b; --ridge-opacity: .47;
+  --night: 1; --sun: #ffe6b9; --sky-glow: #ffbc742b;
+  --paper: #272029; --apricot: #b661493b; --ridge-opacity: .38;
   --coral: #ff7b5d; --tint: #3b2622;
   --bg: #151516; --bg-2: #1e1e20; --bg-3: #29292c; --surface: #202022;
   --fg: #f3f3f3; --fg-2: #afafaf; --fg-3: #8a8a8a;

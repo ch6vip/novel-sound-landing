@@ -251,6 +251,13 @@ svg path, svg circle, svg rect { vector-effect: non-scaling-stroke; }
 .layer-tag { justify-self: start; padding: .2rem .65rem; border-radius: var(--r-full); font-size: .75rem; font-weight: 600; letter-spacing: .02em; background: #e0442d1f; color: var(--accent); }
 @media (min-width: 48rem) { .layers li { grid-template-columns: 6rem 1fr auto; align-items: center; gap: 1.5rem; } }
 
+/* Without site.js, show the synced direct links instead of inert controls. */
+#download:not(.interactive) .seg,
+#download:not(.interactive) .tablist,
+#download.interactive .static-note,
+#download [hidden] { display: none; }
+.static-note { color: var(--fg-2); font-size: .9rem; }
+
 /* tabs (sliding indicator) */
 .tabs { max-width: 46rem; margin: 0 auto; }
 .tablist { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); padding: 4px; border-radius: var(--r-full); background: var(--bg-3); }

@@ -131,13 +131,12 @@
   var uad = navigator.userAgentData;
   var plat = uad && uad.platform ? uad.platform.toLowerCase() : '';
   var isIPad = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
-  var rec = /iPhone|iPad|iPod/i.test(ua) || plat === 'ios' || isIPad ? 'ios'
+  var recPlatform = /iPhone|iPad|iPod/i.test(ua) || plat === 'ios' || isIPad ? 'ios'
     : /Android/i.test(ua) || plat === 'android' ? 'android'
     : /Windows/i.test(ua) || plat === 'windows' ? 'windows'
-    : /Macintosh|Mac OS X/i.test(ua) || plat === 'macos' ? 'macos-arm64'
+    : /Macintosh|Mac OS X/i.test(ua) || plat === 'macos' ? 'macos'
     : /Linux|X11/i.test(ua) ? 'linux'
     : 'android';
-  var recPlatform = rec.indexOf('macos') === 0 ? 'macos' : rec === 'linux-arch' ? 'linux' : rec;
 
   var mirror = 'proxy';
   try { var sm = localStorage.getItem(MIRROR_KEY); if (sm === 'proxy' || sm === 'github') mirror = sm; } catch (e) {}
@@ -146,13 +145,14 @@
   var dl = document.querySelector('.dl[data-default-channel]');
   var tablist = document.getElementById('platform-tabs');
   var data = null;
+  var loadFailed = false;
   var channel = 'stable';
   var activePlatform = recPlatform || 'android';
 
   var select = function () {};
   if (tablist) {
     var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
-    select = function (i, focus) {
+    select = function (i, focus, updateUrl = true) {
       tabs.forEach(function (t, k) {
         var on = k === i;
         t.setAttribute('aria-selected', String(on));
@@ -162,6 +162,11 @@
       });
       tablist.style.setProperty('--tab', i);
       activePlatform = tabs[i].getAttribute('data-platform');
+      if (updateUrl) {
+        var url = new URL(location.href);
+        url.searchParams.set('platform', activePlatform);
+        history.replaceState(history.state, '', url);
+      }
       if (focus) tabs[i].focus();
       render();
     };
@@ -199,82 +204,111 @@
     });
   });
 
+  function releaseFor(name) {
+    if (!data) return null;
+    if (name === 'preview') return data.releases.find(function (r) { return r.prerelease === true; });
+    return data.releases.find(function (r) { return r.latest && !r.prerelease; }) ||
+      data.releases.find(function (r) { return !r.prerelease; });
+  }
+
+  function platformPackages(rel) {
+    return rel ? rel.packages.filter(function (p) { return p.group === activePlatform; }) : [];
+  }
+
+  function setLink(a, url) {
+    a.hidden = !url;
+    if (url) a.href = url;
+    else a.removeAttribute('href');
+  }
+
   function render() {
     if (!dl) return;
-    var rel = null;
-    var mainPkg = null;
-    if (data) {
-      if (channel === 'stable') {
-        rel = (data.releases || []).find(function (r) { return r.latest && !r.prerelease; }) || (data.releases || []).find(function (r) { return !r.prerelease; });
-      } else {
-        rel = (data.releases || []).find(function (r) { return r.prerelease; });
-      }
-    }
-    dl.querySelectorAll('.channel-note').forEach(function (p) { p.hidden = p.getAttribute('data-for') !== channel; });
-    var tagEl = dl.querySelector('.dl-tag');
-    var dateEl = dl.querySelector('.dl-date');
-    if (tagEl && rel) tagEl.textContent = rel.tag;
-    if (dateEl && rel) {
-      dateEl.textContent = rel.date;
-      if (rel.publishedAt) dateEl.setAttribute('datetime', rel.publishedAt);
-    }
+    var rel = releaseFor(channel);
+    var packages = platformPackages(rel);
+    var preferredId = activePlatform === 'macos' ? 'macos-arm64' : activePlatform;
+    var mainPkg = packages.find(function (p) { return p.id === preferredId; }) ||
+      packages.find(function (p) { return p.primary; }) || packages[0];
+
+    dl.querySelectorAll('.channel-note').forEach(function (p) {
+      p.hidden = !rel || p.dataset.for !== channel;
+    });
+    dl.querySelector('.dl-version').hidden = !rel;
     var pageLink = document.querySelector('[data-release-page]');
-    if (pageLink && rel) {
-      pageLink.href = rel.url;
+    setLink(pageLink, rel && rel.url);
+    if (rel) {
+      dl.querySelector('.dl-tag').textContent = rel.tag;
+      var date = dl.querySelector('.dl-date');
+      date.textContent = rel.date;
+      date.dateTime = rel.publishedAt || rel.date;
       pageLink.textContent = rel.prerelease ? '查看预览版更新说明' : '查看 ' + rel.tag + ' 的更新说明';
     }
+
     document.querySelectorAll('.file[data-asset]').forEach(function (a) {
-      var key = a.getAttribute('data-asset');
-      var pkg = null;
-      if (rel) {
-        pkg = (rel.packages || []).find(function (p) { return p.id === key; }) || null;
-      }
-      a.hidden = !!(rel && !pkg);
-      a.classList.toggle('is-rec', key === rec);
+      var pkg = packages.find(function (p) { return p.id === a.dataset.asset; });
+      setLink(a, pkg && linkUrl(pkg.url));
+      a.classList.toggle('is-rec', !!pkg && pkg === mainPkg);
       if (pkg) {
-        a.href = linkUrl(pkg.url);
-        var codeEl = a.querySelector('code');
-        if (codeEl) codeEl.textContent = pkg.file;
-        var sizeEl = a.querySelector('.file-size');
-        if (sizeEl) sizeEl.textContent = pkg.size;
+        a.querySelector('code').textContent = pkg.file;
+        a.querySelector('.file-size').textContent = pkg.size;
       }
     });
-    var openPanel = document.querySelector('#download .tabpanel:not([hidden])');
-    var missing = document.querySelector('.dl-missing');
-    if (openPanel && missing) missing.hidden = !!openPanel.querySelector('.file:not([hidden])');
+
     var main = dl.querySelector('[data-main]');
-    if (main) {
-      var mainKey = rec;
-      if (rel) {
-        mainPkg = (rel.packages || []).find(function (p) { return p.id === mainKey; }) || null;
-        if (!mainPkg) mainPkg = (rel.packages || []).find(function (p) { return p.primary; }) || (rel.packages || [])[0] || null;
-        if (mainPkg) {
-          main.href = linkUrl(mainPkg.url);
-          main.setAttribute('data-download', mainPkg.id);
-          var label = main.querySelector('.dl-main-label');
-          var sub = main.querySelector('.dl-main-sub');
-          if (label) label.textContent = '下载' + CHANNEL_NAMES[channel] + ' · ' + (ASSET_NAMES[mainPkg.id] || mainPkg.title || mainPkg.id);
-          if (sub) sub.textContent = rel.tag + ' · ' + mainPkg.size;
-        }
-      }
+    setLink(main, mainPkg && linkUrl(mainPkg.url));
+    if (mainPkg) {
+      main.dataset.download = mainPkg.id;
+      main.querySelector('.dl-main-label').textContent =
+        '下载' + CHANNEL_NAMES[channel] + ' · ' + (ASSET_NAMES[mainPkg.id] || mainPkg.title);
+      main.querySelector('.dl-main-sub').textContent = rel.tag + ' · ' + mainPkg.size;
+    } else {
+      main.removeAttribute('data-download');
     }
+
+    var missing = dl.querySelector('.dl-missing');
+    var other = channel === 'stable' ? 'preview' : 'stable';
+    var message = '';
+    if (loadFailed) message = '版本清单加载失败，请刷新页面或前往 GitHub 查看全部版本。';
+    else if (!data) message = '正在加载版本清单…';
+    else if (!mainPkg) {
+      message = rel ? CHANNEL_NAMES[channel] + '暂未提供 ' + PLATFORM_NAMES[activePlatform] + ' 安装包。'
+                    : '暂无可用的' + CHANNEL_NAMES[channel] + '。';
+      if (platformPackages(releaseFor(other)).length) message += '请切换到' + CHANNEL_NAMES[other] + '。';
+    }
+    missing.textContent = message;
+    missing.hidden = !message;
+  }
+
+  async function loadManifest() {
+    var timer;
+    try {
+      var request = new AbortController();
+      timer = setTimeout(function () { request.abort(); }, 12000);
+      var response = await fetch('assets/data/releases.json', { cache: 'no-cache', signal: request.signal });
+      if (!response.ok) throw new Error('Release manifest unavailable');
+      var manifest = await response.json();
+      if (!Array.isArray(manifest.releases) || !manifest.releases.length ||
+          !manifest.releases.every(function (rel) {
+            return typeof rel.prerelease === 'boolean' && Array.isArray(rel.packages) &&
+              rel.packages.every(function (p) { return p && p.id && p.group && p.url && p.file; });
+          })) throw new Error('Invalid release manifest');
+      data = manifest;
+    } catch (e) {
+      loadFailed = true;
+    } finally {
+      clearTimeout(timer);
+    }
+    render();
   }
 
   if (dl) {
-    var order = { android: 0, windows: 1, macos: 2, linux: 3, ios: 4 };
-    var startChannel = recPlatform === 'linux' || recPlatform === 'ios' ? 'preview' : 'stable';
-    select(order[recPlatform] || 0, false);
-    setChannel(startChannel, false);
+    var requested = new URLSearchParams(location.search).get('platform');
+    var initial = tabs.findIndex(function (t) { return t.dataset.platform === requested; });
+    if (initial < 0) initial = tabs.findIndex(function (t) { return t.dataset.platform === recPlatform; });
+    select(Math.max(initial, 0), false, false);
+    setChannel(activePlatform === 'linux' || activePlatform === 'ios' ? 'preview' : 'stable', false);
+    document.getElementById('download').classList.add('interactive');
+    loadManifest();
   }
-
-  var load = function () {
-    if (!dl || !window.fetch) return;
-    fetch('assets/data/releases.json', { cache: 'no-cache' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && Array.isArray(j.releases)) { data = j; render(); } })
-      .catch(function () {});
-  };
-  load();
 
   /* mirror preference toggle on download page */
   var mirrorBtns = document.querySelectorAll('[data-mirror]');
@@ -315,6 +349,7 @@
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach(function (el) { io.observe(el); });
+    doc.classList.add('js');
   } else {
     els.forEach(function (el) { el.classList.add('is-in'); });
   }

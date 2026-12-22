@@ -11,6 +11,8 @@ import { readdir, readFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { renderReleasePage } from "./release_pages.mjs";
+
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const errors = [];
 
@@ -152,8 +154,12 @@ assert(existsSync(manifestPath), "Missing release manifest: assets/data/releases
 if (existsSync(manifestPath)) {
   try {
     const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
-    assert(Array.isArray(manifest.releases) && manifest.releases.length >= 2, "releases.json must list at least 2 versions");
+    assert(Array.isArray(manifest.releases) && manifest.releases.length >= 1, "releases.json must list a stable release");
     assert(typeof manifest.latestTag === "string" && /^v\d+\.\d+\.\d+$/.test(manifest.latestTag), `Invalid latestTag in releases.json: ${manifest.latestTag}`);
+    for (const name of releasePages) {
+      const html = pageContents.get(name);
+      assert(html === renderReleasePage(html, manifest), name + " contains stale release data. Run npm run release.");
+    }
     for (const rel of manifest.releases) {
       assert(typeof rel.tag === "string" && rel.tag.length > 0, "Release entry missing tag");
       assert(Array.isArray(rel.packages) && rel.packages.length > 0, `Release ${rel.tag} has no packages`);
@@ -183,7 +189,9 @@ const downloadHtml = pageContents.get("download.html") || "";
 for (const platform of ["android", "windows", "macos", "linux", "ios"]) {
   assert(downloadHtml.includes(`data-platform="${platform}"`), `download.html missing platform tab: ${platform}`);
 }
-assert(downloadHtml.includes('data-asset="ios"'), "download.html missing iOS package row");
+for (const id of ["android", "android32", "windows", "macos-arm64", "macos-x64", "ios", "linux", "linux-arch"]) {
+  assert(downloadHtml.includes(`data-asset="${id}"`), `download.html missing package row: ${id}`);
+}
 assert(!/<a\b[^>]*\bdata-asset="ios"[^>]*\bdata-download=/.test(downloadHtml), "iOS package row must not use data-download (sync_release contract)");
 
 /* 6. CSS local asset references */

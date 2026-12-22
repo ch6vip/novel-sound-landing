@@ -14,6 +14,19 @@ python -m http.server 4173
 
 `npm run dev` 与 `npm run check` 仅使用 Node.js 标准库，没有第三方依赖，不需要 `npm install`。
 
+## PR 回归检查
+
+针对 `main` 的 PR 会运行 `.github/workflows/pr-checks.yml`。测试使用模拟版本和本地静态服务器，无需 GitHub Token，也不会下载应用安装包。
+
+```bash
+npm test                                     # 静态校验和版本同步回归
+python -m pip install -r tests/requirements.txt
+python -m playwright install --only-shell chromium
+python tests/download_browser.py             # 浏览器交互和无脚本降级
+```
+
+下载页支持通过 `download.html?platform=windows` 等链接直达指定平台。可用值为 `android`、`windows`、`macos`、`linux`、`ios`。Linux 和 iOS 默认打开预览版。清单加载失败时可通过「查看全部版本」进入 GitHub Releases。
+
 ## 目录
 
 ```

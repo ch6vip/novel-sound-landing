@@ -48,7 +48,8 @@ class LandingRegression(unittest.TestCase):
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.base = f"http://127.0.0.1:{cls.server.server_port}/"
         cls.pw = sync_playwright().start()
-        cls.browser = cls.pw.chromium.launch(executable_path=shutil.which("chromium"))
+        browser = shutil.which("google-chrome") or shutil.which("chromium")
+        cls.browser = cls.pw.chromium.launch(executable_path=browser)
 
     @classmethod
     def tearDownClass(cls):

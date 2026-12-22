@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>下载 — 什锦铺</title>
 <meta name="description" content="免费下载什锦铺正式版与预览版：覆盖 Android、Windows、macOS、Linux 与 iOS 各平台安装包，自动同步最新版，提供国内加速与 GitHub 官方双线路。">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fffefa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151516" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -24,7 +24,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="page-download">
 <a class="skip" href="#main">跳到正文</a>
 
 <header class="site-header" id="top">
@@ -34,10 +34,11 @@
     </a>
     <nav class="main-nav" aria-label="主导航">
       <span class="nav-pill" aria-hidden="true"></span>
+      <a href="index.html">首页</a>
       <a href="index.html#channels">频道</a>
       <a href="index.html#reader">试读</a>
-      <a href="index.html#features">特点</a>
-      <a href="index.html#screenshots">截图</a>
+      <a href="index.html#features">功能</a>
+      <a href="index.html#screenshots">界面</a>
       <a href="download.html" aria-current="page">下载</a>
       <a href="sponsor.html">赞助</a>
     </nav>
@@ -46,8 +47,8 @@
         <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
         <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg>
       </button>
-      <a class="btn btn-outline hide-sm" href="https://github.com/ch6vip/novel-sound" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a class="btn btn-solid hide-sm" href="#download">下载</a>
+      <a class="icon-btn hide-sm" href="https://github.com/ch6vip/novel-sound" target="_blank" rel="noopener noreferrer" aria-label="GitHub 源码"><svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.17c-3.24.7-3.92-1.37-3.92-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.58-.3-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.32 3.19 1.18a11.06 11.06 0 0 1 5.8 0c2.22-1.5 3.19-1.18 3.19-1.18.63 1.6.23 2.79.11 3.08.74.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.14v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
+      <a class="btn btn-solid hide-sm" href="download.html"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载应用</a>
       <button class="icon-btn menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg>
       </button>
@@ -57,8 +58,8 @@
     <nav aria-label="移动端导航">
       <a href="index.html#channels">频道</a>
       <a href="index.html#reader">试读</a>
-      <a href="index.html#features">特点</a>
-      <a href="index.html#screenshots">截图</a>
+      <a href="index.html#features">功能</a>
+      <a href="index.html#screenshots">界面</a>
       <a href="download.html">下载</a>
       <a href="sponsor.html">赞助</a>
       <a href="https://github.com/ch6vip/novel-sound" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -67,11 +68,22 @@
 </header>
 
 <main id="main">
-  <section id="download" class="section">
+  <section id="download" class="download-page landscape">
     <div class="section-head reveal">
       <h1>下载什锦铺</h1>
-      <p>正式版与预览版分开整理，自动同步最新发布。支持国内加速与 GitHub 官方双线路</p>
+      <p>选择设备与版本，下载适合你的安装包。</p>
     </div>
+
+    <div class="download-card">
+      <p class="static-note">GitHub 官方直链 · Android、Windows、macOS 为正式版，Linux、iOS 为预览版。</p>
+      <div class="tablist" role="tablist" aria-label="选择平台" id="platform-tabs" style="--tab: 0;">
+        <span class="tab-pill" aria-hidden="true"></span>
+        <button role="tab" id="tab-android" aria-controls="panel-android" aria-selected="true" data-platform="android" tabindex="0">Android</button>
+        <button role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" data-platform="windows" tabindex="-1">Windows</button>
+        <button role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="false" data-platform="macos" tabindex="-1">macOS</button>
+        <button role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" data-platform="linux" tabindex="-1">Linux</button>
+        <button role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="false" data-platform="ios" tabindex="-1">iOS</button>
+      </div>
 
     <div class="dl reveal" data-default-channel="stable">
       <div class="dl-bar">
@@ -85,8 +97,8 @@
         </div>
         <p class="dl-version" aria-live="polite"><span class="dl-tag" data-version>v1.0.207</span><time class="dl-date" data-release-date datetime="2026-11-25T23:32:32.000Z">2026-11-26</time></p>
       </div>
-      <p class="channel-note" data-for="stable">日常稳定使用选这个；安卓同设备覆盖安装保留书架与阅读进度</p>
-      <p class="channel-note" data-for="preview" hidden>基于主分支最新提交构建，包含抢先体验功能及 Linux / iOS 等实验性构建，建议更新前先备份书架</p>
+      <p class="channel-note" data-for="stable">推荐日常使用。更新前建议备份本地书架。</p>
+      <p class="channel-note" data-for="preview" hidden>体验最新功能，可能存在不稳定情况，安装前请备份书架。</p>
       <p class="dl-missing" role="status" hidden></p>
       <a class="dl-main" data-download="android" data-main href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/app-arm64-v8a-release.apk">
         <span class="dl-main-text"><span class="dl-main-label">下载正式版 · Android ARM64</span><span class="dl-main-sub"><span data-version>v1.0.207</span> · <span data-size="android">29.0 MB</span></span></span>
@@ -95,16 +107,6 @@
     </div>
 
     <div class="tabs reveal">
-      <p class="static-note">GitHub 官方直链 · Android、Windows、macOS 为正式版，Linux、iOS 为预览版。</p>
-      <div class="tablist" role="tablist" aria-label="选择平台" id="platform-tabs" style="--tab: 0;">
-        <span class="tab-pill" aria-hidden="true"></span>
-        <button role="tab" id="tab-android" aria-controls="panel-android" aria-selected="true" data-platform="android" tabindex="0">Android</button>
-        <button role="tab" id="tab-win" aria-controls="panel-win" aria-selected="false" data-platform="windows" tabindex="-1">Windows</button>
-        <button role="tab" id="tab-mac" aria-controls="panel-mac" aria-selected="false" data-platform="macos" tabindex="-1">macOS</button>
-        <button role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" data-platform="linux" tabindex="-1">Linux</button>
-        <button role="tab" id="tab-ios" aria-controls="panel-ios" aria-selected="false" data-platform="ios" tabindex="-1">iOS</button>
-      </div>
-
       <div class="tabpanel" role="tabpanel" id="panel-android" aria-labelledby="tab-android">
         <div class="files">
           <a class="file is-rec" data-asset="android" data-download="android" href="https://github.com/ch6vip/novel-sound/releases/download/v1.0.207/app-arm64-v8a-release.apk">
@@ -169,6 +171,7 @@
 
     </div>
 
+    </div>
     <div class="cta center reveal">
       <a class="btn btn-outline btn-lg" data-release data-release-page href="https://github.com/ch6vip/novel-sound/releases/tag/v1.0.207" target="_blank" rel="noopener noreferrer">查看 <span data-version>v1.0.207</span> 的更新说明</a>
       <a class="btn btn-outline btn-lg" href="https://github.com/ch6vip/novel-sound/releases" target="_blank" rel="noopener noreferrer">查看全部版本</a>
@@ -186,28 +189,7 @@
       <li><span class="num">2</span><p>打开应用即可直接看热门推荐，或导入本地 TXT / EPUB 电子书到书架</p></li>
       <li><span class="num">3</span><p>按需要调整护眼纸色、字体、听书语音与缓存；更新直接覆盖安装即可保留书架数据</p></li>
     </ol>
-    <aside class="note reveal">
-      <div>
-        <h3>稳定版与预览版分开同步</h3>
-        <p>本站数据来自 GitHub Releases，自动同步正式版与预览版清单；每个包同时提供国内加速与 GitHub 官方线路</p>
-        <p class="warn">首次安装若遇网络或代理拦截，可切换线路或参考 GitHub 排查文档</p>
-      </div>
-      <a class="btn btn-outline" href="https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md" target="_blank" rel="noopener noreferrer">Windows 排查文档</a>
-    </aside>
-  </section>
-
-  <section class="band-wrap">
-    <div class="band">
-      <div class="hero-dots" aria-hidden="true"></div>
-      <div class="band-content reveal">
-        <h2>觉得顺手就支持一下</h2>
-        <p>免费开源，赞助完全自愿，也可前往爱发电请作者喝杯咖啡</p>
-        <div class="cta center">
-          <a class="btn btn-light btn-lg" href="sponsor.html">前往赞助页</a>
-          <a class="btn btn-ghost-light btn-lg" href="index.html">返回首页</a>
-        </div>
-      </div>
-    </div>
+    <a class="text-link" href="https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md" target="_blank" rel="noopener noreferrer">Windows 安装问题排查 <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
   </section>
 </main>
 

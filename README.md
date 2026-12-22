@@ -31,24 +31,25 @@ python tests/download_browser.py             # 浏览器交互和无脚本降级
 
 ```
 fq-landing/
-├─ index.html                    首页：五大频道、排版与翻页、legado 书源、Flutter + Rust 架构、实机截图与免责声明
+├─ index.html                    首页：五大频道、交互试读、功能介绍、实机截图与免责声明
 ├─ download.html                 下载页：正式版 / 预览版、国内加速 / GitHub 线路、Android / Windows / macOS / Linux / iOS 安装包
 ├─ sponsor.html                  赞助页：爱发电官方入口与微信 / 支付宝收款码，不展示赞助者名单
 ├─ favicon.ico
 ├─ robots.txt
 ├─ .nojekyll                     GitHub Pages 用，跳过 Jekyll
 ├─ .github/workflows/
+│  ├─ pr-checks.yml              静态契约、版本同步及浏览器回归
 │  └─ sync-release.yml           定时 / 手动自动同步主仓库最新 Release（更新 index / download / releases.json）
 ├─ assets/
 │  ├─ css/
 │  │  ├─ tokens.css              设计令牌、浅 / 深色主题与系统字体栈
 │  │  ├─ site.css                Reset、按钮、顶栏、三页布局与响应式样式
-│  │  └─ shots.css               桌面 / 手机界面示意、阅读展示与真机截图样式
+│  │  └─ shots.css               首屏设备、试读纸色与截图画廊样式
 │  ├─ data/
 │  │  └─ releases.json           由 sync_release.mjs 生成的最近 10 个版本与多平台构建清单
 │  ├─ js/
-│  │  └─ site.js                 无依赖交互脚本：主题、导航、逐词入场、轮播、下载联动
-│  ├─ img/                       Logo、应用截图、微信 / 支付宝收款码、分享图 og.jpg
+│  │  └─ site.js                 无依赖交互脚本：主题、导航、试读字号与纸色、截图放大、下载联动
+│  ├─ img/                       Logo、远山插画、应用截图、微信 / 支付宝收款码、分享图 og.jpg
 │  └─ fonts/                     旧版展示字体子集（当前三页使用系统字体栈，不再加载）
 ├─ scripts/
 │  ├─ serve.mjs                  零依赖本地静态服务器（含目录穿越防护）

@@ -1,4 +1,4 @@
-/* 什锦铺 · 官网交互脚本（无依赖，复刻 Flutify 交互） */
+/* 什锦铺 · 官网交互脚本（无依赖） */
 (function () {
   'use strict';
   var doc = document.documentElement;
@@ -56,61 +56,49 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
   }
 
-  /* hero heading: split into words for staggered reveal */
-  document.querySelectorAll('.reveal-words').forEach(function (el) {
-    if (reduce) return;
-    var nodes = Array.prototype.slice.call(el.childNodes);
-    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
-    el.textContent = '';
-    var i = 0;
-    nodes.forEach(function (n) {
-      if (n.nodeType !== 3) { el.appendChild(n); return; }
-      var parts = n.textContent.match(/[㐀-鿿豈-﫿，、。]|[^\s㐀-鿿豈-﫿，、。]+|\s+/g) || [];
-      parts.forEach(function (p) {
-        if (/^\s+$/.test(p)) { el.appendChild(document.createTextNode(' ')); return; }
-        var s = document.createElement('span');
-        s.className = 'w'; s.textContent = p; s.setAttribute('aria-hidden', 'true');
-        s.style.setProperty('--i', i++);
-        el.appendChild(s);
+  /* Paper and type controls are optional. The chapter is readable without JS. */
+  var controls = document.querySelector('.reader-control');
+  if (controls) {
+    var sample = document.querySelector('.reader-demo');
+    var colors = controls.querySelectorAll('[data-paper]');
+    colors.forEach(function (button) {
+      button.addEventListener('click', function () {
+        sample.dataset.paper = button.dataset.paper;
+        colors.forEach(function (color) {
+          color.setAttribute('aria-pressed', String(color === button));
+        });
       });
     });
-  });
-
-  /* rotating heading words */
-  document.querySelectorAll('.rot-words').forEach(function (box) {
-    var words = box.querySelectorAll('.rot-word');
-    var h = box.closest('h2');
-    if (words.length < 2 || reduce) return;
-    var idx = 0;
-    setInterval(function () {
-      var cur = words[idx]; idx = (idx + 1) % words.length; var nxt = words[idx];
-      cur.classList.remove('is-on'); cur.classList.add('is-out');
-      nxt.classList.remove('is-out'); nxt.classList.add('is-on');
-      if (h) h.setAttribute('aria-label', '阅读，' + nxt.textContent);
-      setTimeout(function () { cur.classList.remove('is-out'); }, 650);
-    }, 2600);
-  });
-
-  /* reader demo: advance active line */
-  var lines = document.querySelector('.reader-demo .lyrics-lines');
-  if (lines) {
-    var items = lines.children, active = 1;
-    var setActive = function () {
-      for (var k = 0; k < items.length; k++) items[k].classList.toggle('is-on', k === active);
-      lines.style.setProperty('--active', active);
-    };
-    setActive();
-    if (!reduce) setInterval(function () { active = (active + 1) % items.length; setActive(); }, 2400);
+    var sizes = controls.querySelectorAll('.type-size button');
+    var output = controls.querySelector('output');
+    sizes.forEach(function (button, i) {
+      button.addEventListener('click', function () {
+        var size = Number(output.value) + (i ? 2 : -2);
+        output.value = size;
+        sample.style.setProperty('--reader-size', size + 'px');
+        sizes[0].disabled = size <= 14;
+        sizes[1].disabled = size >= 26;
+      });
+    });
+    controls.hidden = false;
   }
 
-  /* pointer-follow glow on cards */
-  document.querySelectorAll('.card').forEach(function (c) {
-    c.addEventListener('pointermove', function (e) {
-      var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  var zoom = document.getElementById('zoom');
+  if (zoom && zoom.showModal) {
+    document.querySelectorAll('.shot-stage').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        var enlarged = zoom.querySelector('img');
+        enlarged.src = link.href;
+        enlarged.alt = link.querySelector('img').alt;
+        zoom.showModal();
+      });
     });
-  });
+    zoom.addEventListener('click', function (event) {
+      if (event.target === zoom || event.target.closest('button')) zoom.close();
+    });
+  }
 
   /* download: channel switch, platform tabs, mirror toggle, files from releases.json */
   var MIRROR_KEY = 'fq-landing-mirror';
@@ -326,16 +314,6 @@
     });
     syncMirror();
   }
-
-  /* copy buttons */
-  document.querySelectorAll('.copy').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var text = b.getAttribute('data-copy');
-      var done = function () { b.textContent = '已复制'; b.classList.add('is-done'); setTimeout(function () { b.textContent = '复制'; b.classList.remove('is-done'); }, 1600); };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, function () {});
-      else { var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
-    });
-  });
 
   /* scroll reveal with per-group stagger */
   var els = document.querySelectorAll('.reveal');

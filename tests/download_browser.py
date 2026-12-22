@@ -81,6 +81,68 @@ class LandingRegression(unittest.TestCase):
         self.assertTrue(p.locator(".dl-missing").is_visible())
         self.assertEqual(p.locator(".file[href], [data-main][href]").count(), 0)
 
+    def test_reader_and_screenshot_gallery(self):
+        p = self.open_site("index.html")
+        p.locator("button[data-paper=night]").click()
+        self.assertEqual(p.locator(".reader-demo").get_attribute("data-paper"), "night")
+        self.assertEqual(p.locator(".swatches [aria-pressed=true]").count(), 1)
+        self.assertEqual(p.locator("button[data-paper=night]").get_attribute("aria-pressed"), "true")
+        smaller, larger = p.locator(".type-size button").all()
+        for button, steps, size in [(larger, 4, 26), (smaller, 6, 14)]:
+            for _ in range(steps):
+                button.click()
+            self.assertTrue(button.is_disabled())
+            self.assertEqual(p.locator(".type-size output").inner_text(), str(size))
+            self.assertEqual(p.locator(".demo-text").first.evaluate(
+                "e => getComputedStyle(e).fontSize"), f"{size}px")
+
+        self.assertTrue(p.locator(".gallery").evaluate("e => e.scrollWidth > e.clientWidth"))
+        link = p.locator(".shot-stage").last
+        link.click()
+        dialog = p.locator("#zoom")
+        dialog.wait_for(state="visible")
+        dialog.locator("img").evaluate("e => e.decode()")
+        self.assertEqual(dialog.locator("img").evaluate("e => e.src"), link.evaluate("e => e.href"))
+        p.keyboard.press("Escape")
+        dialog.wait_for(state="hidden")
+        self.assertTrue(link.evaluate("e => document.activeElement === e"))
+
+    def test_responsive_home_and_platform_link(self):
+        p = self.open_site("index.html")
+        p.emulate_media(reduced_motion="reduce", color_scheme="light")
+        self.assertTrue(p.locator(".hero-shot-light").is_visible())
+        p.locator(".theme-toggle").click()
+        self.assertTrue(p.locator(".hero-shot-dark").is_visible())
+        self.assertFalse(p.locator(".hero-shot-light").is_visible())
+        for width in (320, 390, 768, 928, 1440):
+            with self.subTest(width=width):
+                p.set_viewport_size({"width": width, "height": 844})
+                self.assertTrue(p.locator(".hero h1, .device, .header-actions").evaluate_all(
+                    """els => els.every(el => {
+                        const r = el.getBoundingClientRect();
+                        return r.left >= 0 && r.right <= innerWidth;
+                    })"""))
+                if width <= 390:
+                    self.assertTrue(p.locator(".device-main").evaluate(
+                        "e => e.getBoundingClientRect().bottom <= innerHeight"))
+                    self.assertTrue(p.locator(".header-actions").evaluate(
+                        "e => e.getBoundingClientRect().right >= innerWidth - 24"))
+        p.locator('.hero-badges a[href$="platform=windows"]').click()
+        p.locator("#tab-win[aria-selected=true]").wait_for()
+        self.assertEqual(p.locator("[data-main]").get_attribute("data-download"), "windows")
+        self.assertEqual(p.locator("html").get_attribute("data-theme"), "dark")
+        for width in (320, 360, 390):
+            with self.subTest(download_width=width):
+                p.set_viewport_size({"width": width, "height": 844})
+                self.assertTrue(p.locator(".seg button").evaluate_all(
+                    """els => els.every(el => {
+                        const label = document.createRange();
+                        label.selectNodeContents(el);
+                        return label.getBoundingClientRect().height < el.clientHeight &&
+                            el.scrollWidth <= el.clientWidth &&
+                            el.getBoundingClientRect().right <= innerWidth;
+                    })"""))
+
     def test_platform_channel_and_mirror(self):
         p = self.open_site()
         for channel, tab, expected in [

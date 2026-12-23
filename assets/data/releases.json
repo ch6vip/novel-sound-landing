@@ -83,11 +83,11 @@
     },
     {
       "tag": "preview",
-      "name": "最新预览版（1.0.208 @ 3657e3e）",
+      "name": "最新预览版（1.0.208 @ 4bad635）",
       "latest": false,
       "prerelease": true,
-      "date": "2026-12-23",
-      "publishedAt": "2026-12-23T13:11:50Z",
+      "date": "2026-12-24",
+      "publishedAt": "2026-12-23T17:44:41Z",
       "url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
       "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS",
       "packages": [
@@ -115,7 +115,7 @@
         },
         {
           "file": "fqapp-ios-v1.0.208-unsigned.ipa",
-          "size": "39.9 MB",
+          "size": "40.0 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-ios-v1.0.208-unsigned.ipa",
           "id": "ios",
           "group": "ios",
@@ -137,7 +137,7 @@
         },
         {
           "file": "fqapp-linux-v1.0.208-x86_64.tar.zst",
-          "size": "33.0 MB",
+          "size": "33.1 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-v1.0.208-x86_64.tar.zst",
           "id": "linux",
           "group": "linux",
@@ -148,7 +148,7 @@
         },
         {
           "file": "fqapp-windows-v1.0.208.zip",
-          "size": "58.0 MB",
+          "size": "58.1 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-v1.0.208.zip",
           "id": "windows",
           "group": "windows",

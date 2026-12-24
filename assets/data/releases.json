@@ -83,11 +83,11 @@
     },
     {
       "tag": "preview",
-      "name": "最新预览版（1.0.208 @ 5e5b3ea）",
+      "name": "最新预览版（1.0.208 @ a10473c）",
       "latest": false,
       "prerelease": true,
       "date": "2026-12-24",
-      "publishedAt": "2026-12-24T13:48:30Z",
+      "publishedAt": "2026-12-24T14:31:03Z",
       "url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
       "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS",
       "packages": [
@@ -145,6 +145,18 @@
           "compat": "Linux · x86_64 tar.zst",
           "note": "",
           "primary": false
+        },
+        {
+          "file": "fqapp-windows-portable-v1.0.208.zip",
+          "size": "58.2 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-portable-v1.0.208.zip",
+          "id": "windows",
+          "group": "windows",
+          "title": "什锦铺 for Windows",
+          "compat": "Windows 10 / 11 (x64) · 免安装 ZIP",
+          "note": "右键全部解压到独立文件夹，双击 fqapp.exe 启动",
+          "docUrl": "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md",
+          "primary": true
         },
         {
           "file": "fqapp-windows-v1.0.208.zip",

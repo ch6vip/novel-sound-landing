@@ -83,11 +83,11 @@
     },
     {
       "tag": "preview",
-      "name": "最新预览版（1.0.208 @ 4bad635）",
+      "name": "最新预览版（1.0.208 @ 343612c）",
       "latest": false,
       "prerelease": true,
       "date": "2026-12-24",
-      "publishedAt": "2026-12-23T17:44:41Z",
+      "publishedAt": "2026-12-24T05:32:08Z",
       "url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
       "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS",
       "packages": [
@@ -137,7 +137,7 @@
         },
         {
           "file": "fqapp-linux-v1.0.208-x86_64.tar.zst",
-          "size": "33.1 MB",
+          "size": "33.0 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-v1.0.208-x86_64.tar.zst",
           "id": "linux",
           "group": "linux",

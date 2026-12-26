@@ -56,7 +56,17 @@ function classifyAsset(asset) {
     return { ...base, id: "android", group: "android", title: "什锦铺 Android 通用包", compat: "Android 7.0+ · APK", note: "", primary: true };
   }
   if (/windows.*\.zip$/i.test(name)) {
-    return { ...base, id: "windows", group: "windows", title: "什锦铺 for Windows", compat: "Windows 10 / 11 (x64) · 免安装 ZIP", note: "右键全部解压到独立文件夹，双击 fqapp.exe 启动", docUrl: "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md", primary: true };
+    const portable = /(?:^|[-_.])portable[-_.]/i.test(name);
+    return {
+      ...base,
+      id: portable ? "windows-portable" : "windows",
+      group: "windows",
+      title: portable ? "什锦铺 for Windows 便携版" : "什锦铺 for Windows",
+      compat: "Windows 10 / 11 (x64) · 免安装 ZIP",
+      note: "右键全部解压到独立文件夹，双击 fqapp.exe 启动",
+      docUrl: "https://github.com/ch6vip/novel-sound/blob/master/WINDOWS.md",
+      primary: !portable,
+    };
   }
   if (/macos-arm64/i.test(name)) {
     return { ...base, id: "macos-arm64", group: "macos", title: "什锦铺 for macOS (Apple Silicon)", compat: "macOS · M 系列芯片", note: "实验性桌面构建，如遇未签名提示请在系统设置中允许运行", primary: true };

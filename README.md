@@ -1,8 +1,10 @@
 # 什锦铺 · 产品官网
 
-什锦铺的静态三页官网：小说 / 听书 / 短剧 / 漫剧 / 漫画聚合应用，界面基于 Flutter、核心基于 Rust，支持 Android、Windows、macOS、Linux 与 iOS 预览版。
+什锦铺是集合小说、听书、短剧、漫剧和漫画的应用，客户端使用 Flutter 界面与 Rust 核心。本仓库包含介绍、下载和赞助三个静态页面。各平台安装包以站内版本清单为准。
 
-站点采用温润纸白底色、清晰中文排版与克制的珊瑚红点缀，介绍、下载、赞助三页共用统一的导航、主题切换与深色模式。产品界面以应用实机截图呈现，Logo、平台图标与阅读演示由站内 SVG / CSS 绘制，不依赖第三方运行时。无框架、无构建步骤，静态资源可直接部署。
+三页共用导航、纸白与深蓝两套山水主题。首页可以切换实机截图、调整试读纸色和字号、翻阅《山间来信》。下载页按平台、版本通道和线路展示安装包。赞助页可放大收款码，手机竖屏点左、右两张码能直接放大对应的支付方式。站点无框架和第三方运行时，静态资源可直接部署。
+
+首页预览支持点击、左右滑动和方向键。试读翻页和截图大图也支持这些操作，按 Esc 关闭大图或移动菜单。动效遵循系统的减少动态效果设置。禁用脚本后，三页试读会连续显示，截图和收款码可打开原图，下载页提供 GitHub 官方直链。
 
 ## 本地预览与校验
 
@@ -25,7 +27,9 @@ python -m playwright install --only-shell chromium
 python tests/download_browser.py             # 浏览器交互和无脚本降级
 ```
 
-下载页支持通过 `download.html?platform=windows` 等链接直达指定平台。可用值为 `android`、`windows`、`macos`、`linux`、`ios`。Linux 和 iOS 默认打开预览版。清单加载失败时可通过「查看全部版本」进入 GitHub Releases。
+下载页支持通过 `download.html?platform=windows` 等链接直达指定平台。可用值为 `android`、`windows`、`macos`、`linux`、`ios`。前进或后退时，平台和下载链接会跟随网址更新。Linux 和 iOS 默认打开预览版。Windows 同时提供标准版与便携版时，主按钮推荐标准版，便携版可从下方文件列表下载。
+
+清单加载失败时，可点「重新加载」保留平台、版本通道和线路重试，也可通过「查看全部版本」进入 GitHub Releases。
 
 ## 目录
 
@@ -42,19 +46,21 @@ fq-landing/
 │  └─ sync-release.yml           定时 / 手动自动同步主仓库最新 Release（更新 index / download / releases.json）
 ├─ assets/
 │  ├─ css/
-│  │  ├─ tokens.css              设计令牌、浅 / 深色主题与系统字体栈
-│  │  ├─ site.css                Reset、按钮、顶栏、三页布局与响应式样式
-│  │  └─ shots.css               首屏设备、试读纸色与截图画廊样式
+│  │  ├─ tokens.css              色彩、标题字体、系统字体栈与动效曲线
+│  │  ├─ site.css                按钮、导航、山水背景、主题过渡、页脚与无障碍样式
+│  │  ├─ shots.css               首页层叠预览、试读翻页、功能插画与截图画廊
+│  │  ├─ download.css            平台、版本、下载线路、安装包和安装步骤
+│  │  └─ sponsor.css             赞助、反馈和收款码大图
 │  ├─ data/
 │  │  └─ releases.json           由 sync_release.mjs 生成的最近 10 个版本与多平台构建清单
 │  ├─ js/
-│  │  └─ site.js                 无依赖交互脚本：主题、导航、试读字号与纸色、截图放大、下载联动
-│  ├─ img/                       Logo、远山插画、应用截图、微信 / 支付宝收款码、分享图 og.jpg
-│  └─ fonts/                     旧版展示字体子集（当前三页使用系统字体栈，不再加载）
+│  │  └─ site.js                 主题、导航、试读、预览、下载联动与收款码放大
+│  ├─ img/                       Logo、昼夜山水插画、应用截图、收款码与分享图
+│  └─ fonts/                     标题字体子集、OFL 许可和未加载的旧版字体
 ├─ scripts/
 │  ├─ serve.mjs                  零依赖本地静态服务器（含目录穿越防护）
 │  ├─ verify.mjs                 零依赖 3 页契约、产品内容与静态完整性校验脚本
-│  ├─ build_fonts.py             旧版字体子集生成脚本（当前页面不加载自托管字体）
+│  ├─ build_fonts.py             用 --display-only 重建三页共用的标题字体子集
 │  ├─ sync_release.mjs           从 GitHub Release 同步版本、包大小与下载链接到相关页面
 │  └─ configure_site.mjs         为全部 3 页配置正式站点 canonical 与分享图元信息
 ├─ package.json
@@ -68,9 +74,11 @@ fq-landing/
 | 文案、功能、安装要求 | [应用源码 README](https://github.com/ch6vip/novel-sound#readme)、应用内设置页与实机界面 |
 | 首页 / 阅读 / 书架 / 主题截图 | MuMu 模拟器实拍（经典主题，1080×2340，缩放至 600px 宽） |
 | Logo、平台图标与界面示意 | 站内 SVG / CSS 绘制，无第三方素材 |
-| 品牌点缀色 | 应用经典主题珊瑚红 `#E0442D` |
+| 昼夜山水 | 为本站生成的配套插画，保存在 `assets/img/lake-day.webp` 和 `assets/img/lake-night.webp` |
+| 标题字体 | Noto Serif SC 的 600 字重子集，许可见 [OFL.txt](assets/fonts/OFL.txt) |
+| 品牌点缀色 | 延续应用经典主题的珊瑚红，浅色与深色的具体色值见 `tokens.css` |
 
-四张真机截图均为 600×1300；`home-light.webp` 另导出 300×650 版本，通过 `srcset` 按屏幕尺寸与像素密度选择。更新截图时保持同名覆盖即可。
+画廊原图为 600×1300。首页截图包含 `home-light.webp` 与 `home-dark.webp` 两种外观，更新时请一并导出同名的 `-300.webp` 缩略图（300×650），供画廊按屏幕尺寸和像素密度选择。
 
 ## 维护脚本
 
@@ -78,7 +86,7 @@ fq-landing/
 - **同步版本与安装包**：发布应用新版本后运行 `npm run release`。命令单次拉取 GitHub 最近 15 条 Release，校验最新正式版两个 APK 与 Windows ZIP 的存在性、有效文件大小及北京时间发布日期，自动生成 `assets/data/releases.json`（含正式版、预览版与历史版本及 macOS / Linux / iOS 构建），并同步更新 `index.html` 与 `download.html` 的兜底直链与 JSON-LD；支持读取 `GITHUB_TOKEN` 避免限流。页面运行时会读取同一份清单刷新全部平台链接，页面访问不调用 GitHub API；禁用 JavaScript 时仍可直接通过 GitHub 官方直链下载兜底包。
 - **下载通道与线路**：`download.html` 提供正式版 / 预览版通道切换，以及「国内加速（`gh-proxy.com`）」/「GitHub 官方」线路切换，并记住线路偏好。所有安装包由 `assets/data/releases.json` 驱动；如需更换加速域名，修改 `assets/js/site.js` 顶部的 `PROXY_PREFIX` 即可。
 - **自动同步（GitHub Actions）**：仓库内置 `.github/workflows/sync-release.yml`，每 6 小时自动检查主仓库最新 Release，有更新时自动提交并推送 `index.html`、`download.html` 与 `assets/data/releases.json`。
-- **字体子集**：当前三页使用系统字体栈，不加载 `assets/fonts/` 下的 woff2；旧版字体文件与 `scripts/build_fonts.py` 仅作保留，恢复自托管字体时再运行 `npm run fonts`（需 Python、`fonttools`、`brotli`）。
+- **标题字体**使用本地的 `NotoSerifSC-Display-subset.woff2`，正文和试读使用系统字体。修改标题后，在已安装 Python、`fonttools` 和 `brotli` 的环境中运行 `python scripts/build_fonts.py --display-only`。源字体路径见脚本中的 `DISPLAY_FONT_CANDIDATES`。日常预览直接使用仓库内的字体，无需生成。
 - **配置正式域名**：部署到正式 HTTPS 域名后运行 `npm run site -- https://your-domain.example/`，自动为全部 3 个页面写入对应 `canonical`、`og:url`、`og:image` 与 `twitter:image`。
 
 ## 部署

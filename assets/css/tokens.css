@@ -1,75 +1,77 @@
-/* 什锦铺 · 色彩、排版和间距 */
+/* 什锦铺 · 宣纸、朱砂与墨色 */
+@font-face {
+  font-family: "Shijin Serif";
+  src: url("../fonts/NotoSerifSC-Display-subset.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
-  --night: 0; --sun: #ff895f; --sky-glow: #ff935538;
-  --paper: #fff2e7; --apricot: #ffb58150; --ridge-opacity: .85;
-  --coral: #e44b30; --button: #d53f26; --tint: #ffede6;
-  --bg: #fffefa;
-  --bg-2: #fbfbfa;
-  --bg-3: #f5f5f4;
-  --surface: #ffffff;
-  --fg: #23201e;
-  --fg-2: #625c56;
-  --fg-3: #746e6a;
-  --line: #0d0d0d14;
-  --line-2: #0d0d0d29;
-  --shadow-soft: 0 4px 16px #0000000d;
+  --night: 0;
+  --bg: #fffcf6;
+  --bg-2: #fbf6ed;
+  --bg-3: #f2ede4;
+  --surface: #fffefa;
+  --fg: #242420;
+  --fg-2: #5c5650;
+  --fg-3: #716a62;
+  --line: #4638261c;
+  --line-2: #46382638;
+  --shadow-soft: 0 2px 5px #42240606, 0 12px 36px -15px #42240626;
 
-  /* 什锦铺品牌色（珊瑚红经典主题 #E0442D） */
-  --g-200: #e0442d;
-  --g-300: #c73822;
-  --accent: #c93c26;
-  --selection: #ffd9cf;
+  --coral: #db432a;
+  --button: #cf3b23;
+  --g-300: #b8331e;
+  --accent: #bb361e;
+  --tint: #ffe9da;
+  --selection: #ffdac7;
+  --paper: #fff5e6;
+  --landscape: url("../img/lake-day.webp");
+  --sun: #f06441;
+  --sky-glow: #ff996436;
 
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Shijin Serif", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", Menlo, monospace;
-
-  /* type scale */
-  --track: -.025em;
-
-  --space: .25rem;
-  --pad-x: calc(var(--space) * 4);
-  --header-h: 64px;
-
+  --track: -.02em;
+  --pad-x: max(clamp(16px, 4vw, 52px), env(safe-area-inset-left), env(safe-area-inset-right));
+  --frame: 1184px;
+  --header-h: clamp(76px, 4.25rem, 96px);
   --r-sm: .375rem; --r-md: .5rem; --r-lg: .75rem; --r-xl: 1rem; --r-full: 9999px;
 
-  /* motion */
-  --ease-std: cubic-bezier(.4, 0, .2, 1);
   --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
   --ease-drawer: cubic-bezier(.32, .72, 0, 1);
-  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
-  --ease-press: cubic-bezier(.55, .085, .68, .53);
+  --ease-spring: cubic-bezier(.27, 1.5, .48, 1);
   --ease-ring: cubic-bezier(.25, .46, .45, .94);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --night: 1; --sun: #ffe6b9; --sky-glow: #ffbc742b;
-    --paper: #272029; --apricot: #b661493b; --ridge-opacity: .38;
-    --coral: #ff7b5d; --tint: #3b2622;
-    --bg: #151516; --bg-2: #1e1e20; --bg-3: #29292c; --surface: #202022;
-    --fg: #f3f3f3; --fg-2: #afafaf; --fg-3: #8a8a8a;
-    --line: #ffffff1a; --line-2: #ffffff33;
-    --shadow-soft: 0 4px 16px #00000066;
-    --accent: #ff7a62; --selection: #5a1c12;
+    --night: 1;
+    --bg: #0e1925; --bg-2: #122130; --bg-3: #243648; --surface: #192a3a;
+    --fg: #f8f1e4; --fg-2: #c0cbd4; --fg-3: #a3afbd;
+    --line: #d3e8ff20; --line-2: #d3e8ff40;
+    --shadow-soft: 0 10px 36px #02070e47;
+    --coral: #ff8968; --accent: #ff967c; --tint: #442c2a; --selection: #67392d;
+    --paper: #081624; --landscape: url("../img/lake-night.webp");
+    --sun: #fff0c8; --sky-glow: #dcefff42;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --night: 1; --sun: #ffe6b9; --sky-glow: #ffbc742b;
-  --paper: #272029; --apricot: #b661493b; --ridge-opacity: .38;
-  --coral: #ff7b5d; --tint: #3b2622;
-  --bg: #151516; --bg-2: #1e1e20; --bg-3: #29292c; --surface: #202022;
-  --fg: #f3f3f3; --fg-2: #afafaf; --fg-3: #8a8a8a;
-  --line: #ffffff1a; --line-2: #ffffff33;
-  --shadow-soft: 0 4px 16px #00000066;
-  --accent: #ff7a62; --selection: #5a1c12;
+  --night: 1;
+  --bg: #0e1925; --bg-2: #122130; --bg-3: #243648; --surface: #192a3a;
+  --fg: #f8f1e4; --fg-2: #c0cbd4; --fg-3: #a3afbd;
+  --line: #d3e8ff20; --line-2: #d3e8ff40;
+  --shadow-soft: 0 10px 36px #02070e47;
+  --coral: #ff8968; --accent: #ff967c; --tint: #442c2a; --selection: #67392d;
+  --paper: #081624; --landscape: url("../img/lake-night.webp");
+  --sun: #fff0c8; --sky-glow: #dcefff42;
 }
 
-@media (min-width: 48rem) {
-  :root { --header-h: 72px; }
+@media (max-width: 60rem) {
+  :root { --header-h: clamp(66px, 3rem, 84px); }
 }
-@media (min-width: 64rem) { :root { --pad-x: calc(var(--space) * 6); } }
-@media (min-width: 80rem) { :root { --pad-x: calc(var(--space) * 8); } }

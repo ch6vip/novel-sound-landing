@@ -1,0 +1,249 @@
+/* The static page keeps the official package links usable without site.js. */
+html:not(.preparing-download) #download:not(.interactive) .tablist,
+html:not(.preparing-download) #download:not(.interactive) .dl-bar,
+#download.interactive .static-note, .preparing-download .static-note,
+.preparing-download #download:not(.interactive) .tabpanel:not(:first-child) { display: none; }
+/* Unsupported selectors must never invalidate the static/interactive switch above. */
+@supports selector(:has(*)) {
+  .tabpanel:not(:has(.file:not([hidden]))),
+  .download-card:not(.loading) .dl-offer:has(.dl-missing:not([hidden])) .dl-summary { display: none; }
+}
+
+/* The static rows reserve exactly the space the selected platform will need. */
+.preparing-download #download:not(.interactive) .download-card,
+.download-card.loading :is(.file > *, .hint, [data-release-page], .dl-summary, .dl-main) { visibility: hidden; }
+.download-card.loading .dl-offer { position: relative; }
+.download-card.loading .dl-missing { position: absolute; inset: 1.25rem 0 0; }
+.download-card.loading .file {
+  background: linear-gradient(var(--bg-3) 0 0) 1rem 35% / 53% .65rem no-repeat,
+              linear-gradient(var(--bg-3) 0 0) 1rem 68% / 32% .5rem no-repeat;
+}
+/* Leave the sail at the lake's horizon visible below the card. */
+.download-page { padding: clamp(1.6rem, 3.5vw, 3rem) min(4vw, var(--pad-x)) min(7.5vw + 1rem, 10rem); }
+@media (max-width: 52rem) {
+  .download-page { padding-bottom: clamp(4rem, 13vw + 1rem, 8rem); }
+}
+.download-page .section-head p { margin-top: .5rem; }
+.download-card {
+  --inset: clamp(.75rem, 3.5vw, 2rem);
+  container-type: inline-size;
+  margin-inline: auto; max-width: 51rem; padding: var(--inset) var(--inset) .75rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: clamp(1.25rem, 3vw, 1.8rem);
+  box-shadow: 0 1px 3px #47261008, 0 20px 54px -20px #47261038;
+  font-variant-numeric: tabular-nums;
+}
+.static-note { color: var(--fg-2); font-size: .9rem; }
+
+/* A single moving selection for each control. */
+.tablist, .seg {
+  position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 4px; background: var(--bg-3); border-radius: 1.15rem;
+}
+.tablist button, .seg button {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: .7rem 0; border: none; border-radius: .95rem; background: none;
+  color: var(--fg-2); font: inherit; font-size: .94rem; font-weight: 550; line-height: 1.35; cursor: pointer;
+  transition: color .18s, transform .24s var(--ease-spring);
+}
+.tablist button { flex-direction: column; gap: .36rem; }
+.tablist .glyph { width: 1.55rem; height: 1.55rem; }
+.tablist button[aria-selected="true"] { color: var(--accent); font-weight: 700; }
+.tab-pill, .seg::before {
+  position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 5); border-radius: .95rem;
+  background: var(--surface); box-shadow: 0 1px 4px #341b0b12, 0 0 0 1px var(--line);
+  transform: translateX(calc(var(--tab) * 100%)); transition: transform .36s var(--ease-drawer);
+  pointer-events: none;
+}
+.dl-bar, .dl-option { display: flex; align-items: center; justify-content: space-between; gap: .9rem; }
+.dl-bar { margin-block: 1.25rem; }
+.dl-option > span { color: var(--fg-2); font-size: .875rem; }
+.seg { display: inline-grid; grid-template-columns: 1fr 1fr; border-radius: var(--r-full); }
+.seg button { min-height: 36px; padding: .45rem 1.05rem; font-size: .875rem; border-radius: inherit; }
+.seg button::after { content: ""; position: absolute; inset: -4px 0; }
+.seg button:is([aria-checked="true"], [aria-pressed="true"]) { background: var(--fg); color: var(--bg); }
+@supports selector(:has(*)) {
+  .seg::before {
+    content: ""; width: calc((100% - 8px) / 2); background: var(--fg); border-radius: inherit;
+    transform: translateX(0); transition-duration: .28s;
+  }
+  .seg:has(:last-child:is([aria-checked="true"], [aria-pressed="true"]))::before { transform: translateX(100%); }
+  .seg button:is([aria-checked="true"], [aria-pressed="true"]) { background: none; }
+}
+
+/* Keep the action and its fallback status in the same space. */
+.dl-offer {
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1rem;
+  border-top: 1px solid var(--line); padding-top: 1.25rem; margin-top: 1.25rem;
+}
+.dl-version { display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .9rem; }
+.dl-tag { font-size: 1.3rem; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
+.dl-date, .channel-note, .hint { color: var(--fg-2); font-size: .875rem; }
+.channel-note { margin-top: .38rem; }
+.dl-main, .dl-missing {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 4.8rem; padding: .85rem 1.25rem; border-radius: var(--r-xl);
+}
+.dl-main {
+  position: relative; isolation: isolate; background: var(--button); color: white;
+  box-shadow: 0 6px 14px -5px #d8412240; transition: background .2s, transform .3s var(--ease-spring);
+}
+.dl-main-text { display: grid; gap: .2rem; }
+.dl-main-label { font-size: 1rem; font-weight: 650; line-height: 1.4; text-wrap: balance; }
+.dl-main-sub { font-size: .85rem; }
+.dl-main .glyph { width: 1.5rem; height: 1.5rem; flex: none; }
+.dl-missing {
+  grid-column: 1 / -1; justify-content: center; flex-wrap: wrap; gap: .75rem; text-align: center;
+  background: var(--bg-2); border: 1px dashed var(--line-2); font-size: .95rem;
+}
+.dl-missing [role="status"] { text-wrap: balance; }
+.dl-missing .btn { min-height: 44px; padding-block: .45em; color: var(--accent); }
+.dl-missing .btn[aria-disabled="true"] { cursor: progress; opacity: .7; }
+.dl-missing[aria-busy="true"]::before {
+  content: ""; width: 1em; height: 1em; border: 2px solid var(--line-2);
+  border-top-color: var(--accent); border-radius: 50%;
+}
+
+/* Packages and installation notes. */
+.files { display: grid; margin-top: 1.25rem; gap: .55rem; }
+.file {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1rem;
+  padding: .85rem 1.1rem; border-radius: var(--r-lg); border: 1px solid var(--line);
+  transition: background-color .2s, border-color .2s, transform .25s var(--ease-out-expo);
+}
+.file-main { display: grid; gap: .15rem; }
+.file-main code { font-size: .9rem; overflow-wrap: anywhere; }
+.file-desc, .file-meta { color: var(--fg-2); font-size: .85rem; }
+.file-meta { display: flex; gap: 1rem; align-items: center; }
+.file-meta .glyph { width: 1.2rem; height: 1.2rem; }
+.package-icon { width: 1.5rem; height: 1.5rem; color: var(--fg-2); }
+.file.is-rec { background: color-mix(in srgb, var(--tint) 38%, var(--surface)); }
+.file.is-rec .package-icon { color: var(--accent); }
+.files:has(.file:not([hidden]) ~ .file:not([hidden])) .file.is-rec .file-desc::before {
+  content: "推荐"; display: inline-block; padding: .02rem .4rem; margin-right: .5rem;
+  border-radius: .36rem; color: var(--accent); background: var(--tint); font-size: .78rem; font-weight: 600;
+}
+.hint { display: flex; align-items: flex-start; gap: .48rem; margin-top: 1rem; overflow-wrap: anywhere; }
+.hint .glyph { flex: none; margin-top: .18em; }
+.hint a, .release-links a { color: var(--accent); font-weight: 550; }
+.release-links {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem;
+  border-top: 1px solid var(--line); margin-top: 1.25rem; padding-top: .5rem;
+}
+.release-links a { padding-block: .65rem; font-size: .9rem; }
+.release-links:has([hidden]) { justify-content: center; }
+.release-links a::after {
+  content: ""; display: inline-block; width: .78em; height: .78em; margin-left: .4em;
+  border: solid currentColor; border-width: 1.5px 1.5px 0 0;
+  background: linear-gradient(135deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+}
+#start { text-align: center; max-width: 64rem; }
+.steps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 3rem);
+  margin-bottom: 1.85rem; list-style: none; text-align: left;
+}
+.steps h3 { display: flex; align-items: center; gap: .8rem; font-size: 1.1rem; }
+.steps h3::after { content: ""; height: 1px; background: var(--line-2); flex: 1; }
+.steps h3 span { font-family: var(--font-display, serif); font-size: 1.35rem; color: var(--accent); }
+.steps p { margin-top: .55rem; color: var(--fg-2); font-size: .95rem; line-height: 1.85; overflow-wrap: anywhere; }
+
+@media (hover: hover) {
+  .tablist button[aria-selected="false"]:hover, .seg button:is([aria-checked="false"], [aria-pressed="false"]):hover { color: var(--fg); }
+  .dl-main:hover { background: var(--g-300); }
+  .file:hover { border-color: var(--accent); }
+  .hint a:hover, .release-links a:hover { text-decoration: underline; text-underline-offset: .3em; }
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .tablist button[aria-selected="true"] svg { animation: tab-settle .38s var(--ease-drawer); }
+  .interactive .tabpanel:not([hidden]), .channel-note { animation: detail-in .24s var(--ease-out-expo); }
+  .dl-missing[aria-busy="true"]::before { animation: dl-loading .85s linear infinite; }
+  .file-meta svg, .dl-main svg { transition: transform .28s var(--ease-spring); }
+  :is(.file, .dl-main):is(:hover, :focus-visible) .glyph:last-child { transform: translateY(2px); }
+  .tablist button:active, .seg button:active { transform: scale(.94); }
+  .file:active, .dl-main:active { transform: scale(.985); }
+}
+@keyframes tab-settle {
+  0% { transform: scale(1.05, .82); }
+  45% { transform: translateY(-2px) scale(.96, 1.08); }
+}
+@keyframes detail-in { from { transform: translateY(5px); opacity: .65; } }
+@keyframes dl-loading { to { transform: rotate(360deg); } }
+
+@media (forced-colors: active) {
+  .tablist button[aria-selected="true"], .seg button:is([aria-checked="true"], [aria-pressed="true"]) {
+    border: 2px solid Highlight; text-decoration: underline;
+  }
+  .dl-main, .file { border: 1px solid LinkText; }
+  .release-links a::after { display: none; }
+}
+@media (max-width: 48rem) {
+  .steps { grid-template-columns: 1fr; }
+  .steps p { margin-top: .25rem; }
+  #start { max-width: 32rem; }
+}
+@container (max-width: 38rem) {
+  .tablist button { font-size: .82rem; }
+  .tablist .glyph { width: 1.3rem; height: 1.3rem; }
+  .dl-bar, .dl-offer { display: grid; grid-template-columns: 1fr; }
+  .dl-bar { gap: .5rem; margin-block: .9rem; }
+  .dl-option { display: grid; grid-template-columns: 5rem 1fr; gap: .35rem; }
+  .seg button { padding-inline: .3rem; }
+  .dl-offer { gap: .75rem; padding-top: .9rem; margin-top: .9rem; }
+  .download-card.loading .dl-missing { top: .9rem; }
+  .dl-version { align-items: center; justify-content: space-between; }
+  .dl-tag { font-size: 1.1rem; }
+  .dl-date, .channel-note, .hint { font-size: .84rem; }
+  .dl-main, .dl-missing { min-height: 4.35rem; padding: .75rem 1rem; }
+  .dl-missing { min-height: 8.25rem; }
+  .dl-main-label { font-size: .96rem; }
+  .files { margin-top: .9rem; }
+  .file { padding: .8rem; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .7rem; }
+  .package-icon { display: none; }
+  .file-main { display: contents; }
+  .file-main code { font-size: .825rem; }
+  .file-meta { grid-area: 1 / 2; gap: .4rem; }
+  .file-desc { grid-column: 1 / -1; }
+  .file-desc, .file-meta, .release-links a { font-size: .82rem; }
+  .hint, .release-links { margin-top: .8rem; }
+  .release-links { padding-top: .25rem; }
+}
+@container (max-width: 22rem) {
+  .tablist button { font-size: .74rem; }
+  .dl-option { grid-template-columns: 3.65rem 1fr; }
+  .dl-option > span, .seg button { font-size: .81rem; }
+}
+@container (max-width: 20rem) {
+  .file-main code { grid-column: 1 / -1; }
+  .file-meta { grid-area: auto / 1 / auto / -1; justify-content: space-between; }
+  .release-links { justify-content: center; }
+}
+@container (max-width: 18rem) {
+  .tablist { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tablist button { grid-column: span 2; font-size: .8rem; }
+  .tablist button:nth-last-child(-n + 2) { grid-column: span 3; }
+  .tablist button[aria-selected="true"] { background: var(--surface); box-shadow: var(--shadow-soft); }
+  .tab-pill, .dl-option > span { display: none; }
+  .dl-option { grid-template-columns: 1fr; }
+  .dl-main { gap: .45rem; padding-inline: .8rem; }
+}
+@container (max-width: 12rem) {
+  .tablist button { grid-column: span 3; }
+  .tablist button:last-child { grid-column: 1 / -1; }
+  .seg button { padding-inline: .1rem; }
+  .dl-main { padding-inline: .5rem; }
+  .dl-main .glyph { display: none; }
+  .release-links a { text-align: center; }
+}
+
+/* Keep package controls and filenames usable in older mobile WebViews. */
+@supports not (container-type: inline-size) {
+  @media (max-width: 48rem) {
+    .tablist button { font-size: min(3.1vw, .88rem); }
+    .dl-bar, .dl-offer, .file { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    .dl-option { flex-wrap: wrap; gap: .35rem; }
+    .seg { flex: 1 1 13rem; }
+    .seg button { padding-inline: .2rem; }
+    .file, .dl-main { padding-inline: .75rem; }
+    .package-icon { display: none; }
+    .file-meta { justify-content: space-between; }
+  }
+}

@@ -1,0 +1,134 @@
+/* 赞助与反馈 */
+.support-grid {
+  max-width: 68rem; display: grid; grid-template-columns: 1fr 47%; gap: 6%; align-items: center;
+  padding-block: clamp(4rem, 7vw, 7rem) clamp(5rem, 9vw, 9rem);
+}
+.support-text { container-type: inline-size; }
+.support-text h1 { font-size: clamp(2rem, 4.45vw, 3.7rem); font-size: min(3.7rem, 11.6cqi); line-height: 1.36; }
+.support-text h1 span { color: var(--coral); white-space: nowrap; }
+.support-text p, .thanks-block p {
+  line-height: 1.9; color: var(--fg-2); word-break: keep-all; overflow-wrap: anywhere;
+}
+.support-text p { margin: 1.15rem 0 1.8rem; font-size: 1.05rem; }
+.support-text .coffee { width: 1.38em; height: 1.38em; overflow: visible; }
+@container (max-width: 13.25rem) {
+  .support-text .btn { padding-inline: .7em; }
+}
+
+/* 只有下面的纸张会移动，方便对焦扫码。 */
+.qr-card { position: relative; isolation: isolate; margin: 0; border-radius: 1.4rem; }
+.qr-card::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; transform: rotate(4deg); border-radius: inherit;
+  background: color-mix(in srgb, var(--coral) 21%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--coral) 22%, transparent);
+}
+.qr-frame {
+  display: block; cursor: zoom-in; padding: .8rem; border-radius: inherit; color: var(--fg);
+  border: 1px solid var(--line); background: var(--surface);
+  box-shadow: 0 24px 50px -20px #401d102e, 0 2px 6px #140f0912;
+}
+.qr-frame img { width: 100%; height: auto; background: white; border-radius: .75rem; }
+.qr-caption {
+  display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; justify-content: space-between;
+  border-top: 1px dashed var(--line-2); margin-top: .8rem; padding: 1rem .8rem .3rem;
+  font-size: .92rem; font-weight: 600;
+}
+.qr-caption span { display: inline-flex; align-items: center; gap: .4em; color: var(--accent); font-size: .9em; }
+.qr-frame:is(:hover, :focus-visible) .qr-caption span { text-decoration: underline; text-underline-offset: .3em; }
+
+/* 大图保留原始比例。横屏按可视高度和工具栏留白缩放。 */
+html:has(#support-zoom[open]) { overflow: hidden; }
+#support-zoom {
+  --inset-x: max(.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  --inset-y: max(.75rem, env(safe-area-inset-top), env(safe-area-inset-bottom));
+  --available: calc(100dvh - 2 * var(--inset-y) - 44px - .75rem);
+  width: min(60rem, 92vw);
+  width: min(60rem, 100vw - 2 * var(--inset-x), var(--available) * 1200 / 857);
+  max-width: none; max-height: none; padding: 0; border: 0; background: transparent; color: white;
+}
+#support-zoom::backdrop { background: #0c1019f5; backdrop-filter: blur(5px); }
+.qr-preview img { width: 100%; height: auto; border-radius: 1rem; }
+.qr-tools {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem;
+}
+.qr-tools .text-link { min-height: 44px; color: inherit; }
+.qr-tools .zoom-close { width: 44px; height: 44px; color: inherit; border: 1px solid #fff5; background: #fff1; }
+.qr-tools .zoom-close:hover { background: #fff3; }
+.qr-tools :focus-visible { outline-color: currentColor; outline-offset: -2px; }
+
+/* 竖屏可以分别放大原图的左右两半。保持工具栏和单选按钮的位置不变。 */
+.qr-switch, .qr-preview p { display: none; }
+@supports selector(:has(:checked)) and (height: 100dvh) {
+  @media (max-aspect-ratio: 4/5) and (max-width: 52rem) {
+    #support-zoom {
+      --preview-height: min(var(--available) - 44px - 1.25rem, (100vw - 2 * var(--inset-x)) * 857 / 600);
+      width: min(100vw - 2 * var(--inset-x), var(--preview-height) * 1200 / 857);
+    }
+    .qr-preview {
+      height: var(--preview-height); display: grid; justify-items: center; align-content: center;
+      container-type: size;
+    }
+    @container (max-aspect-ratio: 1/1) {
+      .qr-preview:has(+ .qr-switch [value="all"]:checked) p {
+        display: block; margin-top: 1rem; font-size: .88rem; color: #e3e7eb; text-align: center;
+      }
+    }
+    .qr-preview:has(+ .qr-switch :is([value="wechat"], [value="alipay"]):checked) img {
+      width: min(100%, var(--preview-height) * 600 / 857); aspect-ratio: 600 / 857;
+      object-fit: cover;
+    }
+    .qr-preview:has(+ .qr-switch [value="wechat"]:checked) img { object-position: 5% center; }
+    .qr-preview:has(+ .qr-switch [value="alipay"]:checked) img { object-position: right; }
+    .qr-switch {
+      display: grid; grid-template-columns: repeat(3, 1fr); max-width: 21rem; margin: .75rem auto 0;
+      padding: .25rem; border-radius: var(--r-full); background: #ffffff1f;
+    }
+    .qr-switch label {
+      position: relative; display: grid; place-items: center; border-radius: inherit;
+      min-height: 44px; font-size: .88rem; font-weight: 600;
+    }
+    .qr-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .qr-switch label:has(:checked) { background: white; color: #181e26; }
+    .qr-switch label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: -4px; }
+  }
+}
+@media (forced-colors: active) {
+  .qr-switch label:has(:checked) { outline: 2px solid Highlight; }
+}
+
+.thanks-block {
+  max-width: 60rem; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+}
+.letter { flex: none; width: 6rem; color: var(--coral); }
+.thanks-block h2 { font-size: clamp(1.25rem, 2vw, 1.7rem); word-break: keep-all; }
+.thanks-block p { margin: .55rem 0 0; font-size: .95rem; }
+.thanks-block span { display: inline-block; }
+.thanks-block .text-link { margin-left: auto; flex: none; min-height: 44px; }
+
+@media (max-width: 52rem) {
+  .support-grid {
+    grid-template-columns: minmax(0, 1fr); max-width: 29rem; text-align: center;
+    gap: 2.2rem; padding-block: 2rem 3.25rem;
+  }
+  .support-text h1 { font-size: min(3rem, 9.5vw); font-size: min(3rem, 10.5cqi); padding-left: .45em; }
+  .support-text p { font-size: .94rem; margin: .8rem 0 1.2rem; }
+  .qr-frame { padding: .6rem; }
+  .qr-caption { margin-top: .55rem; padding: .8rem .4rem .2rem; font-size: .85rem; }
+  .thanks-block { flex-direction: column; text-align: center; gap: .8rem; }
+  .thanks-block p span { display: block; }
+  .thanks-block .text-link { margin-left: 0; }
+  .letter { width: 4.75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .letter-note, .qr-card::before { transition: transform .45s var(--ease-drawer); }
+  .thanks-block:is(:hover, :focus-within) .letter-note { transform: translateY(-6px); }
+  .qr-card:is(:hover, :focus-within)::before { transform: rotate(1.5deg); }
+  .support-text .btn:is(:hover, :focus-visible) .steam { animation: steam-rise .72s ease-out; }
+  #support-zoom[open]::backdrop { animation: shade-in .2s ease-out; }
+  @keyframes steam-rise {
+    48% { opacity: 0; transform: translateY(-4px); }
+    49% { opacity: 0; transform: translateY(2px); }
+  }
+  @keyframes shade-in { from { opacity: 0; } }
+}

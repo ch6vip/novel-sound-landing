@@ -2,7 +2,8 @@
 (function () {
   'use strict';
   var doc = document.documentElement;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  doc.classList.add('js');
 
   /* theme toggle: system -> opposite -> remembered */
   var toggle = document.querySelector('.theme-toggle');
@@ -12,19 +13,51 @@
     if (t) return t === 'dark';
     return scheme.matches;
   }
-  function updateTheme() {
+  function updateTheme(dark) {
     if (toggle) {
-      toggle.title = currentDark() ? '切换到浅色模式' : '切换到深色模式';
+      toggle.title = dark ? '切换到浅色模式' : '切换到深色模式';
       toggle.setAttribute('aria-label', toggle.title);
     }
-    if (sample && controls && !paperPicked) setPaper(currentDark() ? 'night' : 'rice');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+      meta.content = dark ? '#0e1925' : '#fffcf6';
+    });
+    if (sample && controls && !paperPicked) setPaper(dark ? 'night' : 'rice');
+    var screen = document.querySelector(dark ? '.hero-shot-dark img' : '.hero-shot-light img');
+    if (screen) {
+      var first = document.querySelector('.shot-stage');
+      var thumb = first.querySelector('img');
+      first.href = screen.src;
+      thumb.alt = screen.alt;
+      thumb.srcset = screen.src.replace('.webp', '-300.webp') + ' 300w, ' + screen.src + ' 600w';
+      thumb.src = screen.src;
+      if (zoom && zoom.open && shots[shotIndex] === first) setZoomImage(first);
+    }
   }
-  if (scheme.addEventListener) scheme.addEventListener('change', updateTheme);
+  var themeTransition;
+  var targetTheme;
+  if (scheme.addEventListener) scheme.addEventListener('change', function () { updateTheme(currentDark()); });
   if (toggle) toggle.addEventListener('click', function () {
-    var next = currentDark() ? 'light' : 'dark';
-    doc.dataset.theme = next;
-    updateTheme();
+    var dark = targetTheme ? targetTheme === 'dark' : currentDark();
+    var next = dark ? 'light' : 'dark';
+    targetTheme = next;
+    updateTheme(next === 'dark');
     try { localStorage.setItem('fq-landing-theme', next); } catch (e) {}
+    // A second tap supersedes the first snapshot, even before its callback runs.
+    if (themeTransition) themeTransition.skipTransition();
+    function apply() { doc.dataset.theme = targetTheme; }
+    if (!document.startViewTransition || motion.matches) {
+      apply();
+      return;
+    }
+    doc.classList.add('theme-mirror');
+    var transition = document.startViewTransition(apply);
+    themeTransition = transition;
+    transition.ready.catch(function () { /* Skipped on rapid toggles or a hidden tab. */ });
+    transition.finished.finally(function () {
+      if (themeTransition !== transition) return;
+      doc.classList.remove('theme-mirror');
+      themeTransition = null;
+    });
   });
 
   /* header border on scroll */
@@ -32,23 +65,28 @@
   function onScroll() { if (header) header.classList.toggle('is-scrolled', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* sliding hover pill in main nav */
+  /* The two parts of the ink drop have different travel times. */
   var nav = document.querySelector('.main-nav');
+  var pointedLink;
+  function movePill() {
+    var link = pointedLink || nav.querySelector('a:focus') || activeLink;
+    if (!link || !link.offsetWidth) return;
+    pill.style.setProperty('--pill-width', link.offsetWidth + 'px');
+    pill.style.setProperty('--pill-x', link.offsetLeft + 'px');
+    if (!pill.classList.contains('ready')) requestAnimationFrame(function () { pill.classList.add('ready'); });
+  }
   if (nav) {
     var pill = nav.querySelector('.nav-pill');
-    var moveTo = function (a) {
-      pill.style.width = a.offsetWidth + 'px';
-      pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
-    };
-    nav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('mouseenter', function () {
-        if (!nav.classList.contains('has-hover')) { pill.style.transition = 'none'; moveTo(a); pill.offsetWidth; pill.style.transition = ''; }
-        moveTo(a); nav.classList.add('has-hover');
-      });
-      a.addEventListener('focus', function () { moveTo(a); nav.classList.add('has-hover'); });
+    nav.addEventListener('pointerover', function (e) {
+      if (e.pointerType === 'touch') return;
+      pointedLink = e.target.closest('a');
+      movePill();
     });
-    nav.addEventListener('mouseleave', function () { nav.classList.remove('has-hover'); });
-    nav.addEventListener('focusout', function (e) { if (!nav.contains(e.relatedTarget)) nav.classList.remove('has-hover'); });
+    nav.addEventListener('pointerleave', function () { pointedLink = null; movePill(); });
+    nav.addEventListener('focusin', function () { pointedLink = null; movePill(); });
+    nav.addEventListener('focusout', function () { requestAnimationFrame(movePill); });
+    if ('ResizeObserver' in window) new ResizeObserver(movePill).observe(nav);
+    else window.addEventListener('resize', movePill);
   }
 
   /* mobile menu */
@@ -57,6 +95,7 @@
   function setMenu(open) {
     if (!menu || !menuBtn) return;
     menu.hidden = !open;
+    header.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
   }
@@ -66,9 +105,11 @@
     }
     document.addEventListener('pointerdown', dismissOutside);
     document.addEventListener('focusin', dismissOutside);
-    window.addEventListener('resize', function () {
+    function closeWideMenu() {
       if (!menu.hidden && !menuBtn.offsetWidth) setMenu(false);
-    });
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(closeWideMenu).observe(menuBtn);
+    else window.addEventListener('resize', closeWideMenu);
     menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
     menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); } });
@@ -93,6 +134,7 @@
     header.querySelectorAll('nav a[href="' + current.getAttribute('href') + '"]').forEach(function (a) {
       a.setAttribute('aria-current', current === currentPage ? 'page' : 'location');
     });
+    movePill();
   }
   syncSection();
   if (sections.length && 'IntersectionObserver' in window) {
@@ -112,18 +154,41 @@
   var controls = document.querySelector('.reader-control');
   var sample = document.querySelector('.reader-demo');
   var paperPicked = false;
+  // Disperse a small ring of pigment from the previous swatch. No idle loop.
+  function scatter(source) {
+    if (motion.matches || !source.animate) return;
+    source.querySelectorAll('.pigment').forEach(function (dot) { dot.remove(); });
+    for (var i = 0; i < 12; i++) {
+      var dot = document.createElement('i');
+      dot.className = 'pigment';
+      dot.setAttribute('aria-hidden', 'true');
+      source.appendChild(dot);
+      var ray = 'rotate(' + (i * 30 + Math.random() * 12) + 'deg) ';
+      var distance = 27 + Math.random() * 18;
+      var effect = dot.animate([
+        { transform: ray + 'translateX(17px) scale(1)', opacity: .9 },
+        { transform: ray + 'translateX(' + distance + 'px) scale(.18)', opacity: 0 }
+      ], { duration: 400 + Math.random() * 200, easing: 'cubic-bezier(.2,.65,.35,1)' });
+      effect.onfinish = effect.oncancel = dot.remove.bind(dot);
+    }
+  }
   function setPaper(paper) {
+    // Blending opposite ink and paper colors would make the text disappear halfway through.
+    sample.classList.toggle('tint-paper', sample.dataset.paper !== 'night' && paper !== 'night');
     sample.dataset.paper = paper;
     controls.querySelectorAll('[data-paper]').forEach(function (button) {
       button.setAttribute('aria-pressed', String(button.dataset.paper === paper));
     });
   }
-  updateTheme();
+  updateTheme(currentDark());
   if (controls) {
     controls.querySelectorAll('[data-paper]').forEach(function (button) {
       button.addEventListener('click', function () {
         paperPicked = true;
+        if (sample.dataset.paper === button.dataset.paper) return;
+        scatter(controls.querySelector('[aria-pressed=true]'));
         setPaper(button.dataset.paper);
+        if (!motion.matches) button.classList.add('bouncing');
       });
     });
     var sizes = controls.querySelectorAll('.type-size button');
@@ -132,36 +197,184 @@
       button.addEventListener('click', function () {
         var size = Number(output.value) + (i ? 2 : -2);
         output.value = size;
-        sample.style.setProperty('--reader-size', size + 'px');
+        sample.style.setProperty('--reader-size', size / 16 + 'rem');
         sizes[0].disabled = size <= 14;
         sizes[1].disabled = size >= 26;
       });
     });
     controls.hidden = false;
+
+    var pages = sample.querySelectorAll('.reader-page');
+    var pager = sample.querySelector('.reader-pager');
+    var pageButtons = pager.querySelectorAll('button');
+    var pageIndex = 0;
+    function turnPage(delta) {
+      var next = pageIndex + delta;
+      if (next < 0 || next >= pages.length) return;
+      sample.classList.toggle('backwards', delta < 0);
+      pages.forEach(function (page, i) {
+        page.setAttribute('aria-hidden', String(i !== next));
+        page.classList.toggle('folding', !!delta && i === pageIndex && !motion.matches);
+      });
+      pageIndex = next;
+      pager.querySelector('[role=status]').textContent = (next + 1) + ' / ' + pages.length;
+      pageButtons[0].setAttribute('aria-disabled', String(next === 0));
+      pageButtons[1].setAttribute('aria-disabled', String(next === pages.length - 1));
+    }
+    pageButtons.forEach(function (button, i) {
+      button.addEventListener('click', function () { turnPage(i ? 1 : -1); });
+    });
+    sample.addEventListener('keydown', function (event) {
+      if (!unmodified(event)) return;
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      turnPage(event.key === 'ArrowRight' ? 1 : -1);
+    });
+    onSwipe(sample, turnPage);
+    turnPage(0);
+    sample.classList.add('is-paged');
+    pager.hidden = false;
+  }
+
+  function unmodified(event) {
+    return !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  }
+
+  // Keep vertical scrolling and pinch zoom native.
+  function onSwipe(element, change) {
+    var start;
+    element.addEventListener('touchstart', function (event) {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    element.addEventListener('touchcancel', function () { start = null; });
+    element.addEventListener('touchend', function (event) {
+      if (!start) return;
+      var end = event.changedTouches[0];
+      var dx = end.clientX - start.clientX;
+      var dy = end.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) change(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  var supportZoom = document.getElementById('support-zoom');
+  if (supportZoom && supportZoom.showModal) {
+    var qrLink = document.querySelector('.qr-frame');
+    var qrForm = supportZoom.querySelector('form');
+    qrLink.setAttribute('aria-haspopup', 'dialog');
+    qrLink.addEventListener('click', function (event) {
+      if (!unmodified(event)) return;
+      event.preventDefault();
+      var image = event.detail && event.target.tagName === 'IMG' && event.target.getBoundingClientRect();
+      qrForm.reset();
+      supportZoom.showModal();
+      // On portrait screens open the tapped card. Keep the gutter, caption and keyboard on both codes.
+      if (image && qrForm.querySelector('.qr-switch').offsetWidth) {
+        var x = (event.clientX - image.left) / image.width;
+        if (x < .49) qrForm.elements.view.value = 'wechat';
+        if (x > .54) qrForm.elements.view.value = 'alipay';
+      }
+    });
+    supportZoom.addEventListener('click', function (event) {
+      if (event.target === supportZoom || event.target.closest('.zoom-close')) supportZoom.close();
+    });
+    supportZoom.addEventListener('close', function () {
+      if (!supportZoom.open) qrLink.focus({ preventScroll: true });
+    });
   }
 
   var zoom = document.getElementById('zoom');
+  var gallery = document.querySelector('.gallery');
+  if (gallery) {
+    var galleryActions = document.querySelector('.gallery-actions');
+    var arrows = galleryActions.querySelectorAll('button');
+    var galleryTarget = null;
+    function galleryPosition() {
+      return galleryTarget === null ? gallery.scrollLeft : galleryTarget;
+    }
+    function syncGallery() {
+      // A cancelled scroll can fire scrollend after the next request has started.
+      if (galleryTarget !== null && Math.abs(gallery.scrollLeft - galleryTarget) <= 1) galleryTarget = null;
+      var position = galleryPosition();
+      arrows[0].setAttribute('aria-disabled', String(position < 1));
+      arrows[1].setAttribute('aria-disabled', String(position + gallery.clientWidth >= gallery.scrollWidth - 1));
+    }
+    function resetGallery() {
+      galleryTarget = null;
+      syncGallery();
+    }
+    arrows.forEach(function (button, index) {
+      button.addEventListener('click', function () {
+        if (button.getAttribute('aria-disabled') === 'true') return;
+        // Accumulate clicks from the requested snap while the previous scroll is still moving.
+        var position = galleryPosition();
+        var limit = gallery.scrollWidth - gallery.clientWidth;
+        var start = gallery.firstElementChild.offsetLeft;
+        var stops = Array.from(gallery.children, function (card) { return Math.min(card.offsetLeft - start, limit); });
+        if (!index) stops.reverse();
+        var left = stops.find(function (x) {
+          return index ? x > position + 1 : x < position - 1;
+        });
+        if (left === undefined) return;
+        galleryTarget = left;
+        gallery.scrollTo({ left: left, behavior: motion.matches ? 'instant' : 'smooth' });
+        syncGallery();
+      });
+    });
+    galleryActions.hidden = false;
+    syncGallery();
+    gallery.addEventListener('scroll', syncGallery, { passive: true });
+    ['pointerdown', 'wheel', 'keydown', 'focusin'].forEach(function (type) {
+      gallery.addEventListener(type, resetGallery, { passive: true });
+    });
+    window.addEventListener('resize', resetGallery);
+  }
+  var openShot;
+  function setZoomImage(link) {
+    enlarged.src = link.href;
+    enlarged.alt = link.querySelector('img').alt;
+  }
   if (zoom && zoom.showModal) {
     var shots = Array.from(document.querySelectorAll('.shot-stage'));
     var enlarged = zoom.querySelector('img');
     var caption = zoom.querySelector('[role="status"]');
     var shotIndex = 0;
-    var swipeStart;
+    var opener;
+    var slide;
     function showShot(index) {
+      var direction = index > shotIndex ? 1 : -1;
       shotIndex = (index + shots.length) % shots.length;
       var link = shots[shotIndex];
-      enlarged.src = link.href;
-      enlarged.alt = link.querySelector('img').alt;
+      setZoomImage(link);
       caption.textContent = link.closest('.shot').querySelector('h3').textContent +
         '  ·  ' + (shotIndex + 1) + ' / ' + shots.length;
+      if (slide) slide.cancel();
+      if (zoom.open && !motion.matches && enlarged.animate) {
+        slide = enlarged.animate([
+          { opacity: .35, transform: 'perspective(800px) translateX(' + direction * 22 + 'px) rotateY(' + direction * 9 + 'deg)' },
+          { opacity: 1, transform: 'none' }
+        ], { duration: 290, easing: 'cubic-bezier(.2,.8,.25,1)' });
+      }
     }
+    openShot = function (index, source) {
+      opener = source;
+      showShot(index);
+      zoom.showModal();
+    };
     shots.forEach(function (link, index) {
+      link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', function (event) {
-        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!unmodified(event)) return;
         event.preventDefault();
-        showShot(index);
-        zoom.showModal();
+        openShot(index, link);
       });
+    });
+    zoom.addEventListener('close', function () {
+      if (zoom.open || !opener) return;
+      // A system theme change can hide the device link that opened the dialog.
+      var device = opener.closest('.device');
+      if (device) opener = Array.from(device.querySelectorAll('a')).find(function (link) { return link.offsetWidth; });
+      if (opener) opener.focus({ preventScroll: true });
     });
     zoom.addEventListener('click', function (event) {
       var step = event.target.closest('[data-step]');
@@ -169,23 +382,62 @@
       else if (event.target === zoom || event.target.closest('.zoom-close')) zoom.close();
     });
     zoom.addEventListener('keydown', function (event) {
+      if (!unmodified(event)) return;
       if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
         event.preventDefault();
         showShot(shotIndex + (event.key === 'ArrowRight' ? 1 : -1));
       }
     });
-    enlarged.addEventListener('touchstart', function (event) {
-      swipeStart = event.touches.length === 1 ? event.touches[0] : null;
-    }, { passive: true });
-    enlarged.addEventListener('touchcancel', function () { swipeStart = null; });
-    enlarged.addEventListener('touchend', function (event) {
-      if (!swipeStart) return;
-      var end = event.changedTouches[0];
-      var dx = end.clientX - swipeStart.clientX;
-      var dy = end.clientY - swipeStart.clientY;
-      swipeStart = null;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) showShot(shotIndex + (dx < 0 ? 1 : -1));
-    }, { passive: true });
+    onSwipe(enlarged, function (delta) { showShot(shotIndex + delta); });
+  }
+
+  var deck = document.querySelector('.device-deck');
+  if (deck) {
+    var devices = Array.from(deck.querySelectorAll('.device'));
+    var picker = document.querySelector('.preview-picker');
+    var views = picker.querySelectorAll('button');
+    var front = 1;
+    function chooseView(index) {
+      front = (index + devices.length) % devices.length;
+      devices.forEach(function (device, i) {
+        var slot = (i - front + devices.length) % devices.length;
+        device.className = 'device ' + ['device-main', 'device-right', 'device-left'][slot];
+        device.querySelectorAll('a').forEach(function (link) {
+          link.setAttribute('aria-label', (slot === 0 ? '放大' : '切换到') + views[i].getAttribute('aria-label') + '界面');
+          if (slot === 0 && openShot) link.setAttribute('aria-haspopup', 'dialog');
+          else link.removeAttribute('aria-haspopup');
+        });
+        views[i].setAttribute('aria-pressed', String(slot === 0));
+      });
+    }
+    function switchView(index) {
+      deck.classList.remove('opening');
+      chooseView(index);
+    }
+    devices.forEach(function (device, index) {
+      device.addEventListener('click', function (event) {
+        if (!unmodified(event)) return;
+        if (index !== front) {
+          event.preventDefault();
+          switchView(index);
+        } else if (openShot) {
+          event.preventDefault();
+          openShot(Number(device.dataset.shot), event.target.closest('a'));
+        }
+      });
+      views[index].addEventListener('click', function () { switchView(index); });
+      views[index].addEventListener('keydown', function (event) {
+        if (!unmodified(event)) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        switchView(index + (event.key === 'ArrowRight' ? 1 : -1));
+        views[front].focus();
+      });
+    });
+    onSwipe(deck, function (delta) { switchView(front + delta); });
+    chooseView(front);
+    picker.hidden = false;
+    if (!motion.matches) deck.classList.add('opening');
   }
 
   /* download: channel switch, platform tabs, mirror toggle, files from releases.json */
@@ -196,7 +448,8 @@
   var ASSET_NAMES = {
     'android': 'Android ARM64',
     'android32': 'Android 32 位备用',
-    'windows': 'Windows x64 绿色版',
+    'windows': 'Windows x64',
+    'windows-portable': 'Windows x64 便携版',
     'macos-arm64': 'macOS Apple Silicon',
     'macos-x64': 'macOS Intel x64',
     'linux': 'Linux x86_64',
@@ -221,7 +474,9 @@
   var dl = document.querySelector('.dl[data-default-channel]');
   var tablist = document.getElementById('platform-tabs');
   var data = null;
-  var loadFailed = false;
+  var manifestState = 'loading';
+  var missing = dl && dl.querySelector('.dl-missing');
+  var retry = missing && missing.querySelector('button');
   var channel = 'stable';
   var activePlatform = recPlatform || 'android';
 
@@ -249,6 +504,7 @@
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { select(i, false); });
       t.addEventListener('keydown', function (e) {
+        if (!unmodified(e)) return;
         var n = tabs.length, j = null;
         if (e.key === 'ArrowRight') j = (i + 1) % n;
         else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n;
@@ -273,6 +529,7 @@
   radios.forEach(function (r, i) {
     r.addEventListener('click', function () { setChannel(r.getAttribute('data-channel'), false); });
     r.addEventListener('keydown', function (e) {
+      if (!unmodified(e)) return;
       var n = radios.length, j = null;
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % n;
       else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + n) % n;
@@ -299,6 +556,22 @@
 
   function render() {
     if (!dl) return;
+    var retryFocused = document.activeElement === retry;
+    var initialLoad = manifestState === 'loading';
+    var reloading = manifestState === 'retrying';
+    missing.setAttribute('aria-busy', String(initialLoad || reloading));
+    retry.hidden = !reloading && manifestState !== 'failed';
+    retry.setAttribute('aria-disabled', String(reloading));
+    dl.closest('.download-card').classList.toggle('loading', initialLoad);
+    if (initialLoad) {
+      // Keep the rows for layout, with no stale downloads while the manifest is pending.
+      document.querySelectorAll('.file[href], [data-main][href], [data-release-page][href]').forEach(function (link) {
+        link.removeAttribute('href');
+      });
+      missing.querySelector('[role=status]').textContent = '正在加载版本清单…';
+      missing.hidden = false;
+      return;
+    }
     var rel = releaseFor(channel);
     var packages = platformPackages(rel);
     var preferredId = activePlatform === 'macos' ? 'macos-arm64' : activePlatform;
@@ -312,7 +585,7 @@
     var pageLink = document.querySelector('[data-release-page]');
     setLink(pageLink, rel && rel.url);
     if (rel) {
-      dl.querySelector('.dl-tag').textContent = rel.tag;
+      dl.querySelector('.dl-tag').textContent = rel.tag === 'preview' ? '最新预览版' : rel.tag;
       var date = dl.querySelector('.dl-date');
       date.textContent = rel.date;
       date.dateTime = rel.publishedAt || rel.date;
@@ -335,23 +608,28 @@
       main.dataset.download = mainPkg.id;
       main.querySelector('.dl-main-label').textContent =
         '下载' + CHANNEL_NAMES[channel] + ' · ' + (ASSET_NAMES[mainPkg.id] || mainPkg.title);
-      main.querySelector('.dl-main-sub').textContent = rel.tag + ' · ' + mainPkg.size;
+      main.querySelector('.dl-main-sub').textContent = mainPkg.size + ' · ' + (mirror === 'proxy' ? '国内加速' : 'GitHub 官方');
     } else {
       main.removeAttribute('data-download');
     }
 
-    var missing = dl.querySelector('.dl-missing');
     var other = channel === 'stable' ? 'preview' : 'stable';
     var message = '';
-    if (loadFailed) message = '版本清单加载失败，请刷新页面或前往 GitHub 查看全部版本。';
-    else if (!data) message = '正在加载版本清单…';
+    if (reloading) message = '正在重新加载版本清单…';
+    else if (manifestState === 'failed') message = '版本清单加载失败，请重试。';
     else if (!mainPkg) {
       message = rel ? CHANNEL_NAMES[channel] + '暂未提供 ' + PLATFORM_NAMES[activePlatform] + ' 安装包。'
                     : '暂无可用的' + CHANNEL_NAMES[channel] + '。';
       if (platformPackages(releaseFor(other)).length) message += '请切换到' + CHANNEL_NAMES[other] + '。';
     }
-    missing.textContent = message;
+    missing.querySelector('[role=status]').textContent = message;
     missing.hidden = !message;
+    if (retryFocused && retry.hidden) {
+      var target = mainPkg ? main : tablist.querySelector('[aria-selected=true]');
+      target.focus({ preventScroll: true });
+      // Stop any Tab-induced smooth scroll and leave room for the header and focus ring.
+      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
   }
 
   async function loadManifest() {
@@ -368,21 +646,33 @@
               rel.packages.every(function (p) { return p && p.id && p.group && p.url && p.file; });
           })) throw new Error('Invalid release manifest');
       data = manifest;
+      manifestState = 'ready';
     } catch (e) {
-      loadFailed = true;
+      manifestState = 'failed';
     } finally {
       clearTimeout(timer);
     }
     render();
   }
 
-  if (dl) {
+  function restorePlatform() {
     var requested = new URLSearchParams(location.search).get('platform');
     var initial = tabs.findIndex(function (t) { return t.dataset.platform === requested; });
     if (initial < 0) initial = tabs.findIndex(function (t) { return t.dataset.platform === recPlatform; });
-    select(Math.max(initial, 0), false, false);
+    select(Math.max(initial, 0), tablist.contains(document.activeElement), false);
+  }
+
+  if (dl) {
+    restorePlatform();
+    window.addEventListener('popstate', restorePlatform);
     setChannel(activePlatform === 'linux' || activePlatform === 'ios' ? 'preview' : 'stable', false);
     document.getElementById('download').classList.add('interactive');
+    retry.addEventListener('click', function () {
+      if (manifestState !== 'failed') return;
+      manifestState = 'retrying';
+      render();
+      loadManifest();
+    });
     loadManifest();
   }
 
@@ -403,20 +693,39 @@
     syncMirror();
   }
 
+  /* Remove one-shot effects so a later system preference change cannot replay them. */
+  function afterAnimation(event) {
+    if (event.animationName === 'jelly') event.target.classList.remove('bouncing');
+    if (event.animationName === 'turn-leaf') event.target.classList.remove('folding');
+    if (event.animationName === 'rise') event.target.classList.remove('is-in');
+    if (event.animationName === 'spread' && deck) deck.classList.remove('opening');
+  }
+  document.addEventListener('animationend', afterAnimation);
+  document.addEventListener('animationcancel', afterAnimation);
+  if (motion.addEventListener) motion.addEventListener('change', function () {
+    doc.classList.add('settled');
+    if (themeTransition) themeTransition.skipTransition();
+    if (slide) slide.cancel();
+    if (deck) deck.classList.remove('opening');
+    document.querySelectorAll('.pigment').forEach(function (dot) { dot.remove(); });
+    document.querySelectorAll('.folding, .is-in, .bouncing').forEach(function (el) { el.classList.remove('folding', 'is-in', 'bouncing'); });
+  });
+
   /* scroll reveal with per-group stagger */
   var els = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduce) {
+  if ('IntersectionObserver' in window && !motion.matches) {
     var groups = new Map();
     els.forEach(function (el) {
       var key = el.parentElement; var n = groups.get(key) || 0; groups.set(key, n + 1);
       el.style.setProperty('--d', Math.min(n * 0.07, 0.35) + 's');
     });
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        if (!motion.matches && !en.target.contains(document.activeElement)) en.target.classList.add('is-in');
+        io.unobserve(en.target);
+      });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     els.forEach(function (el) { io.observe(el); });
-    doc.classList.add('js');
-  } else {
-    els.forEach(function (el) { el.classList.add('is-in'); });
   }
 })();

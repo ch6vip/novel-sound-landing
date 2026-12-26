@@ -108,18 +108,18 @@ def build_display_font() -> int:
         font = instantiateVariableFont(font, {"wght": 600}, inplace=False)
 
     opts = Options()
-    opts.flavor = "woff2"
     opts.hinting = False
     opts.desubroutinize = True
     opts.layout_features = ["kern", "liga", "palt"]
     opts.drop_tables += ["vhea", "vmtx"]
-    opts.name_IDs = [1, 2, 3, 4, 5, 6]
+    opts.name_IDs = [0, 1, 2, 3, 4, 5, 6, 13, 14]  # Include the source copyright and license.
 
     subsetter = Subsetter(options=opts)
     subsetter.populate(text=chars)
     subsetter.subset(font)
 
     target = OUT / "NotoSerifSC-Display-subset.woff2"
+    font.flavor = "woff2"
     font.save(str(target))
     size_kb = target.stat().st_size / 1024
     print(f"{target.name}: {len(chars)} chars, {len(font.getGlyphOrder())} glyphs, {size_kb:.1f} KB")

@@ -189,7 +189,7 @@ const downloadHtml = pageContents.get("download.html") || "";
 for (const platform of ["android", "windows", "macos", "linux", "ios"]) {
   assert(downloadHtml.includes(`data-platform="${platform}"`), `download.html missing platform tab: ${platform}`);
 }
-for (const id of ["android", "android32", "windows", "macos-arm64", "macos-x64", "ios", "linux", "linux-arch"]) {
+for (const id of ["android", "android32", "windows", "windows-portable", "macos-arm64", "macos-x64", "ios", "linux", "linux-arch"]) {
   assert(downloadHtml.includes(`data-asset="${id}"`), `download.html missing package row: ${id}`);
 }
 assert(!/<a\b[^>]*\bdata-asset="ios"[^>]*\bdata-download=/.test(downloadHtml), "iOS package row must not use data-download (sync_release contract)");

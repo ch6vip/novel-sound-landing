@@ -437,13 +437,18 @@ class LandingRegression(unittest.TestCase):
         self.assertTrue(p.locator('a[href="https://github.com/ch6vip/novel-sound/releases"]').is_visible())
 
     def test_pending_manifest_reserves_the_platform_rows(self):
-        for platform, width in [("android", 390), ("windows", 1280)]:
-            with self.subTest(platform=platform, width=width):
+        for platform, width, spacing in [
+            ("android", 390, None), ("android", 390, ".1em"), ("windows", 1280, None),
+        ]:
+            with self.subTest(platform=platform, width=width, spacing=spacing):
                 pending = []
                 p = self.open_site(f"download.html?platform={platform}",
                                    intercept=lambda route: pending.append(route))
                 p.set_viewport_size({"width": width, "height": 844})
                 p.emulate_media(reduced_motion="reduce")
+                if spacing:
+                    # Exercise wider monospace metrics even on systems with narrow default glyphs.
+                    p.add_style_tag(content=f".file-main code {{ letter-spacing: {spacing}; }}")
                 p.locator('.dl-missing[aria-busy="true"]').wait_for()
                 self.assert_unavailable(p, "正在加载")
                 self.assertFalse(p.locator("[data-release-page]").is_visible())

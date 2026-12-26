@@ -206,6 +206,15 @@ html:not(.preparing-download) #download:not(.interactive) .dl-bar,
   .hint, .release-links { margin-top: .8rem; }
   .release-links { padding-top: .25rem; }
 }
+/* Keep the filename beside the arrow, independent of the package size below. */
+@container (20rem < width <= 24rem) {
+  .file { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .file-main code { grid-column: 1 / 3; }
+  .file-desc { grid-column: 1; }
+  .file-meta { display: contents; }
+  .file-meta .glyph { grid-area: 1 / 3; justify-self: end; }
+  .file-size { grid-area: 2 / 2 / auto / -1; justify-self: end; }
+}
 @container (max-width: 22rem) {
   .tablist button { font-size: .74rem; }
   .dl-option { grid-template-columns: 3.65rem 1fr; }

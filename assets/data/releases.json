@@ -83,11 +83,11 @@
     },
     {
       "tag": "preview",
-      "name": "最新预览版（1.0.208 @ 0163210）",
+      "name": "最新预览版（1.0.208 @ 1007020）",
       "latest": false,
       "prerelease": true,
-      "date": "2026-12-26",
-      "publishedAt": "2026-12-26T13:07:06Z",
+      "date": "2026-12-27",
+      "publishedAt": "2026-12-26T20:26:57Z",
       "url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
       "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS",
       "packages": [
@@ -115,7 +115,7 @@
         },
         {
           "file": "fqapp-ios-v1.0.208-unsigned.ipa",
-          "size": "41.3 MB",
+          "size": "41.2 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-ios-v1.0.208-unsigned.ipa",
           "id": "ios",
           "group": "ios",

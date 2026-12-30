@@ -83,17 +83,17 @@
     },
     {
       "tag": "preview",
-      "name": "最新预览版（1.0.208 @ bce3d03）",
+      "name": "最新预览版（1.0.209 @ 4f32070）",
       "latest": false,
       "prerelease": true,
-      "date": "2026-12-30",
-      "publishedAt": "2026-12-29T18:35:34Z",
+      "date": "2026-12-31",
+      "publishedAt": "2026-12-30T18:04:30Z",
       "url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
       "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS",
       "packages": [
         {
           "file": "app-arm64-v8a-release.apk",
-          "size": "44.2 MB",
+          "size": "44.6 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-arm64-v8a-release.apk",
           "id": "android",
           "group": "android",
@@ -104,7 +104,7 @@
         },
         {
           "file": "app-armeabi-v7a-release.apk",
-          "size": "41.0 MB",
+          "size": "41.5 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-armeabi-v7a-release.apk",
           "id": "android32",
           "group": "android",
@@ -114,9 +114,9 @@
           "primary": false
         },
         {
-          "file": "fqapp-ios-v1.0.208-unsigned.ipa",
-          "size": "42.9 MB",
-          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-ios-v1.0.208-unsigned.ipa",
+          "file": "fqapp-ios-v1.0.209-unsigned.ipa",
+          "size": "43.4 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-ios-v1.0.209-unsigned.ipa",
           "id": "ios",
           "group": "ios",
           "title": "什锦铺 iOS (未签名)",
@@ -125,9 +125,9 @@
           "primary": false
         },
         {
-          "file": "fqapp-linux-arch-v1.0.208-x86_64.pkg.tar.zst",
-          "size": "36.0 MB",
-          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-arch-v1.0.208-x86_64.pkg.tar.zst",
+          "file": "fqapp-linux-arch-v1.0.209-x86_64.pkg.tar.zst",
+          "size": "36.5 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-arch-v1.0.209-x86_64.pkg.tar.zst",
           "id": "linux-arch",
           "group": "linux",
           "title": "什锦铺 for Arch Linux",
@@ -136,9 +136,9 @@
           "primary": false
         },
         {
-          "file": "fqapp-linux-v1.0.208-x86_64.tar.zst",
-          "size": "36.0 MB",
-          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-v1.0.208-x86_64.tar.zst",
+          "file": "fqapp-linux-v1.0.209-x86_64.tar.zst",
+          "size": "36.4 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-v1.0.209-x86_64.tar.zst",
           "id": "linux",
           "group": "linux",
           "title": "什锦铺 for Linux",
@@ -147,9 +147,9 @@
           "primary": false
         },
         {
-          "file": "fqapp-windows-portable-v1.0.208.zip",
-          "size": "59.9 MB",
-          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-portable-v1.0.208.zip",
+          "file": "fqapp-windows-portable-v1.0.209.zip",
+          "size": "60.4 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-portable-v1.0.209.zip",
           "id": "windows-portable",
           "group": "windows",
           "title": "什锦铺 for Windows 便携版",
@@ -159,9 +159,9 @@
           "primary": false
         },
         {
-          "file": "fqapp-windows-v1.0.208.zip",
-          "size": "61.1 MB",
-          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-v1.0.208.zip",
+          "file": "fqapp-windows-v1.0.209.zip",
+          "size": "61.6 MB",
+          "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-v1.0.209.zip",
           "id": "windows",
           "group": "windows",
           "title": "什锦铺 for Windows",

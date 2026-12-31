@@ -83,17 +83,17 @@
     },
     {
       "tag": "preview",
-      "name": "最新预览版（1.0.209 @ 4f32070）",
+      "name": "最新预览版（1.0.209 @ 5df81dd）",
       "latest": false,
       "prerelease": true,
       "date": "2026-12-31",
-      "publishedAt": "2026-12-30T18:04:30Z",
+      "publishedAt": "2026-12-31T04:21:40Z",
       "url": "https://github.com/ch6vip/novel-sound/releases/tag/preview",
       "sha256Url": "https://github.com/ch6vip/novel-sound/releases/download/preview/SHA256SUMS",
       "packages": [
         {
           "file": "app-arm64-v8a-release.apk",
-          "size": "44.6 MB",
+          "size": "44.8 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-arm64-v8a-release.apk",
           "id": "android",
           "group": "android",
@@ -104,7 +104,7 @@
         },
         {
           "file": "app-armeabi-v7a-release.apk",
-          "size": "41.5 MB",
+          "size": "41.6 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/app-armeabi-v7a-release.apk",
           "id": "android32",
           "group": "android",
@@ -115,7 +115,7 @@
         },
         {
           "file": "fqapp-ios-v1.0.209-unsigned.ipa",
-          "size": "43.4 MB",
+          "size": "43.6 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-ios-v1.0.209-unsigned.ipa",
           "id": "ios",
           "group": "ios",
@@ -126,7 +126,7 @@
         },
         {
           "file": "fqapp-linux-arch-v1.0.209-x86_64.pkg.tar.zst",
-          "size": "36.5 MB",
+          "size": "36.6 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-arch-v1.0.209-x86_64.pkg.tar.zst",
           "id": "linux-arch",
           "group": "linux",
@@ -137,7 +137,7 @@
         },
         {
           "file": "fqapp-linux-v1.0.209-x86_64.tar.zst",
-          "size": "36.4 MB",
+          "size": "36.6 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-linux-v1.0.209-x86_64.tar.zst",
           "id": "linux",
           "group": "linux",
@@ -148,7 +148,7 @@
         },
         {
           "file": "fqapp-windows-portable-v1.0.209.zip",
-          "size": "60.4 MB",
+          "size": "60.6 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-portable-v1.0.209.zip",
           "id": "windows-portable",
           "group": "windows",
@@ -160,7 +160,7 @@
         },
         {
           "file": "fqapp-windows-v1.0.209.zip",
-          "size": "61.6 MB",
+          "size": "61.8 MB",
           "url": "https://github.com/ch6vip/novel-sound/releases/download/preview/fqapp-windows-v1.0.209.zip",
           "id": "windows",
           "group": "windows",
